@@ -5,7 +5,7 @@ import type { AppTheme } from '../../theme/types';
 
 import { useThemedStyles } from '../../theme/hooks/useThemedStyles';
 
-import { FlentaLogo } from '../components/FlentaLogo';
+import { FlentaLogo } from '../../../components/FlentaLogo/index';
 
 
 
@@ -121,7 +121,7 @@ function SplashOverlay({ onFinish, minDurationMs = 200 }: SplashOverlayProps)
 	return (
 		<Animated.View style={[styles.root, { opacity }]}>
 			<View style={styles.center}>
-				<FlentaLogo width={172} height={40} />
+				<FlentaLogo/>
 				<Text style={styles.tagline}>Your money. Your flow.</Text>
 			</View>
 

@@ -4,12 +4,12 @@ import type { AppTheme } from '../../../../../features/theme/types';
 
 import { useThemedStyles } from '../../../../../features/theme/hooks/useThemedStyles';
 import { useTranslation } from '../../../../../features/localization';
+import { useTheme } from '../../../../../features/theme';
 
 import { Animated, Easing, Modal, Text, View, useAnimatedValue } from 'react-native';
 
 
 
-const RING_SIZE = { small: 14, medium: 20, large: 32 } as const;
 const CORNER_RANGE = [0, 0.25, 0.5, 0.75, 1] as const;
 
 
@@ -46,6 +46,14 @@ const createStyles = (theme: AppTheme) =>
 	}
 );
 
+const createSizes = (theme: AppTheme) =>
+(
+	{
+		"small": theme.iconSizes.md * 1.5,
+		"medium": theme.iconSizes.lg * 2,
+		"large": theme.iconSizes.xl * 2.5
+	}
+)
 
 
 interface LoaderProps
@@ -59,9 +67,13 @@ interface LoaderProps
 
 function Loader({ size = 'medium', label, overlay = false }: LoaderProps)
 {
-	const progress = useAnimatedValue(0);
-	const styles = useThemedStyles(createStyles);
 	const { translate } = useTranslation();
+	const { theme } = useTheme();
+
+	const progress = useAnimatedValue(0);
+
+	const styles = useThemedStyles(createStyles);
+	const ringSize = createSizes(theme)[size]
 
 	useEffect
 	(
@@ -87,7 +99,6 @@ function Loader({ size = 'medium', label, overlay = false }: LoaderProps)
 		[progress]
 	);
 
-	const ringSize = RING_SIZE[size];
 	const half = ringSize / 2;
 
 	const round = [2, half, half, half, 2];

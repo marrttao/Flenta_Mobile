@@ -15,12 +15,12 @@ import type { AppTheme } from '../types';
 
 const typography =
 {
-	h1: { fontFamily: fonts.extrabold, fontSize: 64, fontWeight: fontWeights.extrabold },
-	h2: { fontFamily: fonts.extrabold, fontSize: 48, fontWeight: fontWeights.extrabold },
-	h3: { fontFamily: fonts.bold, fontSize: 40, fontWeight: fontWeights.bold },
-	h4: { fontFamily: fonts.bold, fontSize: 32, fontWeight: fontWeights.bold },
-	h5: { fontFamily: fonts.semibold, fontSize: 24, fontWeight: fontWeights.semibold },
-	h6: { fontFamily: fonts.semibold, fontSize: 20, fontWeight: fontWeights.semibold },
+	h1: { fontFamily: fonts.extrabold, fontSize: 32, fontWeight: fontWeights.extrabold },
+	h2: { fontFamily: fonts.extrabold, fontSize: 28, fontWeight: fontWeights.extrabold },
+	h3: { fontFamily: fonts.bold, fontSize: 24, fontWeight: fontWeights.bold },
+	h4: { fontFamily: fonts.bold, fontSize: 20, fontWeight: fontWeights.bold },
+	h5: { fontFamily: fonts.semibold, fontSize: 18, fontWeight: fontWeights.semibold },
+	h6: { fontFamily: fonts.semibold, fontSize: 16, fontWeight: fontWeights.semibold },
 
 	bodyLarge:		 { fontFamily: fonts.regular, fontSize: 18, fontWeight: fontWeights.regular },
 	bodyText:		 { fontFamily: fonts.regular, fontSize: 16, fontWeight: fontWeights.regular },

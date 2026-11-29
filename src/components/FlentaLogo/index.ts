@@ -1,0 +1,1 @@
+export { FlentaLogo } from "./components/FlentaLogo";

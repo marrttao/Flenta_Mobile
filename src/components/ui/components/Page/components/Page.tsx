@@ -2,10 +2,11 @@ import type { PropsWithChildren } from 'react';
 import type { AppTheme } from '../../../../../features/theme/types';
 
 import { useThemedStyles } from '../../../../../features/theme/hooks/useThemedStyles';
+import { useTheme } from '../../../../../features/theme';
 
 import { renderChildren } from '../../../utils/renderChildren';
 
-import { KeyboardAvoidingView, Platform, ScrollView, Text } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 
@@ -57,22 +58,32 @@ interface PageProps
 {
 	title: string;
 	headerShown?: boolean;
+	
+	non_scrollable?: boolean;
 }
 
 
 
-function Page({ title, children, headerShown = false }: PropsWithChildren<PageProps>)
+function Page({ title, children, headerShown = false, non_scrollable = false }: PropsWithChildren<PageProps>)
 {
+	const { theme } = useTheme();
+
 	const styles = useThemedStyles(createStyles);
+
+	const content =
+	(
+		<>
+			{headerShown && <Text accessibilityRole="header" style={styles.title}>{title}</Text>}
+
+			{renderChildren(children, theme)}
+		</>
+	);
+
 
 	return (
 		<SafeAreaView style={styles.safe} edges={headerShown ? ['left', 'right', 'bottom'] : ['top', 'left', 'right', 'bottom']}>
 			<KeyboardAvoidingView style={styles.keyboard_view} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-				<ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
-					<Text accessibilityRole="header" style={styles.title}>{title}</Text>
-
-					{renderChildren(children, styles.text)}
-				</ScrollView>
+				{non_scrollable ? (<View style={styles.page}>{content}</View>) : (<ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">{content}</ScrollView>)}
 			</KeyboardAvoidingView>
 		</SafeAreaView>
 	);

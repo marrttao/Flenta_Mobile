@@ -3,6 +3,7 @@ import type { AppTheme } from '../../../../../features/theme/types';
 import { useThemedStyles } from '../../../../../features/theme/hooks/useThemedStyles';
 
 import { Pressable, Text } from 'react-native';
+import { ArrowIconComponent } from './ArrowIcon';
 
 
 
@@ -11,29 +12,38 @@ const createStyles = (theme: AppTheme) =>
 	{
 		button:
 		{
-			paddingHorizontal: theme.spacing.xl,
 			paddingVertical: theme.spacing.md,
 
-			alignItems: 'center' as const,
+			display: "flex",
+			flexDirection: "row",
+			justifyContent: "center",
 
-			borderRadius: theme.radii.md,
+			borderRadius: theme.radii.lg,
 			backgroundColor: theme.colors.action.primary,
 		},
 		secondary:
 		{
-			backgroundColor: theme.colors.action.secondary,
+			backgroundColor: theme.colors.transparent,
+			
+			borderWidth: 1,
+			borderColor: theme.colors.action.primary,
 		},
 
 		button_text:
 		{
-			...theme.typography.smallButtonText,
+			...theme.typography.buttonText,
 			
 			color: theme.colors.action.primaryText,
 		},
 		secondary_text:
 		{
-			color: theme.colors.action.secondaryText,
+			color: theme.colors.action.primary,
 		},
+
+		icon:
+		{
+			marginLeft: theme.spacing.lg
+		}
 	}
 );
 
@@ -42,16 +52,21 @@ const createStyles = (theme: AppTheme) =>
 interface ButtonProps
 {
 	title: string;
+
 	disabled?: boolean;
 	secondary?: boolean;
+	
+	icon?: boolean;
+	iconPosition?: "left" | "right";
 
 	onPress: () => void;
 }
 
 
 
-function Button({ title, onPress, disabled, secondary = false }: ButtonProps)
+function Button({ title, onPress, disabled, secondary = false, icon = false, iconPosition = "right" }: ButtonProps)
 {
+	// @ts-expect-error
 	const styles = useThemedStyles(createStyles);
 
 	return (
@@ -61,7 +76,9 @@ function Button({ title, onPress, disabled, secondary = false }: ButtonProps)
 			onPress={onPress}
 			style={({ pressed }) => [styles.button, secondary && styles.secondary, { opacity: disabled ? 0.5 : pressed ? 0.7 : 1 }]}
 		>
+			{icon && iconPosition === "left" && <ArrowIconComponent style={styles.icon} turned/>}
 			<Text style={[styles.button_text, secondary && styles.secondary_text]}>{title}</Text>
+			{icon && iconPosition === "right" && <ArrowIconComponent style={styles.icon}/>}
 		</Pressable>
 	);
 }

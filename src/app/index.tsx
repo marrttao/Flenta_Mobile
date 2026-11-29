@@ -1,20 +1,9 @@
-// import { Redirect } from 'expo-router';
-// import { Loading, Page } from '../components/ui';
-// import { useAuth } from '../features/auth/providers/AuthProvider';
-
-// export default function Index() {
-//   const { user, isRestoringSession } = useAuth();
-//   if (isRestoringSession) return <Page title="Flenta"><Loading /></Page>;
-//   return <Redirect href={user ? '/banking' : '/auth/sign-in'} />;
-// }
-
-
 import { Text } from 'react-native';
 import { Link, Redirect, router } from 'expo-router';
 
 import { useAuth } from '../features/auth/providers/AuthProvider';
 
-import { Button, Loading, Page } from '../components/ui';
+import { Button, Loader, Page } from '../components/ui';
 
 import { styles } from '../components/ui';
 
@@ -24,7 +13,7 @@ function Index()
 {
 	const { user, isRestoringSession } = useAuth();
 
-	if (isRestoringSession) { return <Page title="Flenta"><Loading/></Page>; }
+	if (isRestoringSession) { return <Page title="Flenta"><Loader overlay/></Page>; }
 	if (user) { return <Redirect href="/banking"/>; }
 	if (!__DEV__) { return <Redirect href="/auth/sign-in"/>; }
 

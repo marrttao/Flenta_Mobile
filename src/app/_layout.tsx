@@ -62,7 +62,7 @@ function RootLayout()
 			<ThemeProvider>
 				<ThemedApp/>
 				
-				{ !splashDone && (<SplashOverlay logo={require('../../assets/images/logo/logo-light.png')} onFinish={() => setSplashDone(true)}/>) }
+				{ !splashDone && (<SplashOverlay onFinish={() => setSplashDone(true)}/>) }
 			</ThemeProvider>
 		</SafeAreaProvider>
 	);

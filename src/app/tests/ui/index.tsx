@@ -2,11 +2,11 @@ import { TestListScreen } from '../../../features/testing/components/test-list-s
 
 
 
-function UiTestListRoute()
+function UiTestLandingRoute()
 {
 	return <TestListScreen type="ui"/>;
 }
 
 
 
-export default UiTestListRoute;
+export default UiTestLandingRoute;

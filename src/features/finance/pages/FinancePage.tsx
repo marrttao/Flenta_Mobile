@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Text } from 'react-native';
-import { Button, Field, Loading, Message, Page, Panel, styles, useAction } from '../../../components/ui';
+import { Button, Field, Loader, Message, Page, Panel, styles, useAction } from '../../../components/ui';
 import { useAuth } from '../../auth/providers/AuthProvider';
 import { useResource } from '../../../hooks/useResource';
 import { createFinanceApi } from '../api/financeApi';
@@ -36,7 +36,7 @@ export function FinancePage() {
     action.setMessage(result && typeof result === 'object' && 'kind' in result ? transactionMessage(result as Transaction) : 'Зміни збережено.');
     await Promise.all([main.reload(), analytics.reload()]);
   });
-  return <Page title="Фінанси" headerShown><Message error={action.error || main.error} text={action.message} />{main.pending && <Loading />}
+  return <Page title="Фінанси" headerShown><Message error={action.error || main.error} text={action.message} />{main.pending && <Loader overlay/>}
     <Button title="Оновити" secondary disabled={action.busy || main.pending} onPress={() => { void main.reload(); void rates.reload(); void analytics.reload(); }} />
     <Panel><Text style={styles.heading}>Курси валют</Text><Message error={rates.error} />{rates.data && <><Text style={styles.muted}>{rates.data.source} · {rates.data.date}</Text>
       {Object.entries(rates.data.uahPerUnit).map(([currency, rate]) => <Text key={currency} style={styles.text}>1 {currency} = {rate} UAH</Text>)}</>}</Panel>
@@ -57,7 +57,7 @@ export function FinancePage() {
     </Panel>
     <Panel><Text style={styles.heading}>Аналітика</Text><Field label="Від (YYYY-MM-DD)" value={from} onChangeText={setFrom} /><Field label="До (YYYY-MM-DD)" value={through} onChangeText={setThrough} />
       <Button title="Показати період" secondary disabled={action.busy} onPress={() => void action.run(async () => { const start = parseDeadline(from); const end = parseDeadline(through); if (!start || !end || start > end) throw new Error('Вкажи правильний період.'); setPeriod({ from: start, through: end }); })} />
-      <Message error={analytics.error} />{analytics.pending && <Loading />}{analytics.data?.currencies.map((item) => <Text key={item.currency} style={styles.text}>
+      <Message error={analytics.error} />{analytics.pending && <Loader overlay/>}{analytics.data?.currencies.map((item) => <Text key={item.currency} style={styles.text}>
         {item.currency}: баланс {item.availableBalance.toFixed(2)} · заощадження {item.savingsBalance.toFixed(2)} · надходження {item.income.toFixed(2)} · витрати {item.expenses.toFixed(2)} · комісії {item.fees.toFixed(2)} · кешбек {item.cashback.toFixed(2)}
       </Text>)}
     </Panel>

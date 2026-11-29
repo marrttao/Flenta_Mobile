@@ -74,7 +74,7 @@ const createStyles = (theme: AppTheme) =>
 
 
 
-function SplashOverlay({ onFinish, minDurationMs = 2000 }: SplashOverlayProps)
+function SplashOverlay({ onFinish, minDurationMs = 200 }: SplashOverlayProps)
 {
     // @ts-expect-error
 	const styles = useThemedStyles(createStyles);

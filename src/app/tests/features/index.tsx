@@ -2,11 +2,11 @@ import { TestListScreen } from '../../../features/testing/components/test-list-s
 
 
 
-function FeaturesTestListRoute()
+function FeaturesTestLandingRoute()
 {
 	return <TestListScreen type="features"/>;
 }
 
 
 
-export default FeaturesTestListRoute;
+export default FeaturesTestLandingRoute;

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useFocusEffect } from 'expo-router';
 import { AppState, Text, View } from 'react-native';
-import { Button, Field, Loading, Message, Page, Panel, styles, useAction } from '../../../components/ui';
+import { Button, Field, Loader, Message, Page, Panel, styles, useAction } from '../../../components/ui';
 import { useAuth } from '../../auth/providers/AuthProvider';
 import { createBankingApi } from '../api/bankingApi';
 import { AccountPicker } from '../components/AccountPicker';
@@ -39,7 +39,7 @@ export function BankingPage() {
     await resource.reload();
   });
   return <Page title="Мій банк" headerShown><Message error={action.error || resource.error} text={action.message} />
-    <Button title="Оновити" secondary disabled={resource.pending || action.busy} onPress={() => void resource.reload()} />{resource.pending && <Loading />}
+    <Button title="Оновити" secondary disabled={resource.pending || action.busy} onPress={() => void resource.reload()} />{resource.pending && <Loader overlay/>}
     <Panel><Text style={styles.heading}>Рахунки</Text>{accounts.map((account) => <View key={account.id} style={{ gap: 6 }}>
       <Text style={styles.heading}>{money(account.balance, account.currency)}</Text><Text selectable style={styles.muted}>{account.iban}</Text>
       <Button title="Випустити тестову картку" secondary disabled={action.busy} onPress={() => perform(() => api.createCard(account.id))} /></View>)}

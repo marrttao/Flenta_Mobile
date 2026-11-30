@@ -46,7 +46,7 @@ const palette =
 			darkBase:       '#20202C',
 			darkDivider:    '#3D384D',
 			darkPrimary:    '#FAF2FA',
-			darkSecondary:  '#8985C9',
+			darkSecondary:  '#B9B5C9',
 			darkTertiary:   '#9692A7',
 		
 		// Actions
@@ -77,7 +77,8 @@ const fonts =
 	regular:   'Manrope-Regular'
 } as const;
 
-const fontWeights = {
+const fontWeights =
+{
 	regular: '400',
 	medium: '500',
 	semibold: '600',
@@ -107,20 +108,23 @@ const radii =
 	full: 999
 } as const;
 
-const opacity = {
+const opacity =
+{
 	disabled: 0.45,
 	pressed: 0.82,
 	muted: 0.65,
 } as const;
 
-const zIndex = {
+const zIndex =
+{
 	base: 0,
 	dropdown: 100,
 	modal: 200,
 	toast: 300,
 } as const;
 
-const iconSizes = {
+const iconSizes =
+{
 	xs: 14,
 	sm: 16,
 	md: 20,

@@ -1,5 +1,5 @@
 import { Redirect, Tabs } from 'expo-router';
-import { Loading, Page } from '../../components/ui';
+import { Loader, Page } from '../../components/ui';
 import { useAuth } from '../../features/auth/providers/AuthProvider';
 import { useKyc } from '../../features/kyc/providers/KycProvider';
 import { useTheme } from '../../features/theme';
@@ -10,9 +10,9 @@ export default function PrivateLayout()
 	const kyc = useKyc();
 	const { theme } = useTheme();
 
-	if (auth.isRestoringSession) return <Page title="Flenta"><Loading /></Page>;
+	if (auth.isRestoringSession) return <Page title="Flenta"><Loader overlay/></Page>;
 	if (!auth.user) return <Redirect href="/auth/sign-in" />;
-	if (kyc.pending) return <Page title="Перевірка доступу"><Loading /></Page>;
+	if (kyc.pending) return <Page title="Перевірка доступу"><Loader overlay/></Page>;
 	if (!kyc.status?.canAccess) return <Redirect href="/kyc" />;
 
 	return (

@@ -2,11 +2,11 @@ import { TestListScreen } from '../../../features/testing/components/test-list-s
 
 
 
-function ApiTestListRoute()
+function ApiTestLandingRoute()
 {
 	return <TestListScreen type="api"/>;
 }
 
 
 
-export default ApiTestListRoute;
+export default ApiTestLandingRoute;

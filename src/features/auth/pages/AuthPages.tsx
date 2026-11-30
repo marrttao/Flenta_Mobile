@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, router, useLocalSearchParams } from 'expo-router';
 import { Text } from 'react-native';
-import { Button, Field, Loading, Message, Page, styles, useAction } from '../../../components/ui';
+import { Button, Field, Loader, Message, Page, styles, useAction } from '../../../components/ui';
 import { useAuth } from '../providers/AuthProvider';
 import type { PkcePurpose } from '../api/pkce';
 import { readCallbackCode } from '../utils/callback';
@@ -50,7 +50,7 @@ export function EmailCallbackPage({ purpose }: { purpose: PkcePurpose }) {
       .catch((failure: unknown) => { if (active) setResult({ key, error: failure instanceof Error ? failure.message : 'Не вдалося підтвердити код.' }); });
     return () => { active = false; };
   }, [key, purpose, exchangeCode, isRestoringSession]);
-  if (result?.key !== key) return <Page title="Перевірка посилання"><Loading /></Page>;
+  if (result?.key !== key) return <Page title="Перевірка посилання"><Loader overlay /></Page>;
   if (result.error) return <Page title="Посилання недійсне"><Message error={result.error} /><Link href="/auth/forgot-password" style={styles.text}>Запросити відновлення пароля</Link><Link href="/auth/sign-in" style={styles.text}>До входу</Link></Page>;
   if (purpose === 'reset-password') return <ChangePasswordPage recovery />;
   return <Page title="Пошту підтверджено"><Text style={styles.text}>Обліковий запис активовано.</Text><Button title="Продовжити" onPress={() => router.replace('/')} /></Page>;

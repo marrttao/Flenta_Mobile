@@ -2,6 +2,7 @@ import type { PropsWithChildren } from 'react';
 import type { AppTheme } from '../../../../../features/theme/types';
 
 import { useThemedStyles } from '../../../../../features/theme/hooks/useThemedStyles';
+import { useTheme } from '@/features/theme/index';
 
 import { renderChildren } from '../../../utils/renderChildren';
 
@@ -41,9 +42,11 @@ interface PanelProps {}
 
 function Panel({ children }: PropsWithChildren<PanelProps>)
 {
+	const { theme } = useTheme();
+
 	const styles = useThemedStyles(createStyles);
 
-	return <View style={styles.card}>{renderChildren(children, styles.text)}</View>;
+	return <View style={styles.card}>{renderChildren(children, theme)}</View>;
 }
 
 

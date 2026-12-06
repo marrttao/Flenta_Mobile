@@ -1,8 +1,9 @@
-import type { AuthRequest } from '../../auth/types.ts';
+import type { AuthRequest } from './types';
 
 // Same payload and endpoint retain their key until a definitive response arrives.
 export function createIdempotentRequest(request: AuthRequest, newKey: () => string) {
   const pending = new Map<string, { key: string; promise?: Promise<unknown> }>();
+
   return async <T>(path: string, body: unknown): Promise<T> => {
     const fingerprint = JSON.stringify([path, body]);
     let operation = pending.get(fingerprint);

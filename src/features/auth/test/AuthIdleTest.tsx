@@ -121,7 +121,7 @@ function AuthIdleTest()
 						? <Text selectable style={local.code}>{JSON.stringify(sessionJson, null, 4)}</Text>
 						: <Text style={styles.text}>Not logged in</Text>
 				}
-				{!auth.user && <Button title="Sign In" secondary onPress={() => router.push('/auth/sign-in')}/>}
+				{!auth.user && <Button title="Sign In" secondary onPress={() => router.push('/auth/log-in')}/>}
 
 				<View style={styles.row}>
 					<Button title="Refresh" secondary onPress={handleRefresh}/>

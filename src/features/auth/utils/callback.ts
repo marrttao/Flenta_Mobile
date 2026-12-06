@@ -1,3 +1,5 @@
+import { ValidationError } from '../../../api/errors';
+
 export function normalizeIncomingPath(path: string): string {
   try {
     if (path.startsWith('/')) return path;
@@ -9,7 +11,11 @@ export function normalizeIncomingPath(path: string): string {
 }
 
 export function readCallbackCode(params: { code?: string | string[]; error?: string | string[]; error_description?: string | string[] }) {
-  if (params.error || params.error_description) throw new Error('Посилання недійсне або прострочене. Запроси новий лист.');
-  if (typeof params.code !== 'string' || !params.code.trim() || params.code.length > 4096) throw new Error('У посиланні немає коду підтвердження.');
+  if (params.error || params.error_description) {
+    throw new ValidationError('callback.invalid', 'The link is invalid or has expired. Request a new email.');
+  }
+  if (typeof params.code !== 'string' || !params.code.trim() || params.code.length > 4096) {
+    throw new ValidationError('callback.missing_code', 'The link does not contain a valid confirmation code.');
+  }
   return params.code;
 }

@@ -1,9 +1,16 @@
-import { ApiError, type ApiRequest } from '../api/httpClient.ts';
-import type { AuthApi } from '../api/authApi.ts';
-import type { AsyncStorageAdapter, AuthRequest, AuthSession, AuthUser } from '../types.ts';
-import { StorageKeys } from '../../../storage/keys.ts';
+import { ApiError } from '@/api/httpClient';
+import type { ApiRequest } from '@/api/types';
+import type { AuthApi } from '../api/authApi';
+import type { AsyncStorageAdapter, AuthRequest, AuthSession, AuthUser } from '../types';
+import { StorageKeys } from '../../../storage/keys';
 
-export interface SessionState { user: AuthUser | null; isRestoringSession: boolean; expiresAt: number | null; kycEpoch: number; error: string }
+export interface SessionState {
+  user: AuthUser | null;
+  isRestoringSession: boolean;
+  expiresAt: number | null;
+  kycEpoch: number;
+  error: string;
+}
 
 // Provider-independent lifecycle, following Desktop's version guard and single refresh.
 export class SessionService {
@@ -18,24 +25,43 @@ export class SessionService {
   private send: ApiRequest;
   private storage: AsyncStorageAdapter;
 
-  constructor(api: AuthApi, send: ApiRequest, storage: AsyncStorageAdapter) { this.api = api; this.send = send; this.storage = storage; }
+  constructor(api: AuthApi, send: ApiRequest, storage: AsyncStorageAdapter) {
+    this.api = api;
+    this.send = send;
+    this.storage = storage;
+  }
+
   getSnapshot = () => this.state;
-  subscribe = (listener: () => void) => { this.listeners.add(listener); return () => { this.listeners.delete(listener); }; };
-  private update(patch: Partial<SessionState>) { this.state = { ...this.state, ...patch }; this.listeners.forEach((listener) => listener()); }
+  subscribe = (listener: () => void) => {
+    this.listeners.add(listener);
+    return () => { this.listeners.delete(listener); };
+  };
+  private update(patch: Partial<SessionState>) {
+    this.state = { ...this.state, ...patch };
+    this.listeners.forEach((listener) => listener());
+  }
   private persist(value: AuthSession | null) {
     // Serialize native writes so logout cannot be undone by an older refresh write.
-    this.writes = this.writes.catch(() => {}).then(() => value
-      ? this.storage.setItem(StorageKeys.REFRESH_TOKEN, value.refreshToken)
-      : this.storage.removeItem(StorageKeys.REFRESH_TOKEN));
+    this.writes = this.writes.catch(() => {}).then(() =>
+      value
+        ? this.storage.setItem(StorageKeys.REFRESH_TOKEN, value.refreshToken)
+        : this.storage.removeItem(StorageKeys.REFRESH_TOKEN),
+    );
     return this.writes;
   }
   private async accept(value: AuthSession | null) {
     const ownerChanged = this.session?.user.id !== value?.user.id;
     this.session = value;
-    this.update({ user: value?.user ?? null, expiresAt: value ? Date.now() + value.expiresIn * 1000 : null,
-      kycEpoch: this.state.kycEpoch + (ownerChanged ? 1 : 0), error: '' });
+    this.update({
+      user: value?.user ?? null,
+      expiresAt: value ? Date.now() + value.expiresIn * 1000 : null,
+      kycEpoch: this.state.kycEpoch + (ownerChanged ? 1 : 0),
+      error: '',
+    });
     try { await this.persist(value); }
-    catch { this.update({ error: 'Не вдалося оновити захищене сховище сесії. Повтори вихід перед закриттям застосунку.' }); }
+    catch {
+      this.update({ error: 'Не вдалося оновити захищене сховище сесії. Повтори вихід перед закриттям застосунку.' });
+    }
   }
   beginAuthentication() { this.version += 1; return this.version; }
   async completeAuthentication(value: AuthSession, version: number) {
@@ -70,18 +96,21 @@ export class SessionService {
     const version = this.version;
     if (this.refreshInFlight?.version === version) return this.refreshInFlight.promise;
     if (!this.session) return Promise.reject(new Error('Увійди до облікового запису.'));
-    const promise = this.api.refresh(this.session.refreshToken).then(async (value) => {
-      this.assertVersion(version);
-      await this.accept(value);
-      this.assertVersion(version);
-      return value;
-    }).catch(async (error: unknown) => {
-      if (version === this.version && error instanceof ApiError && [400, 401, 403].includes(error.status)) {
-        this.version += 1;
-        await this.accept(null);
-      }
-      throw error;
-    }).finally(() => { if (this.refreshInFlight?.promise === promise) this.refreshInFlight = null; });
+    const promise = this.api.refresh(this.session.refreshToken)
+      .then(async (value) => {
+        this.assertVersion(version);
+        await this.accept(value);
+        this.assertVersion(version);
+        return value;
+      })
+      .catch(async (error: unknown) => {
+        if (version === this.version && error instanceof ApiError && [400, 401, 403].includes(error.status)) {
+          this.version += 1;
+          await this.accept(null);
+        }
+        throw error;
+      })
+      .finally(() => { if (this.refreshInFlight?.promise === promise) this.refreshInFlight = null; });
     this.refreshInFlight = { version, promise };
     return promise;
   }
@@ -100,7 +129,12 @@ export class SessionService {
         this.assertVersion(version);
         return result;
       } catch (error) {
-        if (version === this.version && error instanceof ApiError && error.code?.startsWith('kyc.') && !path.startsWith('/api/kyc')) {
+        if (
+          version === this.version &&
+          error instanceof ApiError &&
+          error.code?.startsWith('kyc.') &&
+          !path.startsWith('/api/kyc')
+        ) {
           this.update({ kycEpoch: this.state.kycEpoch + 1 });
         }
         throw error;
@@ -128,6 +162,9 @@ export class SessionService {
     if (token) await this.api.logout(token);
   };
   updateUser = (user: AuthUser) => {
-    if (this.session?.user.id === user.id) { this.session = { ...this.session, user }; this.update({ user }); }
+    if (this.session?.user.id === user.id) {
+      this.session = { ...this.session, user };
+      this.update({ user });
+    }
   };
 }

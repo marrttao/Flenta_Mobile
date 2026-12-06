@@ -10,6 +10,79 @@
 		"empty": "Keine Daten"
 	},
 
+	"splash":
+	{
+		"slogan": "Dein Geld. Dein Flow."
+	},
+
+	"welcome":
+	{
+		"title_1": "Mehr Kontrolle.",
+		"title_2": "Weniger Lärm.",
+
+		"slogan": "Deine Finanzen, komplett optimiert.",
+
+		"create_account": "Konto erstellen",
+		"login": "Anmelden"
+	},
+
+	"auth":
+	{
+		"idle":
+		{
+			"title": "Bist du noch da?",
+			"description": "Sitzung läuft in {seconds} s ab.",
+			"stay": "Ich bin hier",
+			"logout": "Abmelden"
+		},
+
+		"errors":
+		{
+			"invalid_credentials": "Falsche E-Mail oder falsches Passwort.",
+			"email_not_confirmed": "Bestätigen Sie Ihre E-Mail über den Link in der Nachricht.",
+			"registration_failed": "Diese E-Mail ist bereits registriert.",
+			"rate_limited": "Zu viele Versuche. Versuchen Sie es in einer Minute erneut.",
+			"invalid_session": "Sitzung ist ungültig. Melden Sie sich erneut an.",
+			"security": "Sicherheitsfehler. Seite neu laden und erneut versuchen.",
+			"password_invalid_length": "Passwort muss 12–128 Zeichen enthalten.",
+			"profile_invalid_name": "Name muss 1–100 Zeichen enthalten.",
+			"email_invalid": "Ungültige E-Mail-Adresse.",
+			"provider_unavailable": "Der Authentifizierungsdienst ist vorübergehend nicht verfügbar. Bitte später erneut versuchen.",
+			"generic": "Aktion konnte nicht ausgeführt werden."
+		}
+	},
+
+	"errors":
+	{
+		"generic": "Aktion konnte nicht ausgeführt werden.",
+
+		"client":
+		{
+			"invalid_path": "Ungültiger API-Pfad.",
+			"invalid_response": "Die API hat eine ungültige Antwort zurückgegeben.",
+			"timeout": "Anfrage wurde abgebrochen oder ist abgelaufen.",
+			"network": "Verbindung zur API fehlgeschlagen. Prüfen Sie Ihre Verbindung.",
+			"unauthorized": "Sitzung ist ungültig. Bitte erneut anmelden."
+		},
+
+		"amount":
+		{
+			"invalid_precision": "Geben Sie einen Betrag mit bis zu zwei Nachkommastellen ein.",
+			"out_of_range": "Der Betrag muss größer als null sein und darf 10.000.000.000 nicht überschreiten."
+		},
+
+		"date":
+		{
+			"invalid_format": "Datum muss im Format YYYY-MM-DD sein."
+		},
+
+		"callback":
+		{
+			"invalid": "Der Link ist ungültig oder abgelaufen. Fordern Sie eine neue E-Mail an.",
+			"missing_code": "Der Link enthält keinen Bestätigungscode."
+		}
+	},
+
 	"currency":
 	{
 		"title": "Wechselkurse",
@@ -37,31 +110,5 @@
 		"light": "Hell",
 		"dark": "Dunkel",
 		"system": "System"
-	},
-
-	"auth":
-	{
-		"idle":
-		{
-			"title": "Bist du noch da?",
-			"description": "Sitzung läuft in {seconds} s ab.",
-			"stay": "Ich bin hier",
-			"logout": "Abmelden"
-		},
-
-		"errors":
-		{
-			"invalid_credentials": "Falsche E-Mail oder falsches Passwort.",
-			"email_not_confirmed": "Bestätigen Sie Ihre E-Mail über den Link in der Nachricht.",
-			"registration_failed": "Diese E-Mail ist bereits registriert.",
-			"rate_limited": "Zu viele Versuche. Versuchen Sie es in einer Minute erneut.",
-			"invalid_session": "Sitzung ist ungültig. Melden Sie sich erneut an.",
-			"security": "Sicherheitsfehler. Seite neu laden und erneut versuchen.",
-			"password_invalid_length": "Passwort muss 12–128 Zeichen enthalten.",
-			"profile_invalid_name": "Name muss 1–100 Zeichen enthalten.",
-			"email_invalid": "Ungültige E-Mail-Adresse.",
-			"provider_unavailable": "Der Authentifizierungsdienst ist vorübergehend nicht verfügbar. Bitte später erneut versuchen.",
-			"generic": "Aktion konnte nicht ausgeführt werden."
-		}
 	}
 }

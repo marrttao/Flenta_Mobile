@@ -1,4 +1,7 @@
-import { useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+
+import { resolveErrorMessage } from '@/api/errors';
+import { useTranslation } from '@/features/localization';
 
 
 
@@ -9,7 +12,6 @@ interface UseActionResult
 	message: string;
 
 	setMessage: (message: string) => void;
-
 	run: (action: () => Promise<void>) => Promise<void>;
 }
 
@@ -17,25 +19,34 @@ interface UseActionResult
 
 function useAction(): UseActionResult
 {
+	const { translate } = useTranslation();
+
 	const [busy, setBusy] = useState(false);
 	const [error, setError] = useState('');
 	const [message, setMessage] = useState('');
 
 	const locked = useRef(false);
 
-	const run = async (action: () => Promise<void>) =>
-	{
-		if (locked.current) { return; }
+	const translateRef = useRef(translate);
+	useEffect(() => { translateRef.current = translate; }, [translate]);
 
-		locked.current = true;
-		setBusy(true);
-		setError('');
-		setMessage('');
+	const run = useCallback
+	(
+		async (action: () => Promise<void>) =>
+		{
+			if (locked.current) { return; }
 
-		try { await action(); }
-		catch (failure) { setError(failure instanceof Error ? failure.message : 'Не вдалося виконати дію.'); }
-		finally { locked.current = false; setBusy(false); }
-	};
+			locked.current = true;
+			setBusy(true);
+			setError('');
+			setMessage('');
+
+			try { await action(); }
+			catch (failure) { setError(resolveErrorMessage(failure, translateRef.current)); }
+			finally { locked.current = false; setBusy(false); }
+		},
+		[]
+	);
 
 	return { busy, error, message, setMessage, run };
 }

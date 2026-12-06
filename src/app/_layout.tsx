@@ -60,9 +60,11 @@ function RootLayout()
 	return (
 		<SafeAreaProvider>
 			<ThemeProvider>
-				<ThemedApp/>
+				<LocalizationProvider>
+					<ThemedApp/>
 				
-				{ !splashDone && (<SplashOverlay onFinish={() => setSplashDone(true)}/>) }
+					{ !splashDone && (<SplashOverlay onFinish={() => setSplashDone(true)}/>) }
+				</LocalizationProvider>
 			</ThemeProvider>
 		</SafeAreaProvider>
 	);
@@ -75,18 +77,17 @@ function ThemedApp()
 	return (
 		<>
 			<StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
-			<LocalizationProvider>
-				<ToastProvider>
-					<QueryClientProvider client={queryClient}>
-						<AuthProvider>
-							<KycProvider>
-								<Stack screenOptions={{ headerShown: false }}/>
-								<IdleTimeoutHost/>
-							</KycProvider>
-						</AuthProvider>
-					</QueryClientProvider>
-				</ToastProvider>
-			</LocalizationProvider>
+			
+			<ToastProvider>
+				<QueryClientProvider client={queryClient}>
+					<AuthProvider>
+						<KycProvider>
+							<Stack screenOptions={{ headerShown: false }}/>
+							<IdleTimeoutHost/>
+						</KycProvider>
+					</AuthProvider>
+				</QueryClientProvider>
+			</ToastProvider>
 		</>
 	);
 }

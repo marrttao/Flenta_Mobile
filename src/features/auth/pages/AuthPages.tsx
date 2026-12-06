@@ -98,7 +98,7 @@ function EmailCallbackPage({ purpose }: EmailCallbackPageProps)
 
 	const translateError = useApiError();
 	const translateErrorRef = useRef(translateError);
-	translateErrorRef.current = translateError;
+	useEffect(() => { translateErrorRef.current = translateError; }, [translateError]);
 
 	const [result, setResult] = useState<{ key: string; error: string } | null>(null);
 

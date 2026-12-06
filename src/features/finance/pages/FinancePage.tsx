@@ -7,7 +7,7 @@ import { createFinanceApi } from '../api/financeApi';
 import type { Account, Card, Transaction } from '../../banking/types';
 import { AccountPicker } from '../../banking/components/AccountPicker';
 import { money, parseAmount } from '../../banking/utils/money';
-import { transactionMessage } from '../../banking/utils/transaction';
+import { describeTransaction } from '../../banking/utils/transaction';
 import type { ExchangeQuote } from '../types';
 import { GoalPanel } from '../components/GoalPanel';
 import { localDate, parseDeadline } from '../utils/date';
@@ -31,11 +31,19 @@ export function FinancePage() {
   const fingerprint = JSON.stringify([sourceId, destination, amount]); const currentQuote = quote?.fingerprint === fingerprint ? quote.value : null;
   const [goalName, setGoalName] = useState(''); const [target, setTarget] = useState(''); const [deadline, setDeadline] = useState('');
   const [cardId, setCardId] = useState(''); const [purchaseAmount, setPurchaseAmount] = useState('');
+
   const perform = (work: () => Promise<unknown>) => void action.run(async () => {
     const result = await work();
-    action.setMessage(result && typeof result === 'object' && 'kind' in result ? transactionMessage(result as Transaction) : 'Зміни збережено.');
+    if (result && typeof result === 'object' && 'kind' in result) {
+      const outcome = describeTransaction(result as Transaction);
+      if (!outcome.ok) throw new Error(outcome.error);
+      action.setMessage(outcome.message);
+    } else {
+      action.setMessage('Зміни збережено.');
+    }
     await Promise.all([main.reload(), analytics.reload()]);
   });
+
   return <Page title="Фінанси" headerShown><Message error={action.error || main.error} text={action.message} />{main.pending && <Loader overlay/>}
     <Button title="Оновити" secondary disabled={action.busy || main.pending} onPress={() => { void main.reload(); void rates.reload(); void analytics.reload(); }} />
     <Panel><Text style={styles.heading}>Курси валют</Text><Message error={rates.error} />{rates.data && <><Text style={styles.muted}>{rates.data.source} · {rates.data.date}</Text>

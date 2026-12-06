@@ -8,7 +8,7 @@ import { AccountPicker } from '../components/AccountPicker';
 import { useResource } from '../../../hooks/useResource';
 import type { CardSecrets, Transaction, TransferQuote } from '../types';
 import { money, parseAmount } from '../utils/money';
-import { transactionMessage } from '../utils/transaction';
+import { describeTransaction } from '../utils/transaction';
 
 export function BankingPage() {
   const { request } = useAuth();
@@ -35,9 +35,16 @@ export function BankingPage() {
 
   const perform = (work: () => Promise<unknown>) => void action.run(async () => {
     const result = await work();
-    action.setMessage(result && typeof result === 'object' && 'kind' in result ? transactionMessage(result as Transaction) : 'Зміни збережено.');
+    if (result && typeof result === 'object' && 'kind' in result) {
+      const outcome = describeTransaction(result as Transaction);
+      if (!outcome.ok) throw new Error(outcome.error);
+      action.setMessage(outcome.message);
+    } else {
+      action.setMessage('Зміни збережено.');
+    }
     await resource.reload();
   });
+
   return <Page title="Мій банк" headerShown><Message error={action.error || resource.error} text={action.message} />
     <Button title="Оновити" secondary disabled={resource.pending || action.busy} onPress={() => void resource.reload()} />{resource.pending && <Loader overlay/>}
     <Panel><Text style={styles.heading}>Рахунки</Text>{accounts.map((account) => <View key={account.id} style={{ gap: 6 }}>

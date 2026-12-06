@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { resolveErrorMessage } from '@/api/errors';
 import { useTranslation } from '@/features/localization';
@@ -28,7 +28,7 @@ function useAction(): UseActionResult
 	const locked = useRef(false);
 
 	const translateRef = useRef(translate);
-	translateRef.current = translate;
+	useEffect(() => { translateRef.current = translate; }, [translate]);
 
 	const run = useCallback
 	(

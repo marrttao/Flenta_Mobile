@@ -24,9 +24,8 @@ const KycContext = createContext<KycContextValue | null>(null);
 export function KycProvider({ children }: PropsWithChildren) {
   const { user, request, kycEpoch } = useAuth();
   const { translate } = useTranslation();
-  const translateRef = useRef(translate);
-  translateRef.current = translate;
-
+	const translateRef = useRef(translate);
+	useEffect(() => { translateRef.current = translate; }, [translate]);
   const owner = user?.id;
   const identity = `${owner ?? ''}:${kycEpoch}`;
   const latest = useRef(identity);

@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useFocusEffect } from 'expo-router';
 
 import { resolveErrorMessage } from '@/api/errors';
@@ -7,7 +7,7 @@ import { useTranslation } from '@/features/localization';
 export function useResource<T>(loader: () => Promise<T>) {
   const { translate } = useTranslation();
   const translateRef = useRef(translate);
-  translateRef.current = translate;
+  useEffect(() => { translateRef.current = translate; }, [translate]);
 
   const generation = useRef(0);
   const [data, setData] = useState<T | null>(null);

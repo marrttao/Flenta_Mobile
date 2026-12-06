@@ -12,7 +12,7 @@ const labels: Record<string, string> = { NotStarted: 'Перевірку ще н
 export function KycPage() {
   const auth = useAuth(); const kyc = useKyc(); const action = useAction();
   if (auth.isRestoringSession) return <Page title="Підтвердження особи"><Loader overlay/></Page>;
-  if (!auth.user) return <Redirect href="/auth/sign-in" />;
+  if (!auth.user) return <Redirect href="/auth/log-in" />;
   if (kyc.status?.canAccess) return <Redirect href="/banking" />;
   return <Page title="Підтвердження особи"><Panel><Text style={styles.text}>Перед банківськими операціями підтвердь особу через Didit.</Text>
     {kyc.pending ? <Loader overlay/> : <Text style={styles.heading}>{labels[kyc.status?.status ?? ''] ?? kyc.status?.status ?? 'Статус недоступний'}</Text>}

@@ -10,6 +10,79 @@
 		"empty": "No data"
 	},
 
+	"splash":
+	{
+		"slogan": "Your money. Your flow."
+	},
+
+	"welcome":
+	{
+		"title_1": "More control.",
+		"title_2": "Less noise.",
+
+		"slogan": "Your finances, completely streamlined.",
+
+		"create_account": "Create Account",
+		"login": "Log In"
+	},
+
+	"auth":
+	{
+		"idle":
+		{
+			"title": "Are you still here?",
+			"description": "Session will expire in {seconds} s.",
+			"stay": "I'm here",
+			"logout": "Log out"
+		},
+
+		"errors":
+		{
+			"invalid_credentials": "Incorrect email or password.",
+			"email_not_confirmed": "Confirm your email by clicking the link in the email.",
+			"registration_failed": "This email is already registered.",
+			"rate_limited": "Too many attempts. Try again in a minute.",
+			"invalid_session": "Session is invalid. Sign in again.",
+			"security": "Security error. Refresh the page and try again.",
+			"password_invalid_length": "Password must contain 12–128 characters.",
+			"profile_invalid_name": "Name must contain 1–100 characters.",
+			"email_invalid": "Invalid email address.",
+			"provider_unavailable": "Authentication service is temporarily unavailable. Please try again later.",
+			"generic": "Could not perform the action."
+		}
+	},
+
+	"errors":
+	{
+		"generic": "Could not perform the action.",
+
+		"client":
+		{
+			"invalid_path": "Invalid API path.",
+			"invalid_response": "The API returned an invalid response.",
+			"timeout": "Request was cancelled or timed out.",
+			"network": "Could not connect to the API. Check your connection.",
+			"unauthorized": "Session is invalid. Sign in again."
+		},
+
+		"amount":
+		{
+			"invalid_precision": "Enter an amount with up to two decimal places.",
+			"out_of_range": "Amount must be greater than zero and not exceed 10,000,000,000."
+		},
+
+		"date":
+		{
+			"invalid_format": "Date must be in YYYY-MM-DD format."
+		},
+
+		"callback":
+		{
+			"invalid": "The link is invalid or has expired. Request a new email.",
+			"missing_code": "The link does not contain a confirmation code."
+		}
+	},
+
 	"currency":
 	{
 		"title": "Currency Rates",
@@ -37,31 +110,5 @@
 		"light": "Light",
 		"dark": "Dark",
 		"system": "System"
-	},
-
-	"auth":
-	{
-		"idle":
-		{
-			"title": "Are you still here?",
-			"description": "Session will expire in {seconds} s.",
-			"stay": "I'm here",
-			"logout": "Log out"
-		},
-
-		"errors":
-		{
-			"invalid_credentials": "Incorrect email or password.",
-			"email_not_confirmed": "Confirm your email by clicking the link in the email.",
-			"registration_failed": "This email is already registered.",
-			"rate_limited": "Too many attempts. Try again in a minute.",
-			"invalid_session": "Session is invalid. Sign in again.",
-			"security": "Security error. Refresh the page and try again.",
-			"password_invalid_length": "Password must contain 12–128 characters.",
-			"profile_invalid_name": "Name must contain 1–100 characters.",
-			"email_invalid": "Invalid email address.",
-			"provider_unavailable": "Authentication service is temporarily unavailable. Please try again later.",
-			"generic": "Could not perform the action."
-		}
 	}
 }

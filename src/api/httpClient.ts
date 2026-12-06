@@ -1,4 +1,4 @@
-import type { AuthRequestOptions } from '../types.ts';
+import type { AuthRequestOptions } from './types.ts';
 
 export class ApiError extends Error {
   readonly status: number;
@@ -18,7 +18,7 @@ export function createHttpClient(baseUrl: string, fetcher: typeof fetch = fetch)
   return async <T>(path: string, options: ApiRequestOptions = {}): Promise<T> => {
     // The token must only be sent to this backend, never to an absolute URL.
     if (!path.startsWith('/api/') || path.includes('://') || path.includes('\\')) {
-      throw new ApiError('Неправильний шлях API.', 0, 'client.invalid_path');
+      throw new ApiError('Invalid API path.', 0, 'client.invalid_path');
     }
     const controller = new AbortController();
     const cancel = () => controller.abort();
@@ -46,15 +46,21 @@ export function createHttpClient(baseUrl: string, fetcher: typeof fetch = fetch)
           ? Object.values(problem.errors).flat().filter((value): value is string => typeof value === 'string' && Boolean(value.trim())).join(' ') : '';
         const detail = typeof problem.detail === 'string' ? problem.detail.trim() : '';
         const title = typeof problem.title === 'string' ? problem.title.trim() : '';
-        throw new ApiError(validation || detail || title || 'Запит не виконано.', response.status,
+        throw new ApiError(validation || detail || title || 'Request failed.', response.status,
           typeof problem.code === 'string' ? problem.code : null);
       }
       if (response.status === 204) return null as T;
       try { return await response.json() as T; }
-      catch { throw new ApiError('API повернув некоректну відповідь.', response.status, 'client.invalid_response'); }
+      catch { throw new ApiError('API returned an invalid response.', response.status, 'client.invalid_response'); }
     } catch (error) {
       if (error instanceof ApiError) throw error;
-      throw new ApiError(controller.signal.aborted ? 'Запит перервано або час очікування вичерпано.' : 'Не вдалося підключитися до API. Перевір з’єднання.', 0);
+      throw new ApiError(
+        controller.signal.aborted
+          ? 'Request was aborted or timed out.'
+          : 'Failed to connect to API. Please check your connection.',
+        0,
+        controller.signal.aborted ? 'client.timeout' : 'client.network',
+      );
     } finally {
       clearTimeout(timeout);
       options.signal?.removeEventListener('abort', cancel);

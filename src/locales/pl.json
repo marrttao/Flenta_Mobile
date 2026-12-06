@@ -10,6 +10,79 @@
 		"empty": "Brak danych"
 	},
 
+	"splash":
+	{
+		"slogan": "Twoje pieniądze. Twój rytm."
+	},
+
+	"welcome":
+	{
+		"title_1": "Więcej kontroli.",
+		"title_2": "Mniej szumu.",
+
+		"slogan": "Twoje finanse, w pełni uporządkowane.",
+
+		"create_account": "Utwórz konto",
+		"login": "Zaloguj się"
+	},
+
+	"auth":
+	{
+		"idle":
+		{
+			"title": "Jesteś tu jeszcze?",
+			"description": "Sesja wygaśnie za {seconds} s.",
+			"stay": "Jestem tu",
+			"logout": "Wyloguj"
+		},
+
+		"errors":
+		{
+			"invalid_credentials": "Nieprawidłowy email lub hasło.",
+			"email_not_confirmed": "Potwierdź email, klikając link w wiadomości.",
+			"registration_failed": "Ten email jest już zarejestrowany.",
+			"rate_limited": "Zbyt wiele prób. Spróbuj ponownie za minutę.",
+			"invalid_session": "Sesja jest nieprawidłowa. Zaloguj się ponownie.",
+			"security": "Błąd bezpieczeństwa. Odśwież stronę i spróbuj ponownie.",
+			"password_invalid_length": "Hasło musi mieć 12–128 znaków.",
+			"profile_invalid_name": "Imię musi mieć 1–100 znaków.",
+			"email_invalid": "Nieprawidłowy adres email.",
+			"provider_unavailable": "Usługa uwierzytelniania jest tymczasowo niedostępna. Spróbuj ponownie później.",
+			"generic": "Nie udało się wykonać akcji."
+		}
+	},
+
+	"errors":
+	{
+		"generic": "Nie udało się wykonać akcji.",
+
+		"client":
+		{
+			"invalid_path": "Nieprawidłowa ścieżka API.",
+			"invalid_response": "API zwróciło nieprawidłową odpowiedź.",
+			"timeout": "Żądanie zostało anulowane lub przekroczono limit czasu.",
+			"network": "Nie udało się połączyć z API. Sprawdź połączenie.",
+			"unauthorized": "Sesja jest nieprawidłowa. Zaloguj się ponownie."
+		},
+
+		"amount":
+		{
+			"invalid_precision": "Wprowadź kwotę z dokładnością do dwóch miejsc po przecinku.",
+			"out_of_range": "Kwota musi być większa od zera i nie przekraczać 10 000 000 000."
+		},
+
+		"date":
+		{
+			"invalid_format": "Data musi być w formacie YYYY-MM-DD."
+		},
+
+		"callback":
+		{
+			"invalid": "Link jest nieprawidłowy lub wygasł. Poproś o nową wiadomość.",
+			"missing_code": "Link nie zawiera kodu potwierdzającego."
+		}
+	},
+
 	"currency":
 	{
 		"title": "Kursy walut",
@@ -37,31 +110,5 @@
 		"light": "Jasny",
 		"dark": "Ciemny",
 		"system": "Systemowy"
-	},
-
-	"auth":
-	{
-		"idle":
-		{
-			"title": "Jesteś tu jeszcze?",
-			"description": "Sesja wygaśnie za {seconds} s.",
-			"stay": "Jestem tu",
-			"logout": "Wyloguj"
-		},
-
-		"errors":
-		{
-			"invalid_credentials": "Nieprawidłowy email lub hasło.",
-			"email_not_confirmed": "Potwierdź email, klikając link w wiadomości.",
-			"registration_failed": "Ten email jest już zarejestrowany.",
-			"rate_limited": "Zbyt wiele prób. Spróbuj ponownie za minutę.",
-			"invalid_session": "Sesja jest nieprawidłowa. Zaloguj się ponownie.",
-			"security": "Błąd bezpieczeństwa. Odśwież stronę i spróbuj ponownie.",
-			"password_invalid_length": "Hasło musi mieć 12–128 znaków.",
-			"profile_invalid_name": "Imię musi mieć 1–100 znaków.",
-			"email_invalid": "Nieprawidłowy adres email.",
-			"provider_unavailable": "Usługa uwierzytelniania jest tymczasowo niedostępna. Spróbuj ponownie później.",
-			"generic": "Nie udało się wykonać akcji."
-		}
 	}
 }

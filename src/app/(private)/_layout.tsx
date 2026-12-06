@@ -11,7 +11,7 @@ export default function PrivateLayout()
 	const { theme } = useTheme();
 
 	if (auth.isRestoringSession) return <Page title="Flenta"><Loader overlay/></Page>;
-	if (!auth.user) return <Redirect href="/auth/sign-in" />;
+	if (!auth.user) return <Redirect href="/auth/login-in" />;
 	if (kyc.pending) return <Page title="Перевірка доступу"><Loader overlay/></Page>;
 	if (!kyc.status?.canAccess) return <Redirect href="/kyc" />;
 

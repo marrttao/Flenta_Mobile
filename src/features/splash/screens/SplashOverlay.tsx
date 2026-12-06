@@ -4,6 +4,7 @@ import { Animated, Easing, Text, View } from 'react-native';
 import type { AppTheme } from '../../theme/types';
 
 import { useThemedStyles } from '../../theme/hooks/useThemedStyles';
+import { useTranslation } from '@/features/localization';
 
 import { FlentaLogo } from '../../../components/FlentaLogo/index';
 
@@ -27,6 +28,8 @@ const createStyles = (theme: AppTheme) =>
             justifyContent: 'center',
 
             backgroundColor: theme.colors.neutral.bg,
+
+            zIndex: theme.zIndex.modal
         },
         
         center:
@@ -74,8 +77,10 @@ const createStyles = (theme: AppTheme) =>
 
 
 
-function SplashOverlay({ onFinish, minDurationMs = 200 }: SplashOverlayProps)
+function SplashOverlay({ onFinish, minDurationMs = 2000 }: SplashOverlayProps)
 {
+    const { translate } = useTranslation();
+    
     // @ts-expect-error
 	const styles = useThemedStyles(createStyles);
 
@@ -122,14 +127,14 @@ function SplashOverlay({ onFinish, minDurationMs = 200 }: SplashOverlayProps)
 		<Animated.View style={[styles.root, { opacity }]}>
 			<View style={styles.center}>
 				<FlentaLogo/>
-				<Text style={styles.tagline}>Your money. Your flow.</Text>
+				<Text style={styles.tagline}>{translate('splash.slogan')}</Text>
 			</View>
 
 			<View style={styles.bottom}>
 				<View style={styles.loadingTrack}>
 					<Animated.View style={[styles.loadingBar, { transform: [{ translateX }] }]} />
 				</View>
-				<Text style={styles.loadingLabel}>Loading...</Text>
+				<Text style={styles.loadingLabel}>{translate('common.loading')}</Text>
 			</View>
 		</Animated.View>
 	);

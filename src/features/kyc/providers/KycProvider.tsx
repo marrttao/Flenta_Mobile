@@ -1,7 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type PropsWithChildren } from 'react';
 import { AppState } from 'react-native';
-import { useAuth } from '../../auth/providers/AuthProvider';
+import { useAuth } from '@/features/auth/providers/AuthProvider';
 import { kycApi, type KycStatus } from '../api/kycApi';
+import { resolveErrorMessage } from '@/api/errors';
+import { useTranslation } from '@/features/localization';
 
 const KYC_ENABLED = !['false', '0', 'no'].includes(
   (process.env.EXPO_PUBLIC_ENABLE_KYC ?? 'true').trim().toLowerCase(),
@@ -21,6 +23,10 @@ const KycContext = createContext<KycContextValue | null>(null);
 
 export function KycProvider({ children }: PropsWithChildren) {
   const { user, request, kycEpoch } = useAuth();
+  const { translate } = useTranslation();
+  const translateRef = useRef(translate);
+  translateRef.current = translate;
+
   const owner = user?.id;
   const identity = `${owner ?? ''}:${kycEpoch}`;
   const latest = useRef(identity);
@@ -38,7 +44,13 @@ export function KycProvider({ children }: PropsWithChildren) {
       if (latest.current === identity) setResult({ identity, status, error: '' });
       return status;
     }).catch((failure: unknown) => {
-      if (latest.current === identity) setResult({ identity, status: null, error: failure instanceof Error ? failure.message : 'Не вдалося перевірити статус.' });
+      if (latest.current === identity) {
+        setResult({
+          identity,
+          status: null,
+          error: resolveErrorMessage(failure, translateRef.current),
+        });
+      }
       throw failure;
     }).finally(() => { if (inFlight.current?.promise === promise) inFlight.current = null; });
     inFlight.current = { identity, promise };

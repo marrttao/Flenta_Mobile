@@ -1,14 +1,17 @@
-import { Text } from 'react-native';
+import { useEffect } from 'react';
 import { Redirect, router } from 'expo-router';
 
 import type { AppTheme } from '@/features/theme';
 
+import { LANGUAGES } from '@/features/localization/';
+
 import { useDeviceProperties } from '@/hooks/useDeviceProperties';
 import { useAuth } from '@/features/auth/providers/AuthProvider';
 import { useThemedStyles } from '@/features/theme';
+import { useTranslation } from '@/features/localization';
 
 import { Image } from 'react-native';
-import { View } from 'react-native';
+import { View, Text } from 'react-native';
 import { Button, Loader, Page } from '../components/ui';
 import { FlentaLogo } from '@/components/FlentaLogo';
 
@@ -64,28 +67,32 @@ const createStyles = (theme: AppTheme) =>
 function Index()
 {
 	const { user, isRestoringSession } = useAuth();
+	const { translate, setLanguage } = useTranslation();
+
 	// @ts-expect-error
 	const styles = useThemedStyles(createStyles);
 	const { width: screenWidth } = useDeviceProperties();
 
+	useEffect
+	(
+		() =>
+		{
+			if (__DEV__)
+			{
+				const lang_num: number = 0;
+				setLanguage(LANGUAGES[lang_num].reduction);
+			}
+		},
+		[setLanguage]
+	);
+
 	if (isRestoringSession) { return <Page title="Flenta"><Loader overlay size='large'/></Page>; }
 	if (user) { return <Redirect href="/banking"/>; }
-	if (!__DEV__) { return <Redirect href="/auth/sign-in"/>; }
-	
-	const testing_mode: boolean = true;
-	if (testing_mode) { return <Redirect href="/tests"/>; }
-
-	// return (
-	// 	<Page title="Flenta">
-	// 		<Text style={styles.text}>HELLO WORLD!</Text>
-
-	// 		<Button title="Sign In" onPress={() => router.push('/auth/sign-in')}/>
-	// 		<Button title="Sign Up" secondary onPress={() => router.push('/auth/sign-up')}/>
-
-	// 		<Text style={styles.heading}>Developer</Text>
-	// 		<Button title="Tests" secondary onPress={() => router.push('/tests')}/>
-	// 	</Page>
-	// );
+	if (__DEV__)
+	{
+		const testing_mode: boolean = false;
+		if (testing_mode) { return <Redirect href="/tests"/>; }
+	}
 	
 	return (
 		<Page title="Welcome" non_scrollable>
@@ -94,10 +101,10 @@ function Index()
 			</View>
 
 			<View style={styles.texts}>
-				<Text style={styles.title}>More Control.</Text>
-				<Text style={styles.title}>Less noise.</Text>
+				<Text style={styles.title}>{translate('welcome.title_1')}</Text>
+				<Text style={styles.title}>{translate('welcome.title_2')}</Text>
 
-				<Text style={styles.description}>Your finances, completely streamlined.</Text>
+				<Text style={styles.description}>{translate('welcome.slogan')}</Text>
 			</View>
 
 			{
@@ -105,8 +112,8 @@ function Index()
 				<Image source={ribbonsSource} style={[styles.ribbons, { width: screenWidth }]}/>
 			}
 
-			<Button title="Create account" onPress={() => router.push('/auth/sign-in')} icon/>
-			<Button title="Log in" onPress={() => router.push('/auth/sign-in')} secondary/>
+			<Button title={translate('welcome.create_account')} onPress={() => router.push('/auth/sign-up')} icon/>
+			<Button title={translate('welcome.login')} onPress={() => router.push('/auth/log-in')} secondary/>
 		</Page>
 	)
 }

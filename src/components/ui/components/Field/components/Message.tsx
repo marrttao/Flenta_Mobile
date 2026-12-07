@@ -1,0 +1,127 @@
+import type { AppTheme } from '@/features/theme/types';
+
+import { useThemedStyles } from '@/features/theme/hooks/useThemedStyles';
+import { useEffect, useRef, useState } from 'react';
+
+import { Animated, Text, LayoutAnimation, Platform, UIManager } from 'react-native';
+
+
+
+if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental)
+{
+	UIManager.setLayoutAnimationEnabledExperimental(true);
+}
+
+
+
+const createStyles = (theme: AppTheme) =>
+(
+	{
+		base:
+		{
+			marginTop: -theme.radii.lg, 
+			
+			paddingTop: theme.radii.lg + theme.spacing.sm, 
+			paddingHorizontal: theme.spacing.md,
+			paddingBottom: theme.spacing.sm,
+			
+			borderBottomLeftRadius: theme.radii.lg,
+			borderBottomRightRadius: theme.radii.lg,
+			
+			...theme.typography.bodyText,
+
+			overflow: 'hidden',
+			zIndex: theme.zIndex.underbase
+		},
+
+		error:
+		{
+			backgroundColor: theme.colors.feedback.error,
+		},
+		success:
+		{
+			backgroundColor: theme.colors.feedback.success,
+		},
+		
+		text:
+		{
+			color: theme.colors.neutral.primary,
+		}
+	}
+);
+
+
+
+interface MessageProps
+{
+	error?: string;
+	text?: string;
+}
+
+
+
+function Message({ error, text }: MessageProps)
+{
+	// @ts-expect-error
+	const styles = useThemedStyles(createStyles);
+	
+	const [content, setContent] = useState<{ error?: string; text?: string } | null>(() => error ? { error } : text ? { text } : null);
+	
+	const opacity = useRef(new Animated.Value(content ? 1 : 0)).current;
+	const translateY = useRef(new Animated.Value(content ? 0 : -10)).current;
+
+	useEffect
+	(
+		() =>
+		{
+			if (error || text)
+			{
+				LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+				setContent({ error, text });
+
+				Animated.parallel
+				(
+					[
+						Animated.timing(opacity, { toValue: 1, duration: 200, useNativeDriver: true }),
+						Animated.timing(translateY, { toValue: 0, duration: 200, useNativeDriver: true })
+					]
+				).start();
+			}
+			else if (content)
+			{
+				Animated.parallel
+				(
+					[
+						Animated.timing(opacity, { toValue: 0, duration: 200, useNativeDriver: true }),
+						Animated.timing(translateY, { toValue: -10, duration: 200, useNativeDriver: true })
+					]
+				).start
+				(
+					({ finished }) =>
+					{
+						if (finished)
+						{
+							LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+							setContent(null);
+						}
+					}
+				);
+			}
+		},
+		[error, text] 
+	);
+
+	if (!content) { return null; }
+
+	return (
+		<Animated.View style={[styles.base, content.error ? styles.error : styles.success, { opacity, transform: [{ translateY }] }]}>
+			<Text accessibilityRole={content.error ? 'alert' : undefined} style={styles.text}>{content.error || content.text}</Text>
+		</Animated.View>
+	);
+}
+
+
+
+export type { MessageProps };
+
+export { Message };

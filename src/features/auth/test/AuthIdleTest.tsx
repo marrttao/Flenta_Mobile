@@ -82,7 +82,7 @@ function AuthIdleTest()
 		if (!auth.user)
 		{
 			setSnapshotJson(null);
-			setResult('Not logged in — nothing to snapshot.');
+			setResult('Not logged in - nothing to snapshot.');
 			return;
 		}
 

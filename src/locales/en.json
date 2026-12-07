@@ -12,7 +12,8 @@
 
 	"splash":
 	{
-		"slogan": "Your money. Your flow."
+		"slogan_1": "Your money.",
+		"slogan_2": "Your flow."
 	},
 
 	"welcome":
@@ -36,6 +37,34 @@
 			"logout": "Log out"
 		},
 
+		"login":
+		{
+			"header":
+			{
+				"title": "Log In",
+				"welcome_back": "Welcome back!",
+				"description": "Log in for a simpler way to manage your money."
+			},
+
+			"fields":
+			{
+				"phone_number": "Phone Number",
+				"password": "Password",
+				
+				"forgot_password?": "Forgot password?"
+			},
+
+			"footer":
+			{
+				"button": "Log In",
+
+				"new?": "New to FLENTA?",
+				"create_account": "Create an account",
+
+				"secured": "Secure connection · Your data is protected"
+			}
+		},
+
 		"errors":
 		{
 			"invalid_credentials": "Incorrect email or password.",
@@ -44,11 +73,27 @@
 			"rate_limited": "Too many attempts. Try again in a minute.",
 			"invalid_session": "Session is invalid. Sign in again.",
 			"security": "Security error. Refresh the page and try again.",
-			"password_invalid_length": "Password must contain 12–128 characters.",
 			"profile_invalid_name": "Name must contain 1–100 characters.",
 			"email_invalid": "Invalid email address.",
 			"provider_unavailable": "Authentication service is temporarily unavailable. Please try again later.",
-			"generic": "Could not perform the action."
+			"generic": "Could not perform the action.",
+			
+			"invalid_phone":
+			{
+				"title": "The phone number is invalid",
+				"description": "Please enter a valid phone number."
+			},
+			
+			"password_too_short":
+			{
+				"title": "The password is too short",
+				"description": "Password must be at least 12 characters long."
+			},
+			"password_too_long":
+			{
+				"title": "The password is too long",
+				"description": "Password must be a maximum of 128 characters."
+			}
 		}
 	},
 

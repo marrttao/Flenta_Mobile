@@ -16,9 +16,13 @@ function createAuth() {
   const exchanges = new Map<string, Promise<void>>();
   return {
     sessions,
-    login: async (email: string, password: string) => {
+    // login: async (email: string, password: string) => {
+    //   const version = sessions.beginAuthentication();
+    //   await sessions.completeAuthentication(await api.login(email.trim(), password), version);
+    // },
+    login: async (phone: string, password: string) => {
       const version = sessions.beginAuthentication();
-      await sessions.completeAuthentication(await api.login(email.trim(), password), version);
+      await sessions.completeAuthentication(await api.login(phone, password), version);
     },
     register: async (email: string, password: string, name: string) => {
       const version = sessions.beginAuthentication();

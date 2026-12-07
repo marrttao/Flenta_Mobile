@@ -12,8 +12,10 @@ const API_TESTS: Record<string, ComponentType> = {};
 
 
 function registerFeatureTest(name: string, component: ComponentType) { FEATURES_TESTS[name] = component; }
+
 function registerUiTest(name: string, component: ComponentType) { UI_TESTS[name] = component; }
 function registerDefaultUiTest(name: string, component: ComponentType) { DEFAULT_UI_TESTS[name] = component; }
+
 function registerApiTest(name: string, component: ComponentType) { API_TESTS[name] = component; }
 
 

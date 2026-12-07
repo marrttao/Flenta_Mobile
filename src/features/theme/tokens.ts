@@ -35,16 +35,23 @@ const palette =
 			lightActionLink: 		  '#5146E5',
 
 		// Feedback Primitives
-			lightSuccess: '#C1F7DA',
-			lightWarning: '#FFE8BB',
-			lightError: '#FBD3D9',
-			lightInfo: '#C6BCFF',
+			// From Figma
+				lightSuccess: '#C1F7DA',
+				lightWarning: '#FFE8BB',
+				lightError: '#FBD3D9',
+				lightInfo: '#C6BCFF',
+			
+			// Own (from black theme)
+				// lightSuccess: '#1A4336',
+				// lightWarning: '#6C4B1E',
+				// lightError: '#602135',
+				// lightInfo: '#1E3A5F',
 
 	// Dark Mode
 		// Neutral
 			darkBg:         '#15151E',
 			darkBase:       '#20202C',
-			darkDivider:    '#3D384D',
+			darkDivider:    '#3D3B4D',
 			darkPrimary:    '#FAF2FA',
 			darkSecondary:  '#B9B5C9',
 			darkTertiary:   '#9692A7',
@@ -57,15 +64,24 @@ const palette =
 			darkActionLink: 		 '#A99AFF',
 
 		// Feedback Primitives
-			darkSuccess: '#1A4336',
-			darkWarning: '#6C4B1E',
-			darkError: '#602135',
+			// From Figma
+				darkSuccess: '#1A4336',
+				darkWarning: '#6C4B1E',
+				darkError: '#602135',
+			
+			// Own (from black theme)
+				darkInfo: '#1E3A5F',
+
+				// darkSuccess: '#C1F7DA',
+				// darkWarning: '#FFE8BB',
+				// darkError: '#FBD3D9',
+				// darkInfo: '#C6BCFF',
 
 
 
 	white:          '#FFFFFF',
 	black:          '#000000',
-	transparent: 'transparent',
+	transparent:    'transparent',
 } as const;
 
 const fonts =
@@ -117,6 +133,7 @@ const opacity =
 
 const zIndex =
 {
+	underbase: -1,
 	base: 0,
 	dropdown: 100,
 	modal: 200,

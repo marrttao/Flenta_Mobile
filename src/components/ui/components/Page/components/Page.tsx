@@ -33,7 +33,7 @@ const createStyles = (theme: AppTheme) =>
             alignSelf: 'center' as const,
             
 			padding: theme.spacing.xl,
-			paddingBottom: theme.spacing.huge,
+			
 			gap: theme.spacing.lg,
 		},
 		

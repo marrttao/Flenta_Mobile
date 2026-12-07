@@ -12,7 +12,8 @@
 
 	"splash":
 	{
-		"slogan": "Twoje pieniądze. Twój rytm."
+		"slogan_1": "Twoje pieniądze.",
+		"slogan_2": "Twój rytm."
 	},
 
 	"welcome":
@@ -36,6 +37,34 @@
 			"logout": "Wyloguj"
 		},
 
+		"login":
+		{
+			"header":
+			{
+				"title": "Zaloguj się",
+				"welcome_back": "Witamy ponownie!",
+				"description": "Zaloguj się, aby łatwiej zarządzać swoimi finansami."
+			},
+
+			"fields":
+			{
+				"phone_number": "Numer telefonu",
+				"password": "Hasło",
+
+				"forgot_password?": "Nie pamiętasz hasła?"
+			},
+
+			"footer":
+			{
+				"button": "Zaloguj się",
+
+				"new?": "Jesteś pierwszy raz w FLENTA?",
+				"create_account": "Utwórz konto",
+				
+				"secured": "Bezpieczne połączenie · Twoje dane są chronione"
+			}
+		},
+
 		"errors":
 		{
 			"invalid_credentials": "Nieprawidłowy email lub hasło.",
@@ -48,7 +77,24 @@
 			"profile_invalid_name": "Imię musi mieć 1–100 znaków.",
 			"email_invalid": "Nieprawidłowy adres email.",
 			"provider_unavailable": "Usługa uwierzytelniania jest tymczasowo niedostępna. Spróbuj ponownie później.",
-			"generic": "Nie udało się wykonać akcji."
+			"generic": "Nie udało się wykonać akcji.",
+			
+			"invalid_phone":
+			{
+				"title": "Nieprawidłowy numer telefonu",
+				"description": "Wprowadź prawidłowy numer telefonu."
+			},
+			
+			"password_too_short":
+			{
+				"title": "Hasło jest za krótkie",
+				"description": "Hasło musi mieć co najmniej 12 znaków."
+			},
+			"password_too_long":
+			{
+				"title": "Hasło jest za długie",
+				"description": "Hasło może mieć maksymalnie 128 znaków."
+			}
 		}
 	},
 

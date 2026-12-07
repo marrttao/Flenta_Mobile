@@ -12,7 +12,8 @@
 
 	"splash":
 	{
-		"slogan": "Dein Geld. Dein Flow."
+		"slogan_1": "Dein Geld.",
+		"slogan_2": "Dein Flow."
 	},
 
 	"welcome":
@@ -36,6 +37,35 @@
 			"logout": "Abmelden"
 		},
 
+		"login":
+		{
+			"header":
+			{
+				"title": "Anmelden",
+				"welcome_back": "Willkommen zurück!",
+				"description": "Melde dich an, um deine Finanzen einfacher zu verwalten."
+			},
+
+			"fields":
+			{
+				"phone_number": "Telefonnummer",
+				"password": "Passwort",
+				
+				"forgot_password?": "Passwort vergessen?"
+			},
+
+			"footer":
+			{
+				"button": "Anmelden",
+
+				"new?": "Neu bei FLENTA?",
+				"create_account": "Konto erstellen",
+
+				"secured": "Sichere Verbindung · Deine Daten sind geschützt"
+			}
+		},
+
+
 		"errors":
 		{
 			"invalid_credentials": "Falsche E-Mail oder falsches Passwort.",
@@ -48,7 +78,24 @@
 			"profile_invalid_name": "Name muss 1–100 Zeichen enthalten.",
 			"email_invalid": "Ungültige E-Mail-Adresse.",
 			"provider_unavailable": "Der Authentifizierungsdienst ist vorübergehend nicht verfügbar. Bitte später erneut versuchen.",
-			"generic": "Aktion konnte nicht ausgeführt werden."
+			"generic": "Aktion konnte nicht ausgeführt werden.",
+
+			"invalid_phone":
+			{
+				"title": "Die Telefonnummer ist ungültig",
+				"description": "Bitte geben Sie eine gültige Telefonnummer ein."
+			},
+			
+			"password_too_short":
+			{
+				"title": "Das Passwort ist zu kurz",
+				"description": "Das Passwort muss mindestens 12 Zeichen lang sein."
+			},
+			"password_too_long":
+			{
+				"title": "Das Passwort ist zu lang",
+				"description": "Das Passwort darf maximal 128 Zeichen lang sein."
+			}
 		}
 	},
 

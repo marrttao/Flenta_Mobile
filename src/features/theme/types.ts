@@ -1,6 +1,7 @@
 import type { TextStyle } from 'react-native';
 
 import type {
+	fontWeights,
 	spacing,
 	radii,
 	opacity,
@@ -94,6 +95,7 @@ interface AppTheme
 {
 	scheme: ColorScheme;
 
+	fontWeights: typeof fontWeights;
 	colors: ThemeColors;
 	typography: ThemeTypography;
 	spacing: typeof spacing;

@@ -5,7 +5,6 @@ import { Text } from 'react-native';
 import { Page } from '../../../components/Page/components/Page';
 import { Panel } from '../../../components/Panel/components/Panel';
 import { Button } from '../../../components/Button/components/Button';
-import { Message } from '../../../components/Message/components/Message';
 
 
 
@@ -40,7 +39,7 @@ function UseActionTest()
 				<Text>busy: {String(action.busy)}</Text>
 				<Text>counter: {counter}</Text>
 
-				<Message error={action.error} text={action.message}/>
+				<Text>{action.error}{action.message}</Text>
 
 				<Button title="Success" disabled={action.busy} onPress={handleSuccess}/>
 				<Button title="Failure" secondary disabled={action.busy} onPress={handleFailure}/>

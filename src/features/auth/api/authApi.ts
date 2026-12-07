@@ -3,8 +3,10 @@ import type { AuthSession, RegistrationResult } from '../types';
 
 export function createAuthApi(request: ApiRequest) {
   return {
-    login: (email: string, password: string) =>
-      request<AuthSession>('/api/auth/login', { method: 'POST', body: { email, password } }),
+    // login: (email: string, password: string) =>
+    //   request<AuthSession>('/api/auth/login', { method: 'POST', body: { email, password } }),
+    login: (phone: string, password: string) =>
+      request<AuthSession>('/api/auth/login', { method: 'POST', body: { phone, password } }),
     register: (email: string, password: string, displayName: string, codeChallenge: string) =>
       request<RegistrationResult>('/api/auth/register', { method: 'POST', body: { email, password, displayName, codeChallenge, client: 'mobile' } }),
     refresh: (refreshToken: string) =>

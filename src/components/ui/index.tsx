@@ -52,37 +52,38 @@
 //   return { busy, error, message, setMessage, run };
 // }
 
+export function Message({ error, text }: { error?: string; text?: string }) {
+  return <>{error}</>;
+}
 
 
 // Primitives
-export type { PageProps } from './components/Page/components/Page';
-export type { PanelProps } from './components/Panel/components/Panel';
-export type { ButtonProps } from './components/Button/components/Button';
-export type { FieldProps } from './components/Field/components/Field';
-export type { MessageProps } from './components/Message/components/Message';
-export type { UseActionResult } from './hooks/useAction/hooks/useAction';
+export type { PageProps } from './components/Page';
+export type { PanelProps } from './components/Panel';
+export type { ButtonProps } from './components/Button';
+export type { FieldProps } from './components/Field';
+export type { UseActionResult } from './hooks/useAction';
 
-export { Page } from './components/Page/components/Page';
-export { Panel } from './components/Panel/components/Panel';
-export { Button } from './components/Button/components/Button';
-export { Field } from './components/Field/components/Field';
-export { Message } from './components/Message/components/Message';
-export { useAction } from './hooks/useAction/hooks/useAction';
+export { Page } from './components/Page';
+export { Panel } from './components/Panel';
+export { Button } from './components/Button';
+export { Field } from './components/Field';
+export { useAction } from './hooks/useAction';
 
 // Loader
-export type { LoaderProps } from './components/Loader/components/Loader';
-export { Loader } from './components/Loader/components/Loader';
+export type { LoaderProps } from './components/Loader';
+export { Loader } from './components/Loader';
 
 // Modal
-export type { BasicModalProps, ModalSize } from './components/Modal/components/BasicModal';
-export type { ConfirmModalProps } from './components/Modal/components/ConfirmModal';
-export { BasicModal } from './components/Modal/components/BasicModal';
-export { ConfirmModal } from './components/Modal/components/ConfirmModal';
+export type { BasicModalProps, ModalSize } from './components/Modal';
+export type { ConfirmModalProps } from './components/Modal';
+export { BasicModal } from './components/Modal';
+export { ConfirmModal } from './components/Modal';
 
 // Toast
-export type { ToastType, ToastOptions, ToastItemData, ToastContextValue } from './components/Toast/providers/ToastProvider';
-export { useToast } from './components/Toast/hooks/useToast';
-export { ToastProvider } from './components/Toast/providers/ToastProvider';
+export type { ToastType, ToastOptions, ToastItemData, ToastContextValue } from './components/Toast';
+export { useToast } from './components/Toast';
+export { ToastProvider } from './components/Toast';
 
-// @deprecated — legacy hardcoded StyleSheet, kept for backward compatibility only.
+// @deprecated - legacy hardcoded StyleSheet, kept for backward compatibility only.
 export { styles } from './components/legacy/styles';

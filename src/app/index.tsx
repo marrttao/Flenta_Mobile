@@ -79,7 +79,7 @@ function Index()
 		{
 			if (__DEV__)
 			{
-				const lang_num: number = 1;
+				const lang_num: number = 3;
 				setLanguage(LANGUAGES[lang_num].reduction);
 			}
 		},

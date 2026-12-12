@@ -225,7 +225,7 @@ function CrossRateCalculator({ rates, currencies, onBuyClick }: CrossRateCalcula
 				<Text style={styles.buy_button_text}>{translate('currency.buy')}</Text>
 			</Pressable>
 
-			<BasicModal isOpen={picker !== null} title={translate('currency.currency')} onClose={() => setPicker(null)} size="small">
+			<BasicModal isOpen={picker !== null} title={translate('currency.currency')} onClose={() => setPicker(null)}>
 				<ScrollView style={styles.picker_list} keyboardShouldPersistTaps="handled">
 					{
 						currencyOptions.map

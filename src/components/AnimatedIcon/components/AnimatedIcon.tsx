@@ -16,11 +16,12 @@ interface AnimatedIconProps
 	onPress?: () => void;
 
 	hitSlop?: number;
+	accessibilityLabel?: string;
 }
 
 
 
-function AnimatedIcon({ style, children, onPress, hitSlop = 8 }: AnimatedIconProps)
+function AnimatedIcon({ style, children, onPress, hitSlop = 8, accessibilityLabel  }: AnimatedIconProps)
 {
 	const { theme } = useTheme();
 
@@ -57,7 +58,9 @@ function AnimatedIcon({ style, children, onPress, hitSlop = 8 }: AnimatedIconPro
 			onPressOut={showMuted}
 
 			hitSlop={hitSlop}
+			
 			accessibilityRole="button"
+			accessibilityLabel={accessibilityLabel}
 		>
 			<Animated.View style={[style, { opacity }]}>
 				{children}

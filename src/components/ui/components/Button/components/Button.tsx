@@ -1,9 +1,11 @@
+import { ComponentType } from 'react';
+import { SvgProps } from 'react-native-svg';
 import type { AppTheme } from '@/features/theme/types';
 
 import { useTheme, useThemedStyles } from '@/features/theme';
 
 import { Pressable, Text } from 'react-native';
-import { ArrowIconComponent } from './ArrowIcon';
+import { ButtonIconComponent } from './ButtonIcon';
 
 
 
@@ -57,30 +59,51 @@ interface ButtonProps
 	secondary?: boolean;
 	
 	icon?: boolean;
-	iconPosition?: "left" | "right";
+    iconPosition?: "left" | "right";
+    Icon?: ComponentType<SvgProps> | null;
+    iconStyles?: SvgProps['style'];
+
+	buttonStyle?: SvgProps['style'];
 
 	onPress: () => void;
 }
 
 
 
-function Button({ title, onPress, disabled, secondary = false, icon = false, iconPosition = "right" }: ButtonProps)
+function Button({ title, onPress, disabled, secondary = false, icon = false, iconPosition = "right", Icon = null, iconStyles, buttonStyle }: ButtonProps)
 {
 	const { theme } = useTheme();
 
 	// @ts-expect-error
 	const styles = useThemedStyles(createStyles);
 
+	const iconColor = secondary ? theme.colors.action.primary : theme.colors.action.primaryText;
+    const iconMargin = iconPosition === "left" ? { marginRight: theme.spacing.lg } : { marginLeft: theme.spacing.lg };
+
 	return (
 		<Pressable
 			accessibilityRole="button" accessibilityState={{ disabled: Boolean(disabled) }}
 			disabled={disabled}
 			onPress={onPress}
-			style={({ pressed }) => [styles.button, secondary && styles.secondary_button, { opacity: disabled ? theme.opacity.disabled : pressed ? theme.opacity.pressed : theme.opacity.muted }]}
+			style={({ pressed }) =>
+			[
+                styles.button,
+                secondary && styles.secondary_button,
+                {
+                    opacity:
+						disabled
+						?
+							theme.opacity.disabled
+						:
+							pressed ? theme.opacity.pressed : theme.opacity.muted,
+							
+                    ...buttonStyle,
+                },
+            ]}
 		>
-			{icon && iconPosition === "left" && <ArrowIconComponent style={[{ marginRight: theme.spacing.lg }, secondary && styles.secondary_icon]} turned/>}
-			<Text style={[styles.text, secondary && styles.secondary_text]}>{title}</Text>
-			{icon && iconPosition === "right" && <ArrowIconComponent style={[{ marginLeft: theme.spacing.lg }, secondary && styles.secondary_icon]}/>}
+			{icon && iconPosition === "left" && (<ButtonIconComponent Icon={Icon} color={iconColor} turned style={[iconMargin, iconStyles]}/>)}
+            <Text style={[styles.text, secondary && styles.secondary_text]}>{title}</Text>
+            {icon && iconPosition === "right" && (<ButtonIconComponent Icon={Icon} color={iconColor} style={[iconMargin, iconStyles]}/>)}
 		</Pressable>
 	);
 }

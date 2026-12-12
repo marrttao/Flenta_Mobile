@@ -1,9 +1,9 @@
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { AppTheme } from '@/features/theme';
 
-import { useTheme, useThemedStyles } from '@/features/theme';
+import { useThemedStyles } from '@/features/theme';
 
 import { ToastItem } from './ToastItem';
 import type { ToastItemData } from '../providers/ToastProvider';

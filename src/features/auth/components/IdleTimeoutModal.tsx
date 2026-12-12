@@ -64,7 +64,6 @@ function IdleTimeoutModal({ isOpen, secondsLeft, onStay, onLogout }: IdleTimeout
 
 			onClose={() => undefined}
 			
-			size="small"
 			title={translate('auth.idle.title')}
 			
 			showCloseButton={false}

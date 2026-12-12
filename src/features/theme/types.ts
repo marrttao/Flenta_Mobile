@@ -43,10 +43,21 @@ interface ThemeColors
 
 	feedback:
 	{
-		success: string;
-		error: string;
-		warning: string;
-		info: string;
+		color:
+		{
+			success: string;
+			error: string;
+			warning: string;
+			info: string;
+		},
+
+		bg:
+		{
+			success: string;
+			error: string;
+			warning: string;
+			info: string;
+		}
 	};
 
 	white: string;

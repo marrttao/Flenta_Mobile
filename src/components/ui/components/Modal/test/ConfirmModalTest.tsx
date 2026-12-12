@@ -1,8 +1,14 @@
-import { useState } from 'react';
-import { Text } from 'react-native';
+import type { ModalType } from '../components/ConfirmModal';
 
-import { Button, Page, Panel, styles } from '../../../index';
+import { useState } from 'react';
+
+import { Text } from 'react-native';
+import { Button, Page, Panel, Loader, styles } from '@/components/ui';
 import { ConfirmModal } from '../components/ConfirmModal';
+
+
+
+const MODAL_TYPES: ModalType[] = ['success', 'error', 'info', 'warning'];
 
 
 
@@ -10,7 +16,7 @@ function ConfirmModalTest()
 {
 	const [isOpen, setIsOpen] = useState(false);
 	const [loading, setLoading] = useState(false);
-	const [variant, setVariant] = useState<'primary' | 'secondary' | 'danger'>('primary');
+	const [type, setType] = useState<ModalType>('warning');
 
 	const handleConfirm = () =>
 	{
@@ -25,27 +31,29 @@ function ConfirmModalTest()
 			</Panel>
 
 			<Panel>
-				<Text style={styles.heading}>Variant</Text>
-				<Button title="Primary" secondary={variant !== 'primary'} onPress={() => setVariant('primary')}/>
-				<Button title="Secondary" secondary={variant !== 'secondary'} onPress={() => setVariant('secondary')}/>
-				<Button title="Danger" secondary={variant !== 'danger'} onPress={() => setVariant('danger')}/>
+				<Text style={styles.heading}>Type</Text>
+				{
+					MODAL_TYPES.map((modalType) =>(<Button key={modalType} title={modalType} secondary={type !== modalType} onPress={() => setType(modalType)}/>))
+				}
 			</Panel>
 
 			<ConfirmModal
 				isOpen={isOpen}
-				
-				title="Confirm Action"
-				message="Are you sure you want to proceed?"
-				
-				confirmText="Yes"
-				cancelText="No"
-				
-				variant={variant}
+
+				title="Block this card?"
+				message="All card and wallet payments will be paused. You can unblock Visa •••• 4821 at any time."
+				type={type}
+
+				confirmText="Block card"
+				cancelText="Cancel"
+
 				loading={loading}
-				
+
 				onClose={() => setIsOpen(false)}
 				onConfirm={handleConfirm}
 			/>
+
+			{loading && <Loader overlay size="large"/>}
 		</Page>
 	);
 }

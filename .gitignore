@@ -45,7 +45,9 @@ example
 
 
 
-
 # directories for dev's configs, created by default
 .claude/
 .vscode/
+
+# directories which should be ignored e.g. "SegmentedControl-ignore"
+*-ignore/

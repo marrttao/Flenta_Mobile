@@ -37,7 +37,44 @@
 			"logout": "Abmelden"
 		},
 
-		"login":
+		"components":
+		{
+			"password_fields":
+			{
+				"fields":
+				{
+					"password":
+					{
+						"label": "Passwort"
+					},
+
+					"confirm_password":
+					{
+						"label": "Passwort bestätigen"
+					}
+				},
+
+				"status_card":
+				{
+					"strength":
+					{
+						"empty_field": "Kein Passwort eingegeben",
+						"weak": "Schwaches Passwort",
+						"medium": "Mittleres Passwort",
+						"strong": "Starkes Passwort"
+					},
+					"requirements":
+					{
+						"length": "Mindestens 12 Zeichen",
+						"number": "Enthält eine Zahl",
+						"special": "Enthält ein Sonderzeichen (!@#)",
+						"match": "Passwörter stimmen überein"
+					}
+				}
+			}
+		},
+
+		"log_in":
 		{
 			"header":
 			{
@@ -64,7 +101,77 @@
 				"secured": "Sichere Verbindung · Deine Daten sind geschützt"
 			}
 		},
+		
+		"sign_up":
+		{
+			"header":
+			{
+				"title": "Benutzerkonto erstellen",
+				"description": "Ein bisschen über dich. Ein neuer Flow für dein Geld."
+			},
 
+			"your_details":
+			{
+				"title": "Deine Angaben",
+
+				"fields":
+				{
+					"full_name":
+					{
+						"label": "Vollständiger gesetzlicher Name",
+						"placeholder": "Alexander Kowalenko"
+					},
+					"date_of_birth":
+					{
+						"label": "Geburtsdatum"
+					},
+					"phone_number":
+					{
+						"label": "Telefonnummer"
+					},
+					"email_address":
+					{
+						"label": "E-Mail-Adresse",
+						"placeholder": "alex.kovalenko@example.com"
+					},
+					"tax_number":
+					{
+						"label": "Steuer-ID",
+						"placeholder": "Gib deine 10-stellige Steuer-ID ein",
+						"description": "Wir verwenden deine Steuer-ID, um deine Identität zu bestätigen und dein Konto sicher zu halten."
+					}
+				}
+			},
+
+			"kyc":
+			{
+				"title": "Identität bestätigen"
+			},
+
+			"password":
+			{
+				"title": "Sicher halten"
+			},
+
+			"policy":
+			{
+				"part_1": "Ich stimme den ",
+				"part_2": "Nutzungsbedingungen ",
+				"part_3": "und der ",
+				"part_4": "Datenschutzrichtlinie zu ",
+				"part_5": "und bestätige, dass ich 18 Jahre oder älter bin."
+			},
+
+			"footer":
+			{
+				"button": "Konto erstellen",
+
+				"already_have?": "Hast du bereits ein Konto?",
+				"log_in": "Anmelden",
+
+				"secured": "Sichere Verbindung · Deine Daten sind geschützt"
+			}
+		},
 
 		"errors":
 		{
@@ -74,11 +181,29 @@
 			"rate_limited": "Zu viele Versuche. Versuchen Sie es in einer Minute erneut.",
 			"invalid_session": "Sitzung ist ungültig. Melden Sie sich erneut an.",
 			"security": "Sicherheitsfehler. Seite neu laden und erneut versuchen.",
-			"password_invalid_length": "Passwort muss 12–128 Zeichen enthalten.",
 			"profile_invalid_name": "Name muss 1–100 Zeichen enthalten.",
 			"email_invalid": "Ungültige E-Mail-Adresse.",
 			"provider_unavailable": "Der Authentifizierungsdienst ist vorübergehend nicht verfügbar. Bitte später erneut versuchen.",
 			"generic": "Aktion konnte nicht ausgeführt werden.",
+			
+			"invalid_full_name":
+			{
+				"too_short":
+				{
+					"title": "Der Name ist zu kurz",
+					"description": "Dein vollständiger gesetzlicher Name muss mindestens 2 Zeichen lang sein."
+				},
+				"too_long":
+				{
+					"title": "Der Name ist zu lang",
+					"description": "Dein vollständiger gesetzlicher Name darf maximal 100 Zeichen lang sein."
+				},
+				"invalid_format":
+				{
+					"title": "Der Name ist ungültig",
+					"description": "Bitte gib deinen vollständigen gesetzlichen Namen nur mit Buchstaben, Leerzeichen, Bindestrichen oder Apostrophen ein."
+				}
+			},
 
 			"invalid_phone":
 			{
@@ -86,15 +211,69 @@
 				"description": "Bitte geben Sie eine gültige Telefonnummer ein."
 			},
 			
-			"password_too_short":
+			"invalid_password":
 			{
-				"title": "Das Passwort ist zu kurz",
-				"description": "Das Passwort muss mindestens 12 Zeichen lang sein."
+				"too_short":
+				{
+					"title": "Das Passwort ist zu kurz",
+					"description": "Das Passwort muss mindestens 12 Zeichen lang sein."
+				},
+				"too_long":
+				{
+					"title": "Das Passwort ist zu lang",
+					"description": "Das Passwort darf maximal 128 Zeichen lang sein."
+				}
 			},
-			"password_too_long":
+			"passwords_mismatch":
 			{
-				"title": "Das Passwort ist zu lang",
-				"description": "Das Passwort darf maximal 128 Zeichen lang sein."
+				"title": "Passwörter stimmen nicht überein",
+				"description": "Bitte stelle sicher, dass beide Passwörter übereinstimmen."
+			},
+
+			"invalid_email":
+			{
+				"title": "Die E-Mail-Adresse ist ungültig",
+				"description": "Bitte gib eine gültige E-Mail-Adresse ein."
+			},
+
+			"invalid_tax":
+			{
+				"title": "Die Steueridentifikationsnummer ist ungültig",
+				"description": "Bitte gib eine gültige Steueridentifikationsnummer ein."
+			}
+		}
+	},
+
+	"kyc":
+	{
+		"components":
+		{
+			"kyc_status_card":
+			{
+				"action_required":
+				{
+					"title": "Ausweis & Selfie",
+					"subtitle": "Halte deinen Reisepass oder Ausweis bereit.",
+					"button_title": "Identität bestätigen"
+				},
+				"verified":
+				{
+					"title": "Identität bestätigt",
+					"subtitle": "Dein Ausweis und Selfie wurden bestätigt.",
+					"button_title": "Status anzeigen"
+				},
+				"verifying":
+				{
+					"title": "Überprüfung läuft",
+					"subtitle": "Wir prüfen dein Ausweisdokument und Selfie.",
+					"button_title": "Status prüfen"
+				},
+				"error":
+				{
+					"title": "Überprüfung fehlgeschlagen",
+					"subtitle": "Wir konnten deinen Ausweis oder dein Selfie nicht verifizieren. Bitte versuche es erneut.",
+					"button_title": "Erneut versuchen"
+				}
 			}
 		}
 	},

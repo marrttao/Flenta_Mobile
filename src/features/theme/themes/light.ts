@@ -57,13 +57,21 @@ const lightTheme: AppTheme =
 
 		feedback:
 		{
-			success: palette.lightSuccess,
-			error: palette.lightError,
-			warning: palette.lightWarning,
-			info: palette.lightInfo,
-			successText: palette.lightSuccessText,
-			warningText: palette.lightWarningText,
-			errorText: palette.lightErrorText
+			color:
+			{
+				success: palette.lightSuccess,
+				error: palette.lightError,
+				warning: palette.lightWarning,
+				info: palette.lightInfo
+			},
+			
+			bg:
+			{
+				success: palette.lightBgSuccess,
+				error: palette.lightBgError,
+				warning: palette.lightBgWarning,
+				info: palette.lightBgInfo
+			}
 		},
 
 		white: palette.white,

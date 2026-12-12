@@ -29,7 +29,7 @@ const palette =
 			lightInput:     '#FFFFFF',
 		
 		// Actions
-			lightActionPrimary: 	  '#5146E5',
+			lightActionPrimary: 	  '#A99AFF',
 			lightActionPrimaryText:   '#FFFFFF',
 			lightActionSecondary: 	  '#E8E4FF',
 			lightActionSecondaryText: '#30275C',
@@ -37,16 +37,19 @@ const palette =
 
 		// Feedback Primitives
 			// From Figma
-				lightSuccess: '#C1F7DA',
-				lightWarning: '#FFE8BB',
-				lightError: '#FBD3D9',
-				lightInfo: '#C6BCFF',
-			
-			// Own (from black theme)
-				// lightSuccess: '#1A4336',
-				// lightWarning: '#6C4B1E',
-				// lightError: '#602135',
-				// lightInfo: '#1E3A5F',
+				lightBgSuccess: '#C1F7DA',
+				lightSuccess: '#176745',
+
+				lightBgWarning: '#FFE8BB',
+				lightWarning: '#7A4A0E',
+				
+				lightBgError: '#FBD3D9',
+				lightError: '#A42846',
+				
+				lightBgInfo: '#C6BCFF',
+				lightInfo: '#30275C',
+		
+
 
 	// Dark Mode
 		// Neutral
@@ -66,18 +69,17 @@ const palette =
 			darkActionLink: 		 '#A99AFF',
 
 		// Feedback Primitives
-			// From Figma
-				darkSuccess: '#1A4336',
-				darkWarning: '#6C4B1E',
-				darkError: '#602135',
+			darkBgSuccess: '#1A4336',
+			darkSuccess: '#B8F0D5',
+ 
+			darkBgWarning: '#6C4B1E',
+			darkWarning: '#FFD591',
 			
-			// Own (from black theme)
-				darkInfo: '#1E3A5F',
-
-				// darkSuccess: '#C1F7DA',
-				// darkWarning: '#FFE8BB',
-				// darkError: '#FBD3D9',
-				// darkInfo: '#C6BCFF',
+			darkBgError: '#602135',
+			darkError: '#FFB8CA',
+			
+			darkBgInfo: '#1D3B6E',
+			darkInfo: '#C5BEFF',
 
 
 
@@ -129,8 +131,8 @@ const radii =
 const opacity =
 {
 	disabled: 0.45,
-	pressed: 0.82,
-	muted: 0.65,
+	pressed: 1,
+	muted: 0.9,
 } as const;
 
 const zIndex =
@@ -140,6 +142,7 @@ const zIndex =
 	dropdown: 100,
 	modal: 200,
 	toast: 300,
+	loader: 400
 } as const;
 
 const iconSizes =

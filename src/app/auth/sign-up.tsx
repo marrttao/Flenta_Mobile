@@ -1,1 +1,1 @@
-export { SignUpPage as default } from '../../features/auth/pages/AuthPages';
+export { SignUpScreen as default } from '../../features/auth/screens/SignUpScreen';

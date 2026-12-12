@@ -3,13 +3,13 @@ import type { SvgProps } from 'react-native-svg';
 import type { TextInputProps } from 'react-native';
 import type { AppTheme } from '@/features/theme/types';
 
-import { useCallback, useMemo } from 'react'; 
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTheme } from '@/features/theme/hooks/useTheme';
 import { useThemedStyles } from '@/features/theme/hooks/useThemedStyles';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { useToast } from '@/components/ui/components/Toast';
 
-import { Text, TextInput, View } from 'react-native';
+import { Text, TextInput, View, Pressable, Animated, Easing } from 'react-native';
 import { AnimatedIcon } from '@/components/AnimatedIcon';
 import { Message } from './Message';
 
@@ -51,6 +51,21 @@ const createStyles = (theme: AppTheme) =>
 
 			...theme.typography.bodySmall,
 		},
+		placeholderWrapper:
+		{
+			position: 'absolute',
+			top: 0,
+			left: 0,
+			right: 0,
+			bottom: 0,
+		},
+		placeholder:
+		{
+			paddingVertical: theme.spacing.lg,
+
+			color: theme.colors.neutral.secondary,
+			...theme.typography.bodyText,
+		},
 
 		side:
 		{
@@ -86,12 +101,16 @@ type FieldBlurToast =
 type FieldProps = TextInputProps &
 {
 	label: string
+
 	Icon?: ComponentType<SvgProps>
 	iconPosition?: Side
 	Action?: { icon: ComponentType<SvgProps>; onPress: () => void }
 	actionPosition?: Side
+	
 	validate?: (value: string) => string | null
 	validateBlur?: (value: string) => FieldBlurToast | null
+
+	onPress?: () => void;
 };
 
 
@@ -101,6 +120,7 @@ function Field
 	{
 		label,
 		value,
+		placeholder,
 
 		Icon = undefined,
 		iconPosition = 'right',
@@ -109,7 +129,9 @@ function Field
 
 		validate,
 		validateBlur,
+		onFocus,
 		onBlur,
+		onPress,
 
 		...props
 	}: FieldProps
@@ -123,6 +145,13 @@ function Field
 
 	const stringValue = value == null ? '' : String(value);
 	const debouncedValue = useDebouncedValue(stringValue, VALIDATION_DEBOUNCE_MS);
+	
+	const [isFocused, setIsFocused] = useState(false);
+
+	const placeholderAnimation = useRef(new Animated.Value(placeholder && !stringValue ? 1 : 0)).current;
+	const placeholderShift = placeholderAnimation.interpolate({ inputRange: [0, 1], outputRange: [4, 0] });
+
+	const shouldShowPlaceholder = !!placeholder && !stringValue && !isFocused;
 
 	const error = useMemo
 	(
@@ -130,10 +159,22 @@ function Field
 		[validate, debouncedValue]
 	);
 
+	const handleFocus = useCallback<NonNullable<TextInputProps['onFocus']>>
+	(
+        (event) =>
+        {
+            setIsFocused(true);
+            onFocus?.(event);
+        },
+        [onFocus]
+    );
+
 	const handleBlur = useCallback<NonNullable<TextInputProps['onBlur']>>
 	(
 		(event) =>
 		{
+			setIsFocused(false);
+
 			if (validateBlur && stringValue)
 			{
 				const result = validateBlur(stringValue);
@@ -145,6 +186,15 @@ function Field
 			onBlur?.(event);
 		},
 		[validateBlur, stringValue, onBlur, toast]
+	);
+
+	useEffect
+	(
+		() =>
+		{
+			Animated.timing(placeholderAnimation, { toValue: shouldShowPlaceholder ? 1 : 0, duration: 180, easing: Easing.out(Easing.cubic), useNativeDriver: true, }).start();
+		},
+		[shouldShowPlaceholder, placeholderAnimation]
 	);
 
 	const ActionIcon = Action?.icon;
@@ -177,28 +227,54 @@ function Field
 	if (iconSide   === 'right') { rightItems.push(iconNode); }
 	if (actionSide === 'right') { rightItems.push(actionNode); }
 
+	const inputContent =
+	(
+		<View style={[styles.inputWrapper, onPress ? { pointerEvents: 'none' } : null]}>
+			<TextInput
+				accessibilityLabel={label} value={value}
+
+				editable={!onPress && props.editable !== false}
+				showSoftInputOnFocus={!onPress}
+				
+				onFocus={handleFocus}
+				onBlur={handleBlur}
+				
+				style={[styles.input, { paddingLeft, paddingRight }]}
+				
+				{...props}
+			/>
+			{
+				placeholder &&
+				(
+					<Animated.View pointerEvents="none" style={[styles.placeholderWrapper, { opacity: placeholderAnimation, transform: [{ translateY: placeholderShift }] }]}>
+						<Text numberOfLines={props.multiline ? undefined : 1} style={[styles.placeholder, { paddingLeft, paddingRight }]}>
+							{placeholder}
+						</Text>
+					</Animated.View>
+				)
+			}
+			{leftItems.length > 0 && (<View style={[styles.side, styles.sideLeft]} pointerEvents="box-none">{leftItems}</View>)}
+			{rightItems.length > 0 && (<View style={[styles.side, styles.sideRight]} pointerEvents="box-none">{rightItems}</View>)}
+		</View>
+	);
+
 	return (
 		<View style={styles.container}>
 			<Text style={styles.label}>{label}</Text>
 
 			<View>
-				<View style={styles.inputWrapper}>
-					<TextInput
-						accessibilityLabel={label}  placeholderTextColor={theme.colors.neutral.tertiary}
-						value={value}
-
-						style={[styles.input, { paddingLeft, paddingRight }]}
-						
-						onBlur={handleBlur}
-						
-						{...props}
-					/>
-
-					{leftItems.length > 0 && (<View style={[styles.side, styles.sideLeft]} pointerEvents="box-none">{leftItems}</View>)}
-					{rightItems.length > 0 && (<View style={[styles.side, styles.sideRight]} pointerEvents="box-none">{rightItems}</View>)}
-				</View>
-
-				<Message error={error || undefined} />
+				{
+					onPress
+					?
+					(
+						<Pressable onPress={onPress} testID={`field-pressable-${label}`}>
+							{inputContent}
+						</Pressable>
+					)
+					:
+					(inputContent)
+				}
+				<Message error={error || undefined}/>
 			</View>
 		</View>
 	);

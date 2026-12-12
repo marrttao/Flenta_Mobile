@@ -2,31 +2,22 @@ import { router } from 'expo-router';
 
 import type { AppTheme } from '@/features/theme/types';
 
-import { useState, useMemo, useCallback, useRef, useEffect } from 'react';
+import { MIN_PASSWORD_LENGTH } from '@/components/ui';
+
+import { normalizePhone, isValidPhone } from '@/components/ui';
+
+import { useState, useRef, useEffect } from 'react';
 import { useAuth } from '../providers/AuthProvider';
-import { useToast } from '@/components/ui';
 import { useTranslation } from '@/features/localization';
-import { useTheme, useThemedStyles } from '@/features/theme';
+import { useThemedStyles } from '@/features/theme';
+import { useToast } from '@/components/ui';
 import { useAction } from '@/components/ui';
 
-import { Button, Field, Page } from '@/components/ui';
 import { Text, View, Keyboard, TouchableWithoutFeedback } from 'react-native';
+import { Button, Page, PhoneField, PasswordField } from '@/components/ui';
 import { FlentaLogo } from '@/components/FlentaLogo';
 import { HeaderWithBack } from '@/components/Header';
 import { AnimatedLink } from '@/components/AnimatedLink';
-
-import PhoneIcon from '@/assets/icons/phone.svg';
-import EyeIcon from '@/assets/icons/eye.svg';
-import EyeOffIcon from '@/assets/icons/eye-off.svg';
-
-
-
-const PHONE_REGEX = /^\+?\d{10,15}$/;
-const MIN_PASSWORD_LENGTH = 12;
-const MAX_PASSWORD_LENGTH = 128;
-
-function normalizePhone(value: string): string { return value.replace(/[\s\-().]/g, ''); }
-function isValidPhone(value: string): boolean { return PHONE_REGEX.test(normalizePhone(value)); }
 
 
 
@@ -113,7 +104,6 @@ const createStyles = (theme: AppTheme) =>
 
 			...theme.typography.smallButtonText
 		},
-		
 		securedText:
 		{
 			color: theme.colors.neutral.secondary,
@@ -144,89 +134,10 @@ function LogInScreen()
 
 
 
-	const [hidePassword, setHidePassword] = useState(true);
-
 	const [phone, setPhone] = useState('');
 	const [password, setPassword] = useState('');
 
 	const shownErrorRef = useRef<string | null>(null);
-
-
-
-	const validatePhone = useCallback
-	(
-		(value: string) =>
-		{
-			const trimmed = value.trim();
-			if (!trimmed) { return null; }
-	
-			return isValidPhone(trimmed) ? null : translate('auth.errors.invalid_phone.description');
-		},
-		[translate]
-	);
-	const validatePhoneBlur = useCallback
-	(
-		(value: string) =>
-		{
-			const trimmed = value.trim();
-			if (!trimmed || isValidPhone(trimmed)) { return null; }
-
-			return {
-				title: translate('auth.errors.invalid_phone.title'),
-				message: translate('auth.errors.invalid_phone.description'),
-			};
-		},
-		[translate]
-	);
-
-	const validatePassword = useCallback
-	(
-		(value: string) =>
-		{
-			if (!value) { return null; }
-			return value.length < MIN_PASSWORD_LENGTH
-				? translate('auth.errors.password_too_short.description')
-				: null;
-		},
-		[translate]
-	);
-	const validatePasswordBlur = useCallback
-	(
-		(value: string) =>
-		{
-			if (!value) { return null; }
-
-			if (value.length < MIN_PASSWORD_LENGTH)
-			{
-				return {
-					title: translate('auth.errors.password_too_short.title'),
-					message: translate('auth.errors.password_too_short.description'),
-				};
-			}
-
-			if (value.length > MAX_PASSWORD_LENGTH)
-			{
-				return {
-					title: translate('auth.errors.password_too_long.title'),
-					message: translate('auth.errors.password_too_long.description'),
-				};
-			}
-
-			return null;
-		},
-		[translate]
-	);
-	const passwordAction = useMemo
-	(
-		() =>
-		(
-			{
-				icon: hidePassword ? EyeOffIcon : EyeIcon,
-				onPress: () => setHidePassword(value => !value),
-			}
-		),
-		[hidePassword]
-	);
 
 
 
@@ -256,82 +167,53 @@ function LogInScreen()
 
 
 
+	const isDisabled =
+		action.busy
+		|| !phone.trim()
+		|| !password
+		|| !isValidPhone(phone)
+		|| password.length < MIN_PASSWORD_LENGTH;
+
+
+		
 	return (
-		<Page title={translate('auth.login.header.title')} non_scrollable>
+		<Page title={translate('auth.log_in.header.title')} non_scrollable>
 			<TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
 				<View style={styles.innerMain}>
-					<HeaderWithBack textForBackButton={translate("auth.login.header.title")} helpIconVisible/>
+					<HeaderWithBack textForBackButton={translate("auth.log_in.header.title")} helpIconVisible/>
 
 					<View>
 						<FlentaLogo size="small" style={styles.logo}/>
 
 						<View>
-							<Text style={styles.welcomeBackText}>{translate('auth.login.header.welcome_back').toUpperCase()}</Text>
+							<Text style={styles.welcomeBackText}>{translate('auth.log_in.header.welcome_back').toUpperCase()}</Text>
 
 							<View>
 								<Text style={styles.titleText}>{translate('splash.slogan_1')}</Text>
 								<Text style={styles.titleText}>{translate('splash.slogan_2')}</Text>
 
-								<Text style={styles.descriptionText}>{translate('auth.login.header.description')}</Text>
+								<Text style={styles.descriptionText}>{translate('auth.log_in.header.description')}</Text>
 							</View>
 						</View>
 					</View>
 
 					<View>
 						<View style={styles.fieldsView}>
-							<Field
-								label={translate('auth.login.fields.phone_number')} value={phone}
-
-								Icon={PhoneIcon}
-								
-								onChangeText={setPhone}
-
-								validate={validatePhone}
-								validateBlur={validatePhoneBlur}
-								
-								keyboardType="phone-pad"
-								autoComplete="tel"
-								autoCapitalize="none"
-								textContentType="telephoneNumber"
-							/>
-
-							<Field
-								label={translate('auth.login.fields.password')} value={password}
-								
-								Action={passwordAction}
-								
-								secureTextEntry={hidePassword}
-								
-								onChangeText={setPassword}
-
-								validate={validatePassword}
-								validateBlur={validatePasswordBlur}
-								
-								autoComplete="current-password"
-								textContentType="password"
-								autoCapitalize="none"
-								autoCorrect={false}
-								clearTextOnFocus={false}
-							/>
+							<PhoneField label={translate('auth.log_in.fields.phone_number')} value={phone} onChangeText={setPhone}/>
+							<PasswordField label={translate('auth.log_in.fields.password')} value={password} onChangeText={setPassword}/>
 						</View>
 
 						<View style={styles.forgotPasswordView}>
 							<AnimatedLink onPress={() => router.push('/auth/forgot-password')}>
-								<Text style={styles.forgotPasswordTest}>{translate('auth.login.fields.forgot_password?')}</Text>
+								<Text style={styles.forgotPasswordTest}>{translate('auth.log_in.fields.forgot_password?')}</Text>
 							</AnimatedLink>
 						</View>
 					</View>
 
 					<View style={styles.footer}>
 						<Button
-							title={translate('auth.login.footer.button')}
-							disabled={
-								action.busy
-								|| !phone.trim()
-								|| !password
-								|| !!validatePhone(phone)
-								|| !!validatePassword(password)
-							}
+							title={translate('auth.log_in.footer.button')}
+							disabled={isDisabled}
 							onPress=
 							{
 								() => void action.run
@@ -348,13 +230,13 @@ function LogInScreen()
 
 						<View style={styles.footerTextsView}>
 							<View style={styles.newToFlentaView}>
-								<Text style={styles.newToFlentaText}>{translate('auth.login.footer.new?')}</Text>
+								<Text style={styles.newToFlentaText}>{translate('auth.log_in.footer.new?')}</Text>
 								<AnimatedLink onPress={() => router.push('/auth/sign-up')}>
-									<Text style={styles.newToFlentaText}>{translate('auth.login.footer.create_account')}</Text>
+									<Text style={styles.newToFlentaText}>{translate('auth.log_in.footer.create_account')}</Text>
 								</AnimatedLink>
 							</View>
-							
-							<Text style={styles.securedText}>{translate('auth.login.footer.secured')}</Text>
+
+							<Text style={styles.securedText}>{translate('auth.log_in.footer.secured')}</Text>
 						</View>
 					</View>
 				</View>

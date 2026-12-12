@@ -36,8 +36,44 @@
 			"stay": "I'm here",
 			"logout": "Log out"
 		},
+		"components":
+		{
+			"password_fields":
+			{
+				"fields":
+				{
+					"password":
+					{
+						"label": "Password"
+					},
 
-		"login":
+					"confirm_password":
+					{
+						"label": "Confirm password"
+					}
+				},
+
+				"status_card":
+				{
+					"strength":
+					{
+						"empty_field": "Password not entered",
+						"weak": "Weak password",
+						"medium": "Medium password",
+						"strong": "Strong password"
+					},
+					"requirements":
+					{
+						"length": "At least 12 characters",
+						"number": "Includes a number",
+						"special": "Includes a special character (!@#)",
+						"match": "Passwords match"
+					}
+				}
+			}
+		},
+
+		"log_in":
 		{
 			"header":
 			{
@@ -64,6 +100,77 @@
 				"secured": "Secure connection · Your data is protected"
 			}
 		},
+		
+		"sign_up":
+		{
+			"header":
+			{
+				"title": "Create account",
+				"description": "A little about you. A new flow for your money."
+			},
+
+			"your_details":
+			{
+				"title": "Your details",
+
+				"fields":
+				{
+					"full_name":
+					{
+						"label": "Full legal name",
+						"placeholder": "Alexander Kovalenko"
+					},
+					"date_of_birth":
+					{
+						"label": "Date of birth"
+					},
+					"phone_number":
+					{
+						"label": "Phone number"
+					},
+					"email_address":
+					{
+						"label": "Email address",
+						"placeholder": "alex.kovalenko@example.com"
+					},
+					"tax_number":
+					{
+						"label": "Tax ID",
+						"placeholder": "Enter your 10-digit tax ID",
+						"description": "We use your tax ID to confirm your identity and keep your account secure."
+					}
+				}
+			},
+
+			"kyc":
+			{
+				"title": "Verify your identity"
+			},
+
+			"password":
+			{
+				"title": "Keep it secure"
+			},
+
+			"policy":
+			{
+				"part_1": "I agree to the ",
+				"part_2": "Terms of Service ",
+				"part_3": "and ",
+				"part_4": "Privacy Policy, ",
+				"part_5": "and confirm I am 18 or older."
+			},
+
+			"footer":
+			{
+				"button": "Create account",
+
+				"already_have?": "Already have an account?",
+				"log_in": "Log in",
+
+				"secured": "Secure connection · Your data is protected"
+			}
+		},
 
 		"errors":
 		{
@@ -78,21 +185,94 @@
 			"provider_unavailable": "Authentication service is temporarily unavailable. Please try again later.",
 			"generic": "Could not perform the action.",
 			
+			"invalid_full_name":
+			{
+				"too_short":
+				{
+					"title": "The name is too short",
+					"description": "Your full legal name must be at least 2 characters long."
+				},
+				"too_long":
+				{
+					"title": "The name is too long",
+					"description": "Your full legal name must be a maximum of 100 characters."
+				},
+				"invalid_format":
+				{
+					"title": "The name is invalid",
+					"description": "Please enter your full legal name using letters, spaces, hyphens or apostrophes only."
+				}
+			},
+
 			"invalid_phone":
 			{
 				"title": "The phone number is invalid",
 				"description": "Please enter a valid phone number."
 			},
 			
-			"password_too_short":
+			"invalid_password":
 			{
-				"title": "The password is too short",
-				"description": "Password must be at least 12 characters long."
+				"too_short":
+				{
+					"title": "The password is too short",
+					"description": "Password must be at least 12 characters long."
+				},
+				"too_long":
+				{
+					"title": "The password is too long",
+					"description": "Password must be a maximum of 128 characters."
+				}
 			},
-			"password_too_long":
+			"passwords_mismatch":
 			{
-				"title": "The password is too long",
-				"description": "Password must be a maximum of 128 characters."
+				"title": "Passwords do not match",
+				"description": "Please make sure both passwords match."
+			},
+
+			"invalid_email":
+			{
+				"title": "The email address is invalid",
+				"description": "Please enter a valid email address."
+			},
+
+			"invalid_tax":
+			{
+				"title": "The taxpayer identification number is invalid",
+				"description": "Please enter a valid taxpayer identification number."
+			}
+		}
+	},
+
+	"kyc":
+	{
+		"components":
+		{
+			"kyc_status_card":
+			{
+				"action_required":
+				{
+					"title": "ID document & selfie",
+					"subtitle": "Have your passport or ID ready.",
+					"button_title": "Verify identity"
+				},
+				"verified":
+				{
+					"title": "Identity verified",
+					"subtitle": "Your ID and selfie have been confirmed.",
+					"button_title": "View status"
+				},
+				"verifying":
+				{
+					"title": "Verification in progress",
+					"subtitle": "We are reviewing your ID document and selfie.",
+					"button_title": "Check status"
+				},
+				"error":
+				{
+					"title": "Verification failed",
+					"subtitle": "We could not verify your ID or selfie. Please try again.",
+					"button_title": "Try again"
+				}
 			}
 		}
 	},

@@ -57,10 +57,21 @@ const darkTheme: AppTheme =
 
 		feedback:
 		{
-			success: palette.darkSuccess,
-			error: palette.darkError,
-			warning: palette.darkWarning,
-			info: palette.darkInfo
+			color:
+			{
+				success: palette.darkSuccess,
+				error: palette.darkError,
+				warning: palette.darkWarning,
+				info: palette.darkInfo
+			},
+			
+			bg:
+			{
+				success: palette.darkBgSuccess,
+				error: palette.darkBgError,
+				warning: palette.darkBgWarning,
+				info: palette.darkBgInfo
+			}
 		},
 
 		white: palette.white,

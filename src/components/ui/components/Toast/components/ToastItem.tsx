@@ -3,15 +3,13 @@ import type { SvgProps } from 'react-native-svg';
 import type { AppTheme } from '@/features/theme';
 import type { ToastType } from '../providers/ToastProvider';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef, useCallback, useMemo } from 'react';
 import { useTranslation } from '@/features/localization/index';
 import { useTheme, useThemedStyles } from '@/features/theme';
 
-import { hexWithOpacity, hexSaturate } from '@/features/theme';
-
 import type { ToastItemData } from '../providers/ToastProvider';
 
-import { Animated, Easing, Pressable, Text, View, useAnimatedValue } from 'react-native';
+import { Animated, Easing, Pressable, Text, View, useAnimatedValue, PanResponder } from 'react-native';
 
 import XIcon from '@/assets/icons/x.svg';
 import CheckIcon from '@/assets/icons/check.svg';
@@ -20,16 +18,57 @@ import TriangleAlertIcon from '@/assets/icons/triangle-alert.svg';
 
 
 
-function getToastIconConfig(type: ToastType, theme: AppTheme): { Icon: ComponentType<SvgProps>; color: string }
+type ToastIconConfig =
 {
-	switch (type)
+	Icon: ComponentType<SvgProps>;
+
+	color: string;
+	backgroundColor: string;
+};
+
+
+
+const ACTIVATION_DISTANCE = 2;
+const DISMISS_DISTANCE = 40;
+const DISMISS_VELOCITY = 0.25;
+const SWIPE_OFFSCREEN_OFFSET = 800;
+const FADE_DISTANCE = 120;
+
+
+
+const createToastIconConfig = (theme: AppTheme): Record<ToastType, ToastIconConfig> =>
+(
 	{
-		case 'success': return { Icon: CheckIcon, color: theme.colors.feedback.success };
-		case 'error': return { Icon: XIcon, color: theme.colors.feedback.error };
-		case 'info': return { Icon: InfoIcon, color: theme.colors.feedback.info };
-		case 'warning': return { Icon: TriangleAlertIcon, color: theme.colors.feedback.warning };
+		success:
+		{
+			Icon: CheckIcon,
+
+			color: theme.colors.feedback.color.success,
+			backgroundColor: theme.colors.feedback.bg.success
+		},
+		error:
+		{
+			Icon: XIcon,
+
+			color: theme.colors.feedback.color.error,
+			backgroundColor: theme.colors.feedback.bg.error
+		},
+		info:
+		{
+			Icon: InfoIcon,
+
+			color: theme.colors.feedback.color.info,
+			backgroundColor: theme.colors.feedback.bg.info
+		},
+		warning:
+		{
+			Icon: TriangleAlertIcon,
+
+			color: theme.colors.feedback.color.warning,
+			backgroundColor: theme.colors.feedback.bg.warning
+		}
 	}
-}
+);
 
 
 
@@ -44,10 +83,10 @@ const createStyles = (theme: AppTheme) =>
 			alignItems: 'center',
 			gap: theme.spacing.md,
 
-			backgroundColor: theme.colors.neutral.primary,
+			backgroundColor: theme.scheme === 'dark' ? theme.colors.brand.deepIris : theme.colors.neutral.base,
 
-			borderWidth: 0.5,
-			borderColor: theme.colors.neutral.divider,
+			borderWidth: 1,
+			borderColor: theme.colors.action.primary,
 			borderRadius: theme.radii.lg,
 
 			zIndex: theme.zIndex.toast
@@ -79,13 +118,13 @@ const createStyles = (theme: AppTheme) =>
 
 		title:
 		{
-			color: theme.colors.action.primaryText,
+			color: theme.colors.neutral.primary,
 
 			...theme.typography.bodyText
 		},
 		message:
 		{
-			color: theme.colors.action.primaryText,
+			color: theme.colors.neutral .secondary,
 
 			...theme.typography.bodySmall
 		},
@@ -120,6 +159,103 @@ function ToastItem({ toast, removeToast }: ToastItemProps)
 	const [exiting, setExiting] = useState(false);
 	const opacity = useAnimatedValue(0);
 	const translateX = useAnimatedValue(20);
+
+
+
+	const panX = useAnimatedValue(0);
+
+	const dragOpacity = useMemo
+	(
+		() =>
+		panX.interpolate
+		(
+			{
+				inputRange: [-FADE_DISTANCE, 0, FADE_DISTANCE],
+				outputRange: [0.2, 1, 0.2],
+				extrapolate: 'clamp',
+			}
+		),
+		[panX]
+	);
+
+	const removeToastRef = useRef(removeToast);
+	useEffect(() => { removeToastRef.current = removeToast; }, [removeToast]);
+
+	const toastIdRef = useRef(toast.id);
+	useEffect(() => { toastIdRef.current = toast.id; }, [toast.id]);
+
+	const dismissedRef = useRef(false);
+	const dismiss = useCallback
+	(
+		() =>
+		{
+			if (dismissedRef.current) { return; }
+			dismissedRef.current = true;
+			removeToastRef.current(toastIdRef.current);
+		},
+		[]
+	);
+
+	const snapBack = useCallback
+	(
+		() =>
+		{
+			Animated.parallel([Animated.spring(panX, { toValue: 0, tension: 400, friction: 28, useNativeDriver: false }),]).start();
+		},
+		[panX]
+	);
+
+	const panResponder = useMemo
+	(
+		() =>
+		PanResponder.create
+		(
+			{
+				onStartShouldSetPanResponder: () => false,
+
+				onMoveShouldSetPanResponder: (_, g) =>
+					Math.abs(g.dx) > ACTIVATION_DISTANCE &&
+					Math.abs(g.dx) > Math.abs(g.dy),
+
+				onPanResponderMove: Animated.event
+				(
+					[null, { dx: panX }],
+					{ useNativeDriver: false }
+				),
+
+				onPanResponderRelease: (_, g) =>
+				{
+					const shouldDismiss =
+						Math.abs(g.dx) > DISMISS_DISTANCE ||
+						Math.abs(g.vx) > DISMISS_VELOCITY;
+
+					if (!shouldDismiss)
+					{
+						snapBack();
+						return;
+					}
+
+					const dirX =
+						Math.abs(g.dx) > 1
+							? Math.sign(g.dx)
+							: (Math.abs(g.vx) > 0.1 ? Math.sign(g.vx) : 1);
+
+					const toX = dirX * SWIPE_OFFSCREEN_OFFSET;
+
+					Animated.parallel
+					(
+						[
+							Animated.timing(panX, { toValue: toX, duration: 150, easing: Easing.out(Easing.quad), useNativeDriver: false }),
+							Animated.timing(opacity, { toValue: 0, duration: 120, easing: Easing.out(Easing.quad), useNativeDriver: true }),
+						]
+					).start(() => dismiss());
+				},
+
+				onPanResponderTerminate: snapBack,
+			}
+		),
+		[panX, opacity, dismiss, snapBack]
+	);
 
 
 
@@ -162,31 +298,33 @@ function ToastItem({ toast, removeToast }: ToastItemProps)
 					Animated.timing(opacity, { toValue: 0, duration: 200, easing: Easing.in(Easing.quad), useNativeDriver: true }),
 					Animated.timing(translateX, { toValue: 20, duration: 200, easing: Easing.in(Easing.quad), useNativeDriver: true }),
 				]
-			).start(() => removeToast(toast.id));
+			).start(() => dismiss());
 		},
-		[exiting, opacity, translateX, removeToast, toast.id]
+		[exiting, opacity, translateX, dismiss]
 	);
 
 
 
-	const { Icon, color: iconColor } = getToastIconConfig(toast.type, theme);
+	const { Icon, color: iconColor, backgroundColor: iconBackgroundColor } = createToastIconConfig(theme)[toast.type];
 
 
 
 	return (
-		<Animated.View style={[styles.container, { opacity, transform: [{ translateX }] }]}>
-			<View style={[styles.icon_container, { backgroundColor: hexWithOpacity(hexSaturate(iconColor, 1), 0.3)}]}>
-				<Icon color={iconColor} style={styles.icon}/>
-			</View>
+		<Animated.View style={{ opacity: dragOpacity, transform: [{ translateX: panX }] }} {...panResponder.panHandlers}>
+			<Animated.View style={[styles.container, { opacity, transform: [{ translateX }] }]}>
+				<View style={[styles.icon_container, { backgroundColor: iconBackgroundColor }]}>
+					<Icon color={iconColor} style={styles.icon}/>
+				</View>
 
-			<View style={styles.content}>
-				<Text style={styles.title}>{toast.title}</Text>
-				{toast.message ? <Text style={styles.message}>{toast.message}</Text> : null}
-			</View>
+				<View style={styles.content}>
+					<Text style={styles.title}>{toast.title}</Text>
+					{toast.message ? <Text style={styles.message}>{toast.message}</Text> : null}
+				</View>
 
-			<Pressable accessibilityRole="button" accessibilityLabel={translate('common.close')} onPress={() => removeToast(toast.id)} hitSlop={8}>
-				<XIcon color={theme.colors.neutral.divider} style={styles.close_x}/>
-			</Pressable>
+				<Pressable accessibilityRole="button" accessibilityLabel={translate('common.close')} onPress={dismiss} hitSlop={8}>
+					<XIcon color={theme.colors.neutral.primary} style={styles.close_x}/>
+				</Pressable>
+			</Animated.View>
 		</Animated.View>
 	);
 }

@@ -1,16 +1,14 @@
 import type { AppTheme } from '@/features/theme/types';
 
-import { useThemedStyles } from '@/features/theme/hooks/useThemedStyles';
 import { useEffect, useRef, useState } from 'react';
+import { useThemedStyles } from '@/features/theme';
+import { useTheme } from '@/features/theme';
 
 import { Animated, Text, LayoutAnimation, Platform, UIManager } from 'react-native';
 
 
 
-if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental)
-{
-	UIManager.setLayoutAnimationEnabledExperimental(true);
-}
+if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) { UIManager.setLayoutAnimationEnabledExperimental(true); }
 
 
 
@@ -36,11 +34,11 @@ const createStyles = (theme: AppTheme) =>
 
 		error:
 		{
-			backgroundColor: theme.colors.feedback.error,
+			backgroundColor: theme.colors.feedback.bg.error,
 		},
 		success:
 		{
-			backgroundColor: theme.colors.feedback.success,
+			backgroundColor: theme.colors.feedback.bg.success,
 		},
 		
 		text:
@@ -65,6 +63,8 @@ function Message({ error, text }: MessageProps)
 	// @ts-expect-error
 	const styles = useThemedStyles(createStyles);
 	
+	const { theme } = useTheme();
+
 	const [content, setContent] = useState<{ error?: string; text?: string } | null>(() => error ? { error } : text ? { text } : null);
 	
 	const opacity = useRef(new Animated.Value(content ? 1 : 0)).current;
@@ -115,7 +115,7 @@ function Message({ error, text }: MessageProps)
 
 	return (
 		<Animated.View style={[styles.base, content.error ? styles.error : styles.success, { opacity, transform: [{ translateY }] }]}>
-			<Text accessibilityRole={content.error ? 'alert' : undefined} style={styles.text}>{content.error || content.text}</Text>
+			<Text accessibilityRole={content.error ? 'alert' : undefined} style={[styles.text, { color: theme.colors.feedback.color.error }]}>{content.error || content.text}</Text>
 		</Animated.View>
 	);
 }

@@ -37,7 +37,44 @@
 			"logout": "Wyloguj"
 		},
 
-		"login":
+		"components":
+		{
+			"password_fields":
+			{
+				"fields":
+				{
+					"password":
+					{
+						"label": "Hasło"
+					},
+
+					"confirm_password":
+					{
+						"label": "Potwierdź hasło"
+					}
+				},
+
+				"status_card":
+				{
+					"strength":
+					{
+						"empty_field": "Hasło nie zostało wprowadzone",
+						"weak": "Słabe hasło",
+						"medium": "Średnie hasło",
+						"strong": "Silne hasło"
+					},
+					"requirements":
+					{
+						"length": "Co najmniej 12 znaków",
+						"number": "Zawiera cyfrę",
+						"special": "Zawiera znak specjalny (!@#)",
+						"match": "Hasła są zgodne"
+					}
+				}
+			}
+		},
+
+		"log_in":
 		{
 			"header":
 			{
@@ -64,6 +101,77 @@
 				"secured": "Bezpieczne połączenie · Twoje dane są chronione"
 			}
 		},
+		
+		"sign_up":
+		{
+			"header":
+			{
+				"title": "Utwórz konto",
+				"description": "Kilka słów o Tobie. Nowy rytm Twoich finansów."
+			},
+
+			"your_details":
+			{
+				"title": "Twoje dane",
+
+				"fields":
+				{
+					"full_name":
+					{
+						"label": "Pełne imię i nazwisko",
+						"placeholder": "Aleksander Kowalenko"
+					},
+					"date_of_birth":
+					{
+						"label": "Data urodzenia"
+					},
+					"phone_number":
+					{
+						"label": "Numer telefonu"
+					},
+					"email_address":
+					{
+						"label": "Adres e-mail",
+						"placeholder": "alex.kovalenko@example.com"
+					},
+					"tax_number":
+					{
+						"label": "Identyfikator podatkowy",
+						"placeholder": "Wprowadź 10-cyfrowy identyfikator podatkowy",
+						"description": "Używamy Twojego identyfikatora podatkowego, aby potwierdzić tożsamość i zapewnić bezpieczeństwo konta."
+					}
+				}
+			},
+
+			"kyc":
+			{
+				"title": "Zweryfikuj tożsamość"
+			},
+
+			"password":
+			{
+				"title": "Zadbaj o bezpieczeństwo"
+			},
+
+			"policy":
+			{
+				"part_1": "Akceptuję ",
+				"part_2": "Warunki korzystania z usługi ",
+				"part_3": "oraz ",
+				"part_4": "Politykę prywatności ",
+				"part_5": "i potwierdzam, że mam 18 lat lub więcej."
+			},
+
+			"footer":
+			{
+				"button": "Utwórz konto",
+
+				"already_have?": "Masz już konto?",
+				"log_in": "Zaloguj się",
+
+				"secured": "Bezpieczne połączenie · Twoje dane są chronione"
+			}
+		},
 
 		"errors":
 		{
@@ -73,27 +181,99 @@
 			"rate_limited": "Zbyt wiele prób. Spróbuj ponownie za minutę.",
 			"invalid_session": "Sesja jest nieprawidłowa. Zaloguj się ponownie.",
 			"security": "Błąd bezpieczeństwa. Odśwież stronę i spróbuj ponownie.",
-			"password_invalid_length": "Hasło musi mieć 12–128 znaków.",
-			"profile_invalid_name": "Imię musi mieć 1–100 znaków.",
+			"profile_invalid_name": "Imię i nazwisko musi mieć 1–100 znaków.",
 			"email_invalid": "Nieprawidłowy adres email.",
 			"provider_unavailable": "Usługa uwierzytelniania jest tymczasowo niedostępna. Spróbuj ponownie później.",
 			"generic": "Nie udało się wykonać akcji.",
 			
+			"invalid_full_name":
+			{
+				"too_short":
+				{
+					"title": "Imię i nazwisko jest za krótkie",
+					"description": "Pełne imię i nazwisko musi mieć co najmniej 2 znaki."
+				},
+				"too_long":
+				{
+					"title": "Imię i nazwisko jest za długie",
+					"description": "Pełne imię i nazwisko może mieć maksymalnie 100 znaków."
+				},
+				"invalid_format":
+				{
+					"title": "Imię i nazwisko jest nieprawidłowe",
+					"description": "Wprowadź pełne imię i nazwisko, używając wyłącznie liter, spacji, myślników lub apostrofów."
+				}
+			},
+
 			"invalid_phone":
 			{
 				"title": "Nieprawidłowy numer telefonu",
 				"description": "Wprowadź prawidłowy numer telefonu."
 			},
 			
-			"password_too_short":
+			"invalid_password":
 			{
-				"title": "Hasło jest za krótkie",
-				"description": "Hasło musi mieć co najmniej 12 znaków."
+				"too_short":
+				{
+					"title": "Hasło jest za krótkie",
+					"description": "Hasło musi mieć co najmniej 12 znaków."
+				},
+				"too_long":
+				{
+					"title": "Hasło jest za długie",
+					"description": "Hasło może mieć maksymalnie 128 znaków."
+				}
 			},
-			"password_too_long":
+			"passwords_mismatch":
 			{
-				"title": "Hasło jest za długie",
-				"description": "Hasło może mieć maksymalnie 128 znaków."
+				"title": "Hasła nie są zgodne",
+				"description": "Upewnij się, że oba hasła są takie same."
+			},
+
+			"invalid_email":
+			{
+				"title": "Adres e-mail jest nieprawidłowy",
+				"description": "Wprowadź prawidłowy adres e-mail."
+			},
+
+			"invalid_tax":
+			{
+				"title": "Identyfikator podatkowy jest nieprawidłowy",
+				"description": "Wprowadź prawidłowy identyfikator podatkowy."
+			}
+		}
+	},
+
+	"kyc":
+	{
+		"components":
+		{
+			"kyc_status_card":
+			{
+				"action_required":
+				{
+					"title": "Dokument tożsamości i selfie",
+					"subtitle": "Przygotuj paszport lub dowód osobisty.",
+					"button_title": "Zweryfikuj tożsamość"
+				},
+				"verified":
+				{
+					"title": "Tożsamość zweryfikowana",
+					"subtitle": "Twój dokument i selfie zostały potwierdzone.",
+					"button_title": "Zobacz status"
+				},
+				"verifying":
+				{
+					"title": "Weryfikacja w toku",
+					"subtitle": "Sprawdzamy Twój dokument i selfie.",
+					"button_title": "Sprawdź status"
+				},
+				"error":
+				{
+					"title": "Weryfikacja nie powiodła się",
+					"subtitle": "Nie udało się zweryfikować dokumentu lub selfie. Spróbuj ponownie.",
+					"button_title": "Spróbuj ponownie"
+				}
 			}
 		}
 	},

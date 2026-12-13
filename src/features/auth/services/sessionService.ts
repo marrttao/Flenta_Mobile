@@ -1,8 +1,8 @@
-import { ApiError } from '@/api/httpClient';
+import { ApiError } from '../../../api/httpClient.ts';
 import type { ApiRequest } from '@/api/types';
 import type { AuthApi } from '../api/authApi';
 import type { AsyncStorageAdapter, AuthRequest, AuthSession, AuthUser } from '../types';
-import { StorageKeys } from '../../../storage/keys';
+import { StorageKeys } from '../../../storage/keys.ts';
 
 export interface SessionState {
   user: AuthUser | null;

@@ -316,7 +316,6 @@ function CurrencyScreen()
 				confirmText={translate('currency.buy')}
 				cancelText={translate('currency.cancel')}
 				
-				variant="primary"
 				loading={isTrading}
 			/>
 		</>

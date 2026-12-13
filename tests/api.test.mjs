@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ApiError, createHttpClient } from '../src/features/auth/api/httpClient.ts';
+import { ApiError, createHttpClient } from '../src/api/httpClient.ts';
 import { createAuthApi } from '../src/features/auth/api/authApi.ts';
-import { createIdempotentRequest } from '../src/features/banking/api/idempotency.ts';
+import { createIdempotentRequest } from '../src/api/idempotency.ts';
 import { parseAmount } from '../src/features/banking/utils/money.ts';
 import { normalizeIncomingPath, readCallbackCode } from '../src/features/auth/utils/callback.ts';
 
@@ -34,7 +34,7 @@ test('malformed Problem Details preserve the HTTP status and safe error fields',
     for (const body of bodies) {
       const request = createHttpClient('https://api.test', async () => Response.json(body, { status }));
       await assert.rejects(request('/api/profile'), (error) =>
-        error instanceof ApiError && error.status === status && error.code === null && error.message === 'Запит не виконано.');
+        error instanceof ApiError && error.status === status && error.code === null && error.message === 'Request failed.');
     }
   }
 });

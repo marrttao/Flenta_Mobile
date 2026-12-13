@@ -1,0 +1,26 @@
+export type SignUpDraft = {
+  fullName: string;
+  dateOfBirth: string | null;
+  phone: string;
+  email: string;
+  taxNumber: string;
+};
+
+export type PersistedSignUpDraft = Omit<SignUpDraft, 'taxNumber'>;
+export const DRAFT_TTL_MS = 6 * 60 * 60 * 1000;
+
+// Explicitly select fields so private or obsolete properties cannot be persisted/restored.
+export function toPersisted(draft: PersistedSignUpDraft): PersistedSignUpDraft {
+  return { fullName: draft.fullName, dateOfBirth: draft.dateOfBirth, phone: draft.phone, email: draft.email };
+}
+
+export function parseStoredDraft(value: unknown, now = Date.now()): PersistedSignUpDraft | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const { savedAt, draft } = value as Record<string, unknown>;
+  if (typeof savedAt !== 'number' || !Number.isFinite(savedAt) || savedAt > now || now - savedAt > DRAFT_TTL_MS) return null;
+  if (!draft || typeof draft !== 'object' || Array.isArray(draft)) return null;
+  const fields = draft as Record<string, unknown>;
+  if (typeof fields.fullName !== 'string' || typeof fields.phone !== 'string' || typeof fields.email !== 'string') return null;
+  if (fields.dateOfBirth !== null && (typeof fields.dateOfBirth !== 'string' || !Number.isFinite(Date.parse(fields.dateOfBirth)))) return null;
+  return toPersisted(fields as PersistedSignUpDraft);
+}

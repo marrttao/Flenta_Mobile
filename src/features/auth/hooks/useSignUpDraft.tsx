@@ -3,19 +3,9 @@ import { StorageKeys } from '@/storage';
 import { storageService } from '@/storage';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { parseStoredDraft, toPersisted, type SignUpDraft, type PersistedSignUpDraft } from '../utils/signUpDraft';
 
 
-
-type SignUpDraft =
-{
-	fullName: string;
-	dateOfBirth: string | null;
-	phone: string;
-	email: string;
-	taxNumber: string;
-};
-
-type PersistedSignUpDraft = Omit<SignUpDraft, 'taxNumber'>;
 
 type StoredSignUpDraft =
 {
@@ -33,30 +23,23 @@ const DEFAULT_DRAFT: SignUpDraft =
 	email: '',
 	taxNumber: '',
 };
-const DRAFT_TTL_MS = 0.25 * 24 * 60 * 60 * 1000;
 
 
-
-function toPersisted(draft: SignUpDraft): PersistedSignUpDraft
-{
-	const { taxNumber: _omit, ...rest } = draft;
-	return rest;
-}
 
 async function readFreshDraft(): Promise<PersistedSignUpDraft | null>
 {
-	const stored = await storageService.getItem<StoredSignUpDraft>(StorageKeys.SIGN_UP_DRAFT);
-	if (!stored) { return null; }
+	const stored = await storageService.getItem<unknown>(StorageKeys.SIGN_UP_DRAFT);
+	if (stored === null) { return null; }
 
-	const isValid = typeof stored.savedAt === 'number' && Date.now() - stored.savedAt <= DRAFT_TTL_MS;
+	const draft = parseStoredDraft(stored);
 
-	if (!isValid)
+	if (!draft)
 	{
 		await storageService.removeItem(StorageKeys.SIGN_UP_DRAFT);
 		return null;
 	}
 
-	return stored.draft;
+	return draft;
 }
 
 

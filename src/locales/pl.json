@@ -4,8 +4,10 @@
 	"common":
 	{
 		"confirm": "Potwierdź",
+		"continue": "Kontynuuj",
 		"cancel": "Anuluj",
 		"close": "Zamknij",
+		"back": "Wstecz",
 		"loading": "Ładowanie...",
 		"empty": "Brak danych"
 	},
@@ -170,6 +172,202 @@
 				"log_in": "Zaloguj się",
 
 				"secured": "Bezpieczne połączenie · Twoje dane są chronione"
+			},
+
+			"confirm_otp":
+			{
+				"title": "Sprawdź swoje wiadomości",
+
+				"header":
+				{
+					"description": "Wysłaliśmy kod weryfikacyjny na",
+					"telegram_prefix": "Otwórz bota Telegram"
+				},
+
+				"code_label": "6-cyfrowy kod",
+
+				"resend_in": "Wyślij kod ponownie za",
+				"sending": "Wysyłanie...",
+				"resend": "Wyślij kod ponownie",
+
+				"links":
+				{
+					"change_phone": "Zmień numer telefonu",
+					"change_email": "Zmień adres e-mail"
+				},
+
+				"badge":
+				{
+					"title": "Nie udostępniaj kodu",
+					"description": "Nasz zespół wsparcia nigdy nie poprosi Cię o kod weryfikacyjny."
+				},
+
+				"buttons":
+				{
+					"continue": "Kontynuuj"
+				},
+
+				"toast":
+				{
+					"resend_success":
+					{
+						"title": "Kod wysłany",
+						"description": "Wysłaliśmy nowy kod weryfikacyjny."
+					},
+					"resend_error":
+					{
+						"title": "Nie udało się ponownie wysłać kodu",
+						"description": "Spróbuj ponownie później."
+					},
+					"verify_error":
+					{
+						"title": "Nieprawidłowy kod",
+						"description": "Kod weryfikacyjny jest nieprawidłowy lub wygasł."
+					}
+				}
+			}
+		},
+
+		"forgot_password":
+		{
+			"send_otp":
+			{
+				"title": "Nie pamiętasz hasła?",
+
+				"header":
+				{
+					"backButton": "Wstecz",
+
+					"step": "krok 1 z 3",
+					"description": "Wprowadź numer telefonu lub adres e-mail powiązany z Twoim kontem."
+				},
+
+				"fields":
+				{
+					"phone_number":
+					{
+						"title": "Numer telefonu"
+					},
+					"email":
+					{
+						"title": "E-mail"
+					}
+				},
+
+				"badge":
+				{
+					"title": "Upewnijmy się, że to Ty",
+					"description": "Wyślemy jednorazowy kod, aby chronić Twoje konto."
+				},
+
+				"buttons":
+				{
+					"back": "Wróć do logowania"
+				},
+
+				"phone_warning":
+				{
+					"badge":
+					{
+						"title": "Wymagany Telegram",
+						"description": "Aby otrzymać kod przez telefon,\nnajpierw połącz swoje konto Telegram w bocie Flenta."
+					}
+				}
+			},
+
+			"apply_otp":
+			{
+				"title": "Sprawdź swoje wiadomości",
+
+				"header":
+				{
+					"step": "krok 2 z 3",
+					"description": "Wysłaliśmy kod weryfikacyjny na",
+					"telegram_prefix": "Otwórz bota Telegram"
+				},
+
+				"code_label": "6-cyfrowy kod",
+
+				"resend_in": "Wyślij kod ponownie za",
+				"sending": "Wysyłanie...",
+				"resend": "Wyślij kod ponownie",
+
+				"links":
+				{
+					"change_phone": "Zmień numer telefonu",
+					"change_email": "Zmień adres e-mail"
+				},
+
+				"badge":
+				{
+					"title": "Nie udostępniaj kodu",
+					"description": "Nasz zespół wsparcia nigdy nie poprosi Cię o kody SMS."
+				},
+
+				"buttons":
+				{
+					"continue": "Kontynuuj"
+				},
+
+				"toast":
+				{
+					"resend_success":
+					{
+						"title": "Kod wysłany",
+						"description": "Wysłaliśmy nowy kod weryfikacyjny."
+					},
+					"resend_error":
+					{
+						"title": "Nie udało się ponownie wysłać kodu",
+						"description": "Spróbuj ponownie później."
+					},
+					"verify_error":
+					{
+						"title": "Nieprawidłowy kod",
+						"description": "Kod weryfikacyjny jest nieprawidłowy lub wygasł."
+					}
+				}
+			},
+
+			"change_password":
+			{
+				"title": "Utwórz hasło",
+
+				"header":
+				{
+					"step": "krok 3 z 3",
+					"description": "Wybierz silne hasło, którego nie używasz nigdzie indziej."
+				},
+
+				"footer":
+				{
+					"description": "Nigdy nie udostępniaj hasła, nawet pracownikom banku."
+				},
+
+				"toast":
+				{
+					"error":
+					{
+						"title": "Nie udało się zmienić hasła",
+						"description": "Spróbuj ponownie później."
+					}
+				}
+			},
+
+			"password_reset_confirmation":
+			{
+				"title": "Hasło zaktualizowane",
+
+				"header":
+				{
+					"description": "Wszystko gotowe! Zaloguj się nowym hasłem."
+				},
+
+				"badge":
+				{
+					"title": "Twoje konto jest bezpieczne",
+					"description": "Wszystkie inne sesje zostały wylogowane. Jeśli to nie Ty, skontaktuj się ze wsparciem."
+				}
 			}
 		},
 
@@ -184,7 +382,12 @@
 			"profile_invalid_name": "Imię i nazwisko musi mieć 1–100 znaków.",
 			"email_invalid": "Nieprawidłowy adres email.",
 			"provider_unavailable": "Usługa uwierzytelniania jest tymczasowo niedostępna. Spróbuj ponownie później.",
-			"generic": "Nie udało się wykonać akcji.",
+
+			"generic":
+			{
+				"title": "Błąd",
+				"description": "Nie udało się wykonać akcji."
+			},
 			
 			"invalid_full_name":
 			{
@@ -240,6 +443,12 @@
 			{
 				"title": "Identyfikator podatkowy jest nieprawidłowy",
 				"description": "Wprowadź prawidłowy identyfikator podatkowy."
+			},
+
+			"no_otp_was_entered":
+			{
+				"title": "Wymagana weryfikacja",
+				"description": "Zweryfikuj swoją tożsamość przed kontynuowaniem."
 			}
 		}
 	},
@@ -275,12 +484,201 @@
 					"button_title": "Spróbuj ponownie"
 				}
 			}
+		},
+
+		"personal_details":
+		{
+			"title": "Poznajmy się",
+
+			"header":
+			{
+				"backButton": "Weryfikacja tożsamości",
+
+				"step": "krok 1 z 3 · dane osobowe",
+				"description": "Wprowadź dane dokładnie tak, jak na dowodzie."
+			},
+
+			"fields":
+			{
+				"full_name":
+				{
+					"label": "Pełne imię i nazwisko",
+					"placeholder": "Aleksander Kowalenko"
+				},
+				"tax_number":
+				{
+					"label": "Identyfikator podatkowy",
+					"placeholder": "Wprowadź 10-cyfrowy identyfikator podatkowy",
+					"description": "Twój 10-cyfrowy numer identyfikacji podatkowej"
+				},
+				"segmented_control":
+				{
+					"options":
+					{
+						"id": "Dowód osobisty",
+						"passport": "Paszport wewnętrzny"
+					}
+				},
+
+				"id_card_number":
+				{
+					"label": "Numer dowodu osobistego",
+					"placeholder": "001234567"
+				},
+				"passport_number":
+				{
+					"label": "Paszport wewnętrzny",
+					"placeholder": "AA123456"
+				},
+				"date_of_issue":
+				{
+					"label": "Data wydania"
+				},
+				"issuing_authority":
+				{
+					"label": "Organ wydający",
+					"placeholder":
+					{
+						"id": "np. 1234",
+						"passport": "np. Państwowa Służba Migracyjna Ukrainy"
+					}
+				}
+			},
+
+			"badge":
+			{
+				"title": "Wyłącznie do weryfikacji tożsamości",
+				"description": "Twoje dane osobowe są szyfrowane i chronione."
+			},
+
+			"errors":
+			{
+				"number":
+				{
+					"id_card": "Numer dowodu osobistego musi składać się z 9 cyfr",
+					"passport": "Numer paszportu musi składać się z 2 liter cyrylicy i 6 cyfr"
+				},
+				"date_of_issue":
+				{
+					"too_old": "Data wydania nie może być wcześniejsza niż 1950",
+					"in_future": "Data wydania nie może być w przyszłości"
+				},
+				"issuing_authority":
+				{
+					"id_card": "Organ wydający dowód osobisty musi mieć dokładnie 4 cyfry",
+					"passport":
+					{
+						"too_short": "Organ wydający musi mieć co najmniej 2 znaki",
+						"too_long": "Organ wydający nie może przekraczać 200 znaków",
+						"invalid_format": "Organ wydający zawiera nieprawidłowe znaki"
+					}
+				},
+				"incorrect_url": "Otrzymano nieprawidłowy link weryfikacyjny."
+			}
+		},
+
+		"didit":
+		{
+			"title": "Zweryfikuj tożsamość",
+			"back_button": "Weryfikacja tożsamości",
+			"step": "krok 2 z 3 · dokumenty",
+
+			"opening":
+			{
+				"title": "Przygotowanie weryfikacji",
+				"description": "Strona weryfikacji Didit otworzy się wkrótce. Wykonaj wszystkie kroki, aby potwierdzić tożsamość."
+			},
+			"refreshing":
+			{
+				"title": "Sprawdzanie statusu",
+				"description": "Proszę czekać, aktualizujemy Twój status weryfikacji."
+			},
+			"error":
+			{
+				"title": "Nie udało się rozpocząć weryfikacji",
+				"description": "Spróbuj ponownie. Jeśli problem się powtarza, skontaktuj się ze wsparciem.",
+				"retry": "Spróbuj ponownie"
+			}
+		},
+
+		"status":
+		{
+			"header": "Weryfikacja tożsamości",
+
+			"verifying":
+			{
+				"step": "krok 3 z 3 · status",
+				
+				"title": "W trakcie weryfikacji",
+				"subtitle": "Otrzymaliśmy Twoje dokumenty i sprawdzamy Twoje dane. Możesz zamknąć ten ekran — powiadomimy Cię, gdy będzie gotowe.",
+				
+				"details_received": "Dane otrzymane",
+				"documents_uploaded": "Dokumenty przesłane",
+				"in_progress": "Weryfikacja tożsamości",
+				
+				"button": "Wróć do strony głównej"
+			},
+
+			"verified":
+			{
+				"step": "Tożsamość zweryfikowana",
+				
+				"title": "Zatwierdzono",
+				"subtitle": "Jesteś zweryfikowany, {name}! Możesz teraz korzystać ze wszystkiego, co oferuje FLENTA.",
+				
+				"unlocked_title": "Odblokowano",
+				"item_transfers": "Przelewy i płatności",
+				"item_accounts": "Konta wielowalutowe",
+				"item_cards": "Zarządzanie kartami",
+				
+				"button": "Rozpocznij"
+			},
+
+			"error":
+			{
+				"step": "wymagane działanie",
+				
+				"title": "Nie zatwierdzono",
+				"subtitle": "Nie mogliśmy zweryfikować Twojej tożsamości. Zrób nowe zdjęcie i prześlij dokument ponownie.",
+				
+				"reason_title": "Dlaczego nie zatwierdzono",
+				"reason_default": "Odblask na tylnej stronie dokumentu uniemożliwia odczytanie numeru i daty wydania.",
+				
+				"retry": "Spróbuj ponownie",
+				"contact_support": "Skontaktuj się ze wsparciem"
+			}
+		}
+	},
+
+	"telegram":
+	{
+		"link_modal":
+		{
+			"title": "Połącz Telegram",
+			"description": "Aby otrzymać kod przez telefon, najpierw połącz swoje konto Telegram. Wyślij /start do bota Flenta i udostępnij swój numer telefonu.",
+			
+			"waiting": "Oczekiwanie na potwierdzenie w Telegramie...",
+			"error": "Nie udało się dokończyć łączenia Telegrama. Spróbuj ponownie.",
+			
+			"confirm": "Otwórz Telegram"
+		},
+
+		"errors":
+		{
+			"status_failed": "Nie udało się załadować statusu Telegrama.",
+			"invalid_link": "Nieprawidłowy link Telegram.",
+			"timed_out": "Przekroczono limit czasu łączenia Telegrama.",
+			"linking_failed": "Nie udało się rozpocząć łączenia Telegrama."
 		}
 	},
 
 	"errors":
 	{
-		"generic": "Nie udało się wykonać akcji.",
+		"generic":
+		{
+			"title": "Błąd",
+			"description": "Nie udało się wykonać akcji."
+		},
 
 		"client":
 		{

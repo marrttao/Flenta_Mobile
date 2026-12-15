@@ -1,0 +1,1 @@
+export { SendOtpScreen as default } from '@/features/auth/screens/Otp/SendOtpScreen';

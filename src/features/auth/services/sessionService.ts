@@ -2,7 +2,7 @@ import { ApiError, type OtpChallenge } from '@/api/httpClient';
 import type { ApiRequest } from '@/api/types';
 import type { AuthApi } from '../api/authApi';
 import type { AsyncStorageAdapter, AuthRequest, AuthSession, AuthUser } from '../types';
-import { StorageKeys } from '../../../storage/keys';
+import { StorageKeys } from '../../../storage/keys.ts';
 
 /** Asks the user for a one-time code and runs `verify` with it; resolves with the operation result. */
 export type OperationConfirmer = <T>(challenge: OtpChallenge, verify: (code: string) => Promise<T>) => Promise<T>;
@@ -124,11 +124,16 @@ export class SessionService {
     if (this.session && (this.state.expiresAt ?? 0) - Date.now() < 30_000) await this.refresh();
   };
   request: AuthRequest = async <T>(path: string, options = {}): Promise<T> => {
-    if (!this.session) throw new Error('Увійди до облікового запису.');
+    // Ваша зміна: публічні запити без сесії йдуть без токена.
+    if (!this.session) return this.send<T>(path, options);
+
     const version = this.version;
     await this.refreshIfNeeded();
     this.assertVersion(version);
-    const token = this.session!.accessToken;
+
+    if (!this.session) return this.send<T>(path, options);
+
+    const token = this.session.accessToken;
     const send = async (accessToken: string) => {
       try {
         const result = await this.send<T>(path, { ...options, token: accessToken }).catch((failure: unknown) => {
@@ -154,13 +159,20 @@ export class SessionService {
         throw error;
       }
     };
-    try { return await send(token); }
-    catch (error) {
+
+    try {
+      return await send(token);
+    } catch (error) {
       if (!(error instanceof ApiError) || error.status !== 401 || version !== this.version || !this.session) throw error;
+
       const current = this.session.accessToken !== token ? this.session : await this.refresh();
       this.assertVersion(version);
-      try { return await send(current.accessToken); }
-      catch (retryError) {
+
+      if (!this.session) return this.send<T>(path, options);
+
+      try {
+        return await send(current.accessToken);
+      } catch (retryError) {
         if (version === this.version && retryError instanceof ApiError && retryError.status === 401) {
           this.version += 1;
           await this.accept(null);

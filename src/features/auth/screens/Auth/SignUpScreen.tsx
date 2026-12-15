@@ -4,20 +4,24 @@ import type { AppTheme } from '@/features/theme/types';
 import type { FieldBlurToast } from '@/components/ui/';
 
 import { isValidEmail } from '@/components/ui';
+import { isValidPhone } from '@/components/ui/';
+import { isValidTax } from '@/components/ui/';
 
 import { useState, useEffect, useCallback } from 'react';
 import { useTranslation, useFormatters } from '@/features/localization';
 import { useTheme, useThemedStyles } from '@/features/theme';
-import { useSignUpDraft } from '../hooks/useSignUpDraft';
+import { useSignUpDraft } from '../../hooks/useSignUpDraft';
 import { useKyc } from '@/features/kyc/providers/KycProvider';
+import { useAuth } from '../../providers/AuthProvider';
+import { telegramApi, TelegramLinkModal } from '@/features/telegram';
 
 import { Text, View, Keyboard, TouchableWithoutFeedback, Pressable } from 'react-native';
 import { Page, Field, PhoneField, EmailField, TaxField, DateTimePickerModal, Button, Loader } from '@/components/ui';
 import { AnimatedLink } from '@/components/AnimatedLink';
 import { FlentaLogo } from '@/components/FlentaLogo';
 
-import { KycStatusCard } from '../../kyc/components/KycStatusCard';
-import { PasswordFields } from '../components/PasswordFields';
+import { KycStatusCard } from '../../../kyc/components/KycStatusCard';
+import { PasswordFields } from '../../components/PasswordFields';
 
 import UserRoundIcon from '@/assets/icons/user-round.svg';
 import CalendarIcon from '@/assets/icons/calendar-days.svg';
@@ -205,16 +209,22 @@ function SignUpScreen()
 	const { theme } = useTheme();
 	const { formatDate } = useFormatters();
 	const { draft, isLoaded, saveDraft } = useSignUpDraft();
-	const kyc = useKyc();
 	
+	const kyc = useKyc();
+	const auth = useAuth();
+
+	const [isPending, setIsPending] = useState<boolean>(false);
+
 	const [showDatePicker, setShowDatePicker] = useState(false);
+	const [showLinkModal, setShowLinkModal] = useState(false);
+	const [pendingSignUp, setPendingSignUp] = useState(false);
 
 	const [fullName, setFullName] = useState('');
 	const [dateOfBirth, setDateOfBirth] = useState<Date | null>(null);
 	const [phone, setPhone] = useState('');
 	const [email, setEmail] = useState('');
 	const [taxNumber, setTaxNumber] = useState('');
-	const [, setPassword] = useState('');
+	const [password, setPassword] = useState('');
 	
     const [isPasswordValid, setIsPasswordValid] = useState(false);
 	const [isAgreed, setIsAgreed] = useState(false);
@@ -268,6 +278,7 @@ function SignUpScreen()
 
 	const handleSave = async () =>
 	{
+		setIsPending(true);
 		await saveDraft
 		(
 			{
@@ -278,16 +289,44 @@ function SignUpScreen()
 				taxNumber,
 			}
 		);
+		setIsPending(false);
 	};
+	const handleBeforeKyc = useCallback
+	(
+		async () =>
+		{
+			setIsPending(true);
+			await handleSave();
+			if (auth.user) { return; }
+
+			if (password.length < 12) { throw new Error(translate('auth.errors.passwords_mismatch.description')); }
+			if (!dateOfBirth) { throw new Error(translate('auth.sign_up.your_details.fields.date_of_birth.label')); }
+
+			await auth.registerPending
+			(
+				{
+					email: email.trim(),
+					password,
+					displayName: fullName.trim(),
+					fullName: fullName.trim(),
+					dateOfBirth: dateOfBirth.toISOString().slice(0, 10),
+					phone: phone.trim() || null,
+					taxNumber: taxNumber.trim(),
+				}
+			);
+			setIsPending(false);
+		},
+		[auth, dateOfBirth, email, fullName, password, phone, taxNumber, translate]
+	);
 
 
 
 	const isDisabled =
 		fullName.trim().length === 0 || validateFullName(fullName) !== null
 		|| dateOfBirth === null
-		|| phone.trim().length === 0
+		|| phone.trim().length === 0 || !isValidPhone(phone)
 		|| email.trim().length === 0 || !isValidEmail(email)
-		|| taxNumber.trim().length === 0
+		|| taxNumber.trim().length === 0 || !isValidTax(taxNumber)
 		|| !isKycVerified
 		|| !isPasswordValid
 		|| !isAgreed;
@@ -295,6 +334,52 @@ function SignUpScreen()
 
 
 	const formattedDate = dateOfBirth ? formatDate(dateOfBirth, { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+
+
+
+	const handleSignUp = useCallback
+	(
+		async () =>
+		{
+			try
+			{
+				const status = await telegramApi.status(auth.request);
+				if (!status.isLinked)
+				{
+					setPendingSignUp(true);
+					setShowLinkModal(true);
+					return;
+				}
+			}
+			catch { }
+
+			router.replace('/auth/register/confirm-email');
+		},
+		[auth.request]
+	);
+
+	const handleTelegramLinked = useCallback
+	(
+		() =>
+		{
+			setShowLinkModal(false);
+			if (!pendingSignUp) { return; }
+			setPendingSignUp(false);
+
+			router.replace('/auth/register/confirm-email');
+		},
+		[pendingSignUp]
+	);
+
+	const handleModalClose = useCallback
+	(
+		() =>
+		{
+			setShowLinkModal(false);
+			setPendingSignUp(false);
+		},
+		[]
+	);
 
 
 
@@ -359,14 +444,14 @@ function SignUpScreen()
 						/>
 					</View>
 
-					<View style={styles.kycView}>
-						<Text style={styles.subheaderTitle}>{translate('auth.sign_up.kyc.title')}</Text>
-						<KycStatusCard onBeforeNavigate={handleSave}/>
-					</View>
-
 					<View style={styles.passwordView}>
 						<Text style={styles.subheaderTitle}>{translate('auth.sign_up.password.title')}</Text>
 						<PasswordFields setPassword={setPassword} onValidationChange={setIsPasswordValid}/>
+					</View>
+
+					<View style={styles.kycView}>
+						<Text style={styles.subheaderTitle}>{translate('auth.sign_up.kyc.title')}</Text>
+						<KycStatusCard onBeforeNavigate={handleBeforeKyc}/>
 					</View>
 
 					<Pressable style={styles.policyContainer} onPress={() => setIsAgreed(!isAgreed)}>
@@ -390,13 +475,14 @@ function SignUpScreen()
 							<Text style={styles.policyText}>{translate('auth.sign_up.policy.part_5')}</Text>
 						</View>
 					</Pressable>
-
+					
 					<View style={styles.footer}>
 						<Button 
                             title={translate('auth.sign_up.footer.button')}
+							
                             disabled={isDisabled}
 							
-							onPress={() => {}}
+							onPress={handleSignUp}
                         />
 
 						<View style={styles.footerTextsView}>
@@ -412,6 +498,14 @@ function SignUpScreen()
 					</View>
 
 					{!isLoaded && <Loader overlay/>}
+					{isPending && <Loader overlay/>}
+
+					<TelegramLinkModal
+						isOpen={showLinkModal}
+
+						onClose={handleModalClose}
+						onLinked={handleTelegramLinked}
+					/>
 				</View>
 			</TouchableWithoutFeedback>
 		</Page>

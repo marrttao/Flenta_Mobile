@@ -29,7 +29,7 @@ const palette =
 			lightInput:     '#FFFFFF',
 		
 		// Actions
-			lightActionPrimary: 	  '#A99AFF',
+			lightActionPrimary: 	  '#5146E5',
 			lightActionPrimaryText:   '#FFFFFF',
 			lightActionSecondary: 	  '#E8E4FF',
 			lightActionSecondaryText: '#30275C',
@@ -125,6 +125,7 @@ const radii =
 	md:   10,
 	lg:   12,
 	xl:   16,
+	xxl:  32,
 	full: 999
 } as const;
 
@@ -152,6 +153,7 @@ const iconSizes =
 	md: 20,
 	lg: 24,
 	xl: 32,
+	xxl: 48
 } as const;
 
 

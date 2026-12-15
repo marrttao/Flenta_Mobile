@@ -15,8 +15,6 @@ const createStyles = (theme: AppTheme) =>
 	{
 		container:
 		{
-			maxWidth: 360,
-
 			alignSelf: 'flex-end',
 
 			position: 'absolute',

@@ -70,6 +70,8 @@ import { AnimatedLinkTest } from '@/components/AnimatedLink/test/AnimatedLinkTes
 import { FlentaLogoTest } from '@/components/FlentaLogo/test/FlentaLogoTest';
 import { HeaderWithBackTest } from '@/components/Header/test/HeaderWithBackTest';
 import { ProgressBarTest } from '@/components/ProgressBar/test/ProgressBarTest';
+import { BadgeMessageTest } from '@/components/BadgeMessage/test/BadgeMessageTest';
+
 
 
 
@@ -131,7 +133,7 @@ registerAnimatedUiTest('animated link', AnimatedLinkTest)
 registerOtherUiTest('flenta logo', FlentaLogoTest)
 registerOtherUiTest('header with back', HeaderWithBackTest)
 registerOtherUiTest('progress bar', ProgressBarTest)
-
+registerOtherUiTest('message in the badge', BadgeMessageTest)
 
 
 

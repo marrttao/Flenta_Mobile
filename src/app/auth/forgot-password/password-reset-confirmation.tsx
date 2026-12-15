@@ -1,0 +1,1 @@
+export { PasswordResetConfirmation as default } from '@/features/auth/screens/ForgotPassword/PasswordResetConfirmation';

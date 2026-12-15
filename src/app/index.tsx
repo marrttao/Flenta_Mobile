@@ -14,6 +14,7 @@ import { Image } from 'react-native';
 import { View, Text } from 'react-native';
 import { Button, Loader, Page } from '../components/ui';
 import { FlentaLogo } from '@/components/FlentaLogo';
+import { useKyc } from '@/features/kyc/providers/KycProvider';
 
 const ribbonsSource = require('@/assets/images/screens/welcome/sculptural-ribbons.png');
 
@@ -67,6 +68,7 @@ const createStyles = (theme: AppTheme) =>
 function Index()
 {
 	const { user, isRestoringSession } = useAuth();
+	const kyc = useKyc();
 	const { translate, setLanguage } = useTranslation();
 
 	// @ts-expect-error
@@ -79,7 +81,7 @@ function Index()
 		{
 			if (__DEV__)
 			{
-				const lang_num: number = 3;
+				const lang_num: number = 2;
 				setLanguage(LANGUAGES[lang_num].reduction);
 			}
 		},
@@ -87,7 +89,16 @@ function Index()
 	);
 
 	if (isRestoringSession) { return <Page title="Flenta"><Loader overlay size='large'/></Page>; }
-	if (user) { return <Redirect href="/home"/>; }
+	if (user)
+    {
+        if (kyc.pending) { return <Page title="Flenta"><Loader overlay size='large'/></Page>; }
+        if (kyc.error || !kyc.status) { return <Redirect href="/kyc"/>; }
+        if (kyc.status.canAccess) { return <Redirect href="/banking"/>; }
+
+        if (kyc.status.status === 'InProgress' || kyc.status.status === 'PendingReview') { return <Redirect href="/kyc/status"/>; }
+
+        return <Redirect href="/kyc/personal-details"/>;
+    }
 	if (__DEV__)
 	{
 		const testing_mode: boolean = false;
@@ -115,7 +126,7 @@ function Index()
 			<Button title={translate('welcome.create_account')} onPress={() => router.push('/auth/sign-up')} icon/>
 			<Button title={translate('welcome.login')} onPress={() => router.push('/auth/log-in')} secondary/>
 		</Page>
-	)
+	);
 }
 
 

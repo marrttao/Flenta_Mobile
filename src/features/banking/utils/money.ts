@@ -1,4 +1,4 @@
-import { ValidationError } from '../../../api/errors';
+import { ValidationError } from '../../../api/errors.ts';
 
 export function parseAmount(value: string) {
   const text = value.trim().replace(',', '.');

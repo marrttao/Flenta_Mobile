@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SessionService } from '../src/features/auth/services/sessionService.ts';
-import { ApiError, createHttpClient } from '../src/features/auth/api/httpClient.ts';
+import { ApiError, createHttpClient } from '../src/api/httpClient.ts';
 import { StorageKeys } from '../src/storage/keys.ts';
 
 const deferred = () => { let resolve, reject; const promise = new Promise((yes, no) => { resolve = yes; reject = no; }); return { promise, resolve, reject }; };

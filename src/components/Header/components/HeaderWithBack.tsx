@@ -1,4 +1,6 @@
-// components/HeaderWithBack/HeaderWithBack.tsx
+import type { ComponentType } from 'react';
+import type { SvgProps } from 'react-native-svg';
+import type { StyleProp, ViewStyle } from 'react-native'
 import type { AppTheme } from '@/features/theme/types';
 
 import { hexWithOpacity } from '@/features/theme/';
@@ -54,13 +56,17 @@ interface HeaderWithBackProps
 {
 	textForBackButton: string,
 
-	helpIconVisible?: boolean;
+	iconVisible?: boolean;
+	Icon?: ComponentType<SvgProps> | null;
+	iconStyles?: StyleProp<ViewStyle> | null;
 
 	onBackPress?: () => void;
-	onHelpPress?: () => void;
+	onIconPress?: () => void;
+
+	headerStyle?: StyleProp<ViewStyle> | null;
 }
 
-function HeaderWithBack({textForBackButton = 'undefined', helpIconVisible = false, onBackPress, onHelpPress }: HeaderWithBackProps)
+function HeaderWithBack({textForBackButton = 'undefined', iconVisible = false, Icon, iconStyles, onBackPress, onIconPress, headerStyle}: HeaderWithBackProps)
 {
 	const { theme } = useTheme();
 
@@ -68,17 +74,17 @@ function HeaderWithBack({textForBackButton = 'undefined', helpIconVisible = fals
 	const styles = useThemedStyles(createStyles);
 
 	return (
-		<View style={styles.header}>
+		<View style={[styles.header, headerStyle]}>
 			<AnimatedIcon style={styles.headerTitle} onPress={onBackPress || (() => void router.back())}>
 				<ChevronIcon color={theme.colors.action.secondaryText} style={styles.headerIcon}/>
 				<Text style={styles.headerTitleText}>{textForBackButton}</Text>
 			</AnimatedIcon>
 
 			{
-				helpIconVisible &&
+				iconVisible && Icon &&
 				(
-					<AnimatedIcon onPress={onHelpPress}>
-						<HelpCircleIcon color={hexWithOpacity(theme.colors.action.secondaryText, theme.opacity.muted)} style={styles.headerIcon}/>
+					<AnimatedIcon onPress={onIconPress}>
+						<Icon style={iconStyles}/>
 					</AnimatedIcon>
 				)
 			}

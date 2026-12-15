@@ -5,6 +5,7 @@ import type { AppTheme } from '@/features/theme/types';
 import { useMemo } from 'react';
 import { useTheme, useThemedStyles } from '@/features/theme';
 import { useTranslation } from '@/features/localization';
+import { useToast } from '@/components/ui';
 import { useKyc } from '../providers/KycProvider';
 
 import { View, Text } from 'react-native';
@@ -101,6 +102,8 @@ function KycStatusCard({ onBeforeNavigate }: KycStatusCardProps)
 	
 	const { theme } = useTheme();
 	const { translate } = useTranslation();
+	const { showToast } = useToast();
+
 	const kyc = useKyc();
 	
 	const state: CardState = useMemo
@@ -147,9 +150,27 @@ function KycStatusCard({ onBeforeNavigate }: KycStatusCardProps)
 	}[state];
 
 	const handlePress = async () =>
-    {
-        if (onBeforeNavigate) { await onBeforeNavigate(); }
-        router.push('/kyc');
+	{
+        try
+		{
+            if (onBeforeNavigate) { await onBeforeNavigate(); }
+            switch (state)
+			{
+				case 'verified': case 'verifying': case 'error': router.push('/kyc/status');
+				default: router.push('/kyc/personal-details');
+			}
+        }
+		catch (error)
+		{
+            showToast
+			(
+				{
+					type: 'error',
+					title: translate('auth.errors.generic.description'),
+					message: error instanceof Error ? error.message : '',
+				}
+			);
+        }
     };
 
 	return (

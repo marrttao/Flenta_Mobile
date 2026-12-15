@@ -17,6 +17,7 @@ import { StatusBar } from 'expo-status-bar';
 
 import * as SplashScreen from 'expo-splash-screen';
 import { SplashOverlay } from '../features/splash';
+import { ActivityTrackingView } from '@/components/ActivityTracking';
 
 import { useFonts, Manrope_400Regular, Manrope_500Medium, Manrope_600SemiBold, Manrope_700Bold, Manrope_800ExtraBold } from '@expo-google-fonts/manrope';
 
@@ -35,7 +36,6 @@ const queryClient = new QueryClient
 		},
 	}
 );
-
 
 
 
@@ -78,16 +78,18 @@ function ThemedApp()
 		<>
 			<StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
 			
-			<ToastProvider>
-				<QueryClientProvider client={queryClient}>
-					<AuthProvider>
-						<KycProvider>
-							<Stack screenOptions={{ headerShown: false }}/>
-							<IdleTimeoutHost/>
-						</KycProvider>
-					</AuthProvider>
-				</QueryClientProvider>
-			</ToastProvider>
+			<ActivityTrackingView>
+				<ToastProvider>
+					<QueryClientProvider client={queryClient}>
+						<AuthProvider>
+							<KycProvider>
+								<Stack screenOptions={{ headerShown: false }}/>
+								<IdleTimeoutHost/>
+							</KycProvider>
+						</AuthProvider>
+					</QueryClientProvider>
+				</ToastProvider>
+			</ActivityTrackingView>
 		</>
 	);
 }

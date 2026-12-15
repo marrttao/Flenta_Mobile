@@ -1,8 +1,8 @@
-import { ApiError } from '@/api/httpClient';
+import { ApiError } from '../../../api/httpClient.ts';
 import type { ApiRequest } from '@/api/types';
 import type { AuthApi } from '../api/authApi';
 import type { AsyncStorageAdapter, AuthRequest, AuthSession, AuthUser } from '../types';
-import { StorageKeys } from '../../../storage/keys';
+import { StorageKeys } from '../../../storage/keys.ts';
 
 export interface SessionState {
   user: AuthUser | null;
@@ -117,43 +117,61 @@ export class SessionService {
   refreshIfNeeded = async () => {
     if (this.session && (this.state.expiresAt ?? 0) - Date.now() < 30_000) await this.refresh();
   };
-  request: AuthRequest = async <T>(path: string, options = {}): Promise<T> => {
-    if (!this.session) throw new Error('Увійди до облікового запису.');
-    const version = this.version;
-    await this.refreshIfNeeded();
-    this.assertVersion(version);
-    const token = this.session!.accessToken;
-    const send = async (accessToken: string) => {
-      try {
-        const result = await this.send<T>(path, { ...options, token: accessToken });
-        this.assertVersion(version);
-        return result;
-      } catch (error) {
-        if (
-          version === this.version &&
-          error instanceof ApiError &&
-          error.code?.startsWith('kyc.') &&
-          !path.startsWith('/api/kyc')
-        ) {
-          this.update({ kycEpoch: this.state.kycEpoch + 1 });
-        }
-        throw error;
-      }
-    };
-    try { return await send(token); }
-    catch (error) {
-      if (!(error instanceof ApiError) || error.status !== 401 || version !== this.version || !this.session) throw error;
-      const current = this.session.accessToken !== token ? this.session : await this.refresh();
+  request: AuthRequest = async <T>(path: string, options = {}): Promise<T> =>
+  {
+      if (!this.session) { return this.send<T>(path, options); }
+
+      const version = this.version;
+      await this.refreshIfNeeded();
       this.assertVersion(version);
-      try { return await send(current.accessToken); }
-      catch (retryError) {
-        if (version === this.version && retryError instanceof ApiError && retryError.status === 401) {
-          this.version += 1;
-          await this.accept(null);
-        }
-        throw retryError;
+
+      if (!this.session) { return this.send<T>(path, options); }
+
+      const token = this.session.accessToken;
+      const send = async (accessToken: string) =>
+      {
+          try
+          {
+              const result = await this.send<T>(path, { ...options, token: accessToken });
+              this.assertVersion(version);
+              return result;
+          }
+          catch (error)
+          {
+              if (
+                  version === this.version &&
+                  error instanceof ApiError &&
+                  error.code?.startsWith('kyc.') &&
+                  !path.startsWith('/api/kyc')
+              ) { this.update({ kycEpoch: this.state.kycEpoch + 1 }); }
+              throw error;
+          }
+      };
+
+      try { return await send(token); }
+      catch (error)
+      {
+          if (
+              !(error instanceof ApiError) ||
+              error.status !== 401 ||
+              version !== this.version ||
+              !this.session
+          ) throw error;
+
+          const current = this.session.accessToken !== token ? this.session : await this.refresh();
+          this.assertVersion(version);
+          try { return await send(current.accessToken); }
+          catch (retryError)
+          {
+              if (
+                  version === this.version &&
+                  retryError instanceof ApiError &&
+                  retryError.status === 401
+              )
+              { this.version += 1; await this.accept(null); }
+              throw retryError;
+          }
       }
-    }
   };
   logout = async () => {
     const token = this.session?.accessToken;

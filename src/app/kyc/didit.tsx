@@ -1,0 +1,1 @@
+export { DiditSessionPage as default } from '@/features/kyc/screens/DiditScreen';

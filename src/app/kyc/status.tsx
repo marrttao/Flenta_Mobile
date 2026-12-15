@@ -1,0 +1,1 @@
+export { KycStatusScreen as default } from '@/features/kyc/screens/KycStatusScreen';

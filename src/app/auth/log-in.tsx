@@ -1,1 +1,1 @@
-export { LogInScreen as default } from '@/features/auth/screens/LogInScreen';
+export { LogInScreen as default } from '@/features/auth/screens/Auth/LogInScreen';

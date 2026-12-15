@@ -6,15 +6,15 @@ import { MIN_PASSWORD_LENGTH } from '@/components/ui';
 
 import { normalizePhone, isValidPhone } from '@/components/ui';
 
-import { useState, useRef, useEffect } from 'react';
-import { useAuth } from '../providers/AuthProvider';
+import { useState, useRef, useEffect, useCallback } from 'react';
+import { useAuth } from '../../providers/AuthProvider';
 import { useTranslation } from '@/features/localization';
 import { useThemedStyles } from '@/features/theme';
 import { useToast } from '@/components/ui';
 import { useAction } from '@/components/ui';
 
 import { Text, View, Keyboard, TouchableWithoutFeedback } from 'react-native';
-import { Button, Page, PhoneField, PasswordField } from '@/components/ui';
+import { Button, Page, PhoneField, PasswordField, Loader } from '@/components/ui';
 import { FlentaLogo } from '@/components/FlentaLogo';
 import { HeaderWithBack } from '@/components/Header';
 import { AnimatedLink } from '@/components/AnimatedLink';
@@ -154,7 +154,7 @@ function LogInScreen()
 				(
 					{
 						type: 'error',
-						title: translateRef.current('auth.errors.generic'),
+						title: translateRef.current('auth.errors.generic.description'),
 						message: next,
 					}
 				);
@@ -165,6 +165,22 @@ function LogInScreen()
 		[action.error, auth.error]
 	);
 
+
+
+	const handleForgotPassword = useCallback
+	(
+		() =>
+		{
+			router.push
+			(
+				{
+					pathname: '/auth/send-otp',
+					params: { backButtonTitle: translateRef.current('auth.forgot_password.send_to_recover_password.header.backButton') }
+				}
+			)
+		},
+		[]
+	);
 
 
 	const isDisabled =
@@ -180,7 +196,7 @@ function LogInScreen()
 		<Page title={translate('auth.log_in.header.title')} non_scrollable>
 			<TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
 				<View style={styles.innerMain}>
-					<HeaderWithBack textForBackButton={translate("auth.log_in.header.title")} helpIconVisible/>
+					<HeaderWithBack textForBackButton={translate("auth.log_in.header.title")} onBackPress={() => router.push('/')}/>
 
 					<View>
 						<FlentaLogo size="small" style={styles.logo}/>
@@ -204,7 +220,7 @@ function LogInScreen()
 						</View>
 
 						<View style={styles.forgotPasswordView}>
-							<AnimatedLink onPress={() => router.push('/auth/forgot-password')}>
+							<AnimatedLink onPress={handleForgotPassword}>
 								<Text style={styles.forgotPasswordTest}>{translate('auth.log_in.fields.forgot_password?')}</Text>
 							</AnimatedLink>
 						</View>
@@ -213,16 +229,27 @@ function LogInScreen()
 					<View style={styles.footer}>
 						<Button
 							title={translate('auth.log_in.footer.button')}
+							
 							disabled={isDisabled}
+							
 							onPress=
 							{
 								() => void action.run
 								(
 									async () =>
 									{
-										await auth.login(normalizePhone(phone), password);
-										setPassword('');
-										router.replace('/');
+										try
+										{
+											await auth.login(normalizePhone(phone), password);
+
+											setPassword('');
+											router.replace('/');
+										}
+										catch (error: any)
+										{
+											console.log('[login] ERROR:', JSON.stringify({name: error?.name, message: error?.message, status: error?.status, code: error?.code,}));
+											throw error;
+										}
 									}
 								)
 							}
@@ -239,6 +266,8 @@ function LogInScreen()
 							<Text style={styles.securedText}>{translate('auth.log_in.footer.secured')}</Text>
 						</View>
 					</View>
+
+					{action.busy && <Loader overlay />}
 				</View>
 			</TouchableWithoutFeedback>
 		</Page>

@@ -86,6 +86,7 @@ export function useAuth() {
     exchangeCode: auth.exchangeCode,
     logout: auth.logout,
     request: auth.sessions.request,
+    setOperationConfirmer: auth.sessions.setConfirmer,
     updateUser: auth.sessions.updateUser,
     retryRestore: auth.sessions.restore,
     refreshSession: auth.refreshSession,

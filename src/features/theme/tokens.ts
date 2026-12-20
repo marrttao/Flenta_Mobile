@@ -26,6 +26,7 @@ const palette =
 			lightPrimary:   '#24213A',
 			lightSecondary: '#625E75',
 			lightTertiary:  '#777286',
+			lightInput:     '#FFFFFF',
 		
 		// Actions
 			lightActionPrimary: 	  '#5146E5',
@@ -39,15 +40,19 @@ const palette =
 			lightWarning: '#FFE8BB',
 			lightError: '#FBD3D9',
 			lightInfo: '#C6BCFF',
+			lightSuccessText: '#176745',
+			lightWarningText: '#7A4A0E',
+			lightErrorText: '#A42846',
 
 	// Dark Mode
 		// Neutral
 			darkBg:         '#15151E',
 			darkBase:       '#20202C',
-			darkDivider:    '#3D384D',
-			darkPrimary:    '#FAF2FA',
+			darkDivider:    '#3D3B4D',
+			darkPrimary:    '#F4F2FA',
 			darkSecondary:  '#B9B5C9',
 			darkTertiary:   '#9692A7',
+			darkInput:      '#30275C',
 		
 		// Actions
 			darkActionPrimary: 		 '#A99AFF',
@@ -60,6 +65,9 @@ const palette =
 			darkSuccess: '#1A4336',
 			darkWarning: '#6C4B1E',
 			darkError: '#602135',
+			darkSuccessText: '#B8F0D5',
+			darkWarningText: '#F2E6B8',
+			darkErrorText: '#FFB8CA',
 
 
 

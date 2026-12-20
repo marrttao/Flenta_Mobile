@@ -65,6 +65,16 @@
 			"unauthorized": "Sesja jest nieprawidłowa. Zaloguj się ponownie."
 		},
 
+		"otp": {
+			"required": "Potwierdź operację kodem.",
+			"invalid": "Błędny kod.",
+			"expired": "Kod jest nieprawidłowy lub wygasł. Powtórz operację.",
+			"locked": "Wyczerpano próby. Rozpocznij operację ponownie, aby otrzymać nowy kod.",
+			"rate_limited": "Zbyt wiele potwierdzeń. Spróbuj później.",
+			"cancelled": "Potwierdzenie anulowane. Środki nie zostały przesłane.",
+			"busy": "Trwa już inne potwierdzenie."
+		},
+
 		"amount":
 		{
 			"invalid_precision": "Wprowadź kwotę z dokładnością do dwóch miejsc po przecinku.",
@@ -110,5 +120,374 @@
 		"light": "Jasny",
 		"dark": "Ciemny",
 		"system": "Systemowy"
+	},
+
+	"ui":
+	{
+		"back": "Wstecz",
+		"save": "Zapisz",
+		"retry": "Spróbuj ponownie",
+		"seeAll": "Zobacz wszystko",
+		"copy": "Kopiuj",
+		"copied": "Skopiowano",
+		"saved": "Zapisano",
+		"search": "Szukaj",
+		"localOnly": "Zapisane tylko na tym urządzeniu."
+	},
+
+	"navigation":
+	{
+		"home": "Start",
+		"analytics": "Analityka",
+		"cards": "Karty",
+		"profile": "Profil"
+	},
+
+	"home":
+	{
+		"overview": "Przegląd konta",
+		"greeting": "Witaj,",
+		"notifications": "Powiadomienia",
+		"unread": "Nieprzeczytane powiadomienia",
+		"totalBalance": "Łączne saldo",
+		"showBalance": "Pokaż saldo",
+		"hideBalance": "Ukryj saldo",
+		"of": "z",
+		"cardsWord": "kart",
+		"cardDetails": "Dane karty",
+		"topUp": "Doładuj",
+		"transfer": "Przelew",
+		"mobileTopUp": "Telefon",
+		"buyCurrency": "Kup walutę",
+		"recent": "Ostatnie transakcje",
+		"noTransactions": "Brak transakcji.",
+		"rates": "Kursy walut",
+		"savings": "Cel oszczędnościowy",
+		"savingsEmpty": "Brak aktywnych celów oszczędnościowych.",
+		"cashback": "Cashback",
+		"moneyBack": "Zwrot środków",
+		"cashbackText": "cashback za zakupy kartą",
+		"noCards": "Nie masz jeszcze kart",
+		"noCardsHint": "Wydaj pierwszą kartę wirtualną, aby zacząć płacić.",
+		"issueCard": "Wydaj kartę"
+	},
+
+	"transactions":
+	{
+		"title": "Transakcje",
+		"search": "Szukaj transakcji",
+		"all": "Wszystkie",
+		"income": "Wpływy",
+		"expenses": "Wydatki",
+		"today": "Dziś",
+		"yesterday": "Wczoraj",
+		"empty": "Nic nie znaleziono.",
+		"more": "Pokaż więcej",
+		"status": {
+			"Completed": "Zakończona",
+			"Pending": "W toku",
+			"Rejected": "Odrzucona"
+		},
+		"kind": {
+			"TopUp": "Doładowanie",
+			"InternalTransfer": "Przelew między kontami",
+			"IbanTransfer": "Przelew na IBAN",
+			"SavingsDeposit": "Wpłata na oszczędności",
+			"SavingsWithdrawal": "Wypłata z oszczędności",
+			"Purchase": "Zakup kartą",
+			"Exchange": "Wymiana walut",
+			"AdminAdjustment": "Korekta salda",
+			"MobileTopUp": "Doładowanie telefonu",
+			"LoanRepayment": "Spłata kredytu",
+			"CardTransfer": "Przelew na kartę",
+			"Compensation": "Rekompensata",
+			"CashWithdrawal": "Wypłata gotówki"
+		}
+	},
+
+	"cards":
+	{
+		"title": "Moje karty",
+		"subtitle": "Karta wirtualna · Visa Debit",
+		"debit": "Debetowa",
+		"balance": "Saldo",
+		"details": "Dane karty",
+		"customize": "Personalizuj",
+		"settings": "Ustawienia karty",
+		"settingsHint": "Płatności, limity i bezpieczeństwo",
+		"wallets": "Portfele cyfrowe",
+		"walletsHint": "Apple Pay i Google Pay",
+		"limits": "Limity wydatków",
+		"limitsHint": "Miesięczny limit karty",
+		"active": "Twoja karta wirtualna jest aktywna i gotowa do płatności.",
+		"blockedStatus": "Karta jest zablokowana. Odblokuj ją, aby płacić.",
+		"closedStatus": "Ta karta jest zamknięta.",
+		"add": "Dodaj kartę",
+		"added": "Karta wydana",
+		"empty": "Brak kart"
+	},
+
+	"cardDetails":
+	{
+		"title": "Dane karty",
+		"privacy": "Pokazuj dane tylko w bezpiecznym miejscu.",
+		"number": "Numer karty",
+		"expires": "Ważna do",
+		"cvv": "CVV",
+		"reveal": "Pokaż dane karty",
+		"password": "Hasło do konta",
+		"passwordHint": "Podaj hasło, aby zobaczyć pełny numer i CVV.",
+		"hidden": "Dane karty są ukryte i chronione.",
+		"autoHide": "Dane ukryją się automatycznie po 30 sekundach.",
+		"hide": "Ukryj dane",
+		"copyNumber": "Kopiuj numer karty",
+		"iban": "IBAN konta",
+		"sandbox": "Karta testowa"
+	},
+
+	"cardSettings":
+	{
+		"title": "Ustawienia karty",
+		"online": "Płatności online",
+		"onlineHint": "Płać na stronach i w aplikacjach",
+		"contactless": "Płatności zbliżeniowe",
+		"contactlessHint": "Płać zbliżeniowo w sklepach",
+		"cash": "Wypłaty gotówki",
+		"cashHint": "Wypłaty w bankomatach",
+		"hideBalance": "Ukryj saldo",
+		"hideBalanceHint": "Ukryj kwoty na ekranie głównym",
+		"design": "Wygląd karty",
+		"designHint": "Oryginalny lub minimalny",
+		"block": "Zablokuj kartę",
+		"blockHint": "Natychmiast wstrzymaj wszystkie płatności",
+		"blockTitle": "Zablokować tę kartę?",
+		"blockText": "Płatności online, w sklepach i przez portfele zostaną wstrzymane do czasu odblokowania karty.",
+		"blocked": "Karta zablokowana",
+		"unblocked": "Karta odblokowana",
+		"frozen": "Karta została zamrożona przez bank, więc nie można zmienić jej ustawień.",
+		"note": "Zmiany dotyczą karty"
+	},
+
+	"cardDesign":
+	{
+		"title": "Wygląd karty",
+		"heading": "Wybierz wygląd karty wirtualnej",
+		"text": "Zostaw oryginalną grafikę FLENTA lub ukryj motyw dekoracyjny.",
+		"original": "Oryginalny",
+		"originalHint": "Obecny wygląd",
+		"minimal": "Minimalny",
+		"minimalHint": "Ta sama karta, bez motywu"
+	},
+
+	"wallets":
+	{
+		"title": "Portfele cyfrowe",
+		"heading": "Płać telefonem",
+		"text": "Wybierz portfel, aby oznaczyć go jako połączony z tą kartą.",
+		"apple": "Apple Pay",
+		"google": "Google Pay",
+		"connected": "Połączono",
+		"notConnected": "Nie połączono",
+		"connect": "Połącz",
+		"disconnect": "Rozłącz"
+	},
+
+	"limits":
+	{
+		"title": "Limity wydatków",
+		"caption": "Limit miesięczny",
+		"label": "Maksimum miesięcznie",
+		"hint": "Ustaw maksymalną kwotę wydatków kartą w miesiącu. Zostaw pole puste, aby usunąć limit.",
+		"current": "Obecny limit",
+		"none": "Brak limitu",
+		"invalid": "Podaj kwotę większą od zera."
+	},
+
+	"blocked":
+	{
+		"title": "Karta zablokowana",
+		"heading": "Płatności wstrzymane",
+		"text": "Płatności online, w sklepach i przez portfele są zablokowane. Twoje środki są bezpieczne.",
+		"unblock": "Odblokuj kartę",
+		"settings": "Ustawienia karty"
+	},
+
+	"analytics":
+	{
+		"title": "Analityka",
+		"week": "Tydzień",
+		"month": "Miesiąc",
+		"year": "Rok",
+		"net": "Wynik netto",
+		"breakdown": "Przepływ środków",
+		"income": "Wpływy",
+		"expenses": "Wydatki",
+		"fees": "Opłaty",
+		"cashback": "Cashback",
+		"available": "Dostępne saldo",
+		"savingsBalance": "Oszczędności",
+		"empty": "Brak aktywności w tym okresie.",
+		"transactions": "Transakcje"
+	},
+
+	"notifications":
+	{
+		"title": "Powiadomienia",
+		"eyebrow": "BĄDŹ NA BIEŻĄCO",
+		"heading": "Twoje powiadomienia",
+		"text": "Alerty bezpieczeństwa, aktualizacje i oferty w jednym miejscu.",
+		"all": "Wszystkie",
+		"unread": "Nieprzeczytane",
+		"read": "Przeczytane",
+		"today": "Dziś",
+		"yesterday": "Wczoraj",
+		"earlier": "Wcześniej",
+		"newCount": "nowe",
+		"markAll": "Oznacz wszystko jako przeczytane",
+		"empty": "Nie masz nowych powiadomień."
+	},
+
+	"help":
+	{
+		"title": "Centrum pomocy",
+		"eyebrow": "JESTEŚMY DLA CIEBIE",
+		"heading": "W czym możemy pomóc?",
+		"text": "Znajdź odpowiedź lub skontaktuj się z naszym zespołem.",
+		"search": "Szukaj odpowiedzi",
+		"cards": "Karty",
+		"payments": "Płatności",
+		"security": "Bezpieczeństwo",
+		"empty": "Brak odpowiedzi. Zmień zapytanie lub napisz do wsparcia.",
+		"stillNeed": "Potrzebujesz pomocy?",
+		"chatText": "Napisz do wsparcia, a odpowiemy w aplikacji.",
+		"chat": "Napisz do nas",
+		"faq": {
+			"q1": "Jak zablokować kartę?",
+			"a1": "Otwórz Karty, wybierz kartę, wejdź w Ustawienia karty i wybierz Zablokuj kartę. Odblokujesz ją w każdej chwili.",
+			"q2": "Jak zobaczyć numer karty i CVV?",
+			"a2": "Otwórz Dane karty i potwierdź hasłem do konta. Dane ukryją się po 30 sekundach.",
+			"q3": "Jak zmienić limit wydatków?",
+			"a3": "Przejdź do Ustawień karty, otwórz Limity wydatków, wpisz nowy limit miesięczny i zapisz.",
+			"q4": "Jak doładować konto?",
+			"a4": "Na ekranie głównym wybierz Doładuj, wskaż konto i wpisz kwotę.",
+			"q5": "Gdzie zobaczę historię płatności?",
+			"a5": "Otwórz Transakcje z sekcji Ostatnie transakcje na ekranie głównym. Możesz wyszukiwać i filtrować wpływy oraz wydatki.",
+			"q6": "Co zrobić, gdy zauważę podejrzaną aktywność?",
+			"a6": "Od razu zablokuj kartę, zmień hasło i napisz do wsparcia przez Napisz do nas."
+		}
+	},
+
+	"support":
+	{
+		"title": "Wsparcie",
+		"newRequest": "Nowe zgłoszenie",
+		"subject": "Temat",
+		"message": "Wiadomość",
+		"send": "Wyślij",
+		"sent": "Zgłoszenie wysłane",
+		"reply": "Napisz odpowiedź",
+		"empty": "Nie masz jeszcze zgłoszeń.",
+		"staff": "Zespół wsparcia",
+		"you": "Ty",
+		"close": "Zamknij zgłoszenie",
+		"closed": "Zgłoszenie zamknięte",
+		"statusClosed": "Zamknięte",
+		"statusOpen": "Otwarte"
+	},
+
+	"profileScreen":
+	{
+		"title": "Profil",
+		"personal": "Dane osobowe",
+		"name": "Imię",
+		"email": "E-mail",
+		"saveName": "Zapisz imię",
+		"security": "Bezpieczeństwo",
+		"changePassword": "Zmień hasło",
+		"changePasswordHint": "Zaktualizuj hasło do konta",
+		"preferences": "Preferencje",
+		"language": "Język",
+		"appearance": "Wygląd",
+		"light": "Jasny",
+		"dark": "Ciemny",
+		"system": "Systemowy",
+		"hideBalance": "Ukryj saldo",
+		"hideBalanceHint": "Ukryj kwoty na ekranie głównym",
+		"help": "Centrum pomocy",
+		"helpHint": "Odpowiedzi i kontakt ze wsparciem",
+		"notifications": "Powiadomienia",
+		"notificationsHint": "Alerty bezpieczeństwa i aktualizacje",
+		"logout": "Wyloguj się"
+	},
+
+	"exchange":
+	{
+		"title": "Wymiana walut",
+		"eyebrow": "WYMIANA",
+		"heading": "Kup walutę",
+		"text": "Wymieniaj środki między swoimi kontami po aktualnym kursie.",
+		"from": "Z konta",
+		"to": "Na konto",
+		"amount": "Kwota",
+		"rate": "Kurs",
+		"fee": "Opłata",
+		"receive": "Otrzymasz",
+		"getQuote": "Oblicz",
+		"confirm": "Potwierdź wymianę",
+		"done": "Wymiana zakończona",
+		"needTwo": "Do wymiany potrzebujesz kont w dwóch różnych walutach.",
+		"rates": "Kursy do hrywny",
+		"tools": "Kursy i kalkulator"
+	},
+
+	"mobileTopUp":
+	{
+		"title": "Doładowanie telefonu",
+		"phone": "Numer telefonu",
+		"account": "Zapłać z konta",
+		"amount": "Kwota",
+		"pay": "Doładuj",
+		"done": "Telefon doładowany",
+		"invalidPhone": "Podaj numer w formacie międzynarodowym, np. +380991234567.",
+		"noAccounts": "Nie masz jeszcze kont."
+	},
+
+	"otp": {
+		"title": "Potwierdź operację",
+		"sandbox": "Kod testowy",
+		"code": "Kod jednorazowy",
+		"expires": "Ważny jeszcze",
+		"seconds": "s",
+		"timeout": "Czas minął. Zamknij okno i powtórz operację.",
+		"confirm": "Potwierdź",
+		"invalid": "Błędny kod. Pozostało prób:"
+	},
+
+	"topUp": {
+		"title": "Zasilenie",
+		"hint": "Zasilenie testowe: kwota trafia na wybrane konto.",
+		"account": "Konto",
+		"amount": "Kwota",
+		"submit": "Zasil",
+		"done": "Konto zasilone",
+		"noAccounts": "Nie masz jeszcze kont."
+	},
+
+	"transfer": {
+		"title": "Przelew",
+		"byIban": "Na IBAN",
+		"ownAccounts": "Między moimi kontami",
+		"from": "Z konta",
+		"to": "Na konto",
+		"iban": "IBAN odbiorcy",
+		"amount": "Kwota",
+		"quote": "Oblicz opłatę",
+		"fee": "Opłata",
+		"total": "Razem",
+		"insufficient": "Niewystarczające środki.",
+		"confirm": "Potwierdź przelew",
+		"done": "Przelew wykonany",
+		"noAccounts": "Nie masz jeszcze kont.",
+		"needTwo": "Do przelewu między kontami potrzebujesz co najmniej dwóch kont."
 	}
 }

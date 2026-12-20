@@ -60,7 +60,10 @@ const lightTheme: AppTheme =
 			success: palette.lightSuccess,
 			error: palette.lightError,
 			warning: palette.lightWarning,
-			info: palette.lightInfo
+			info: palette.lightInfo,
+			successText: palette.lightSuccessText,
+			warningText: palette.lightWarningText,
+			errorText: palette.lightErrorText
 		},
 
 		white: palette.white,
@@ -74,7 +77,8 @@ const lightTheme: AppTheme =
 			divider: palette.lightDivider,
 			primary: palette.lightPrimary,
 			secondary: palette.lightSecondary,
-			tertiary: palette.lightTertiary
+			tertiary: palette.lightTertiary,
+			input: palette.lightInput
 		},
 
 		action:

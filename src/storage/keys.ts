@@ -2,6 +2,7 @@ const StorageKeys =
 {
 	USER_CURRENCY_LIST: 'flenta.user_currency_list',
 	THEME: 'flenta.theme',
+	PREFERENCES: 'flenta.preferences',
 
 	ACCESS_TOKEN: 'flenta.access_token',
 	REFRESH_TOKEN: 'flenta.refresh_token',

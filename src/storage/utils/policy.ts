@@ -16,6 +16,7 @@ const NON_SENSITIVE_KEYS: ReadonlySet<StorageKeys> = new Set
 	[
 		StorageKeys.USER_CURRENCY_LIST,
 		StorageKeys.THEME,
+		StorageKeys.PREFERENCES,
 	]
 )
 

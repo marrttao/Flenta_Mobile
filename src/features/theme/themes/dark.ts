@@ -60,7 +60,10 @@ const darkTheme: AppTheme =
 			success: palette.darkSuccess,
 			error: palette.darkError,
 			warning: palette.darkWarning,
-			info: palette.transparent
+			info: palette.transparent,
+			successText: palette.darkSuccessText,
+			warningText: palette.darkWarningText,
+			errorText: palette.darkErrorText
 		},
 
 		white: palette.white,
@@ -74,7 +77,8 @@ const darkTheme: AppTheme =
 			divider: palette.darkDivider,
 			primary: palette.darkPrimary,
 			secondary: palette.darkSecondary,
-			tertiary: palette.darkTertiary
+			tertiary: palette.darkTertiary,
+			input: palette.darkInput
 		},
 
 		action:

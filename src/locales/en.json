@@ -65,6 +65,16 @@
 			"unauthorized": "Session is invalid. Sign in again."
 		},
 
+		"otp": {
+			"required": "Confirm the operation with a code.",
+			"invalid": "Incorrect code.",
+			"expired": "Invalid or expired code. Repeat the operation.",
+			"locked": "Attempt limit reached. Start the operation again for a new code.",
+			"rate_limited": "Too many confirmations. Try again later.",
+			"cancelled": "Confirmation cancelled. No money was moved.",
+			"busy": "Another confirmation is already in progress."
+		},
+
 		"amount":
 		{
 			"invalid_precision": "Enter an amount with up to two decimal places.",
@@ -110,5 +120,374 @@
 		"light": "Light",
 		"dark": "Dark",
 		"system": "System"
+	},
+
+	"ui":
+	{
+		"back": "Back",
+		"save": "Save",
+		"retry": "Try again",
+		"seeAll": "See all",
+		"copy": "Copy",
+		"copied": "Copied",
+		"saved": "Saved",
+		"search": "Search",
+		"localOnly": "Saved on this device only."
+	},
+
+	"navigation":
+	{
+		"home": "Home",
+		"analytics": "Analytics",
+		"cards": "Cards",
+		"profile": "Profile"
+	},
+
+	"home":
+	{
+		"overview": "Account overview",
+		"greeting": "Hello,",
+		"notifications": "Notifications",
+		"unread": "Unread notifications",
+		"totalBalance": "Total balance",
+		"showBalance": "Show balance",
+		"hideBalance": "Hide balance",
+		"of": "of",
+		"cardsWord": "cards",
+		"cardDetails": "Card details",
+		"topUp": "Top Up",
+		"transfer": "Transfer",
+		"mobileTopUp": "Mobile Top-Up",
+		"buyCurrency": "Buy Currency",
+		"recent": "Recent transactions",
+		"noTransactions": "No transactions yet.",
+		"rates": "Exchange rates",
+		"savings": "Savings goal",
+		"savingsEmpty": "No active savings goals yet.",
+		"cashback": "Cashback",
+		"moneyBack": "Money back",
+		"cashbackText": "cashback on eligible card purchases",
+		"noCards": "You have no cards yet",
+		"noCardsHint": "Issue your first virtual card to start paying.",
+		"issueCard": "Issue card"
+	},
+
+	"transactions":
+	{
+		"title": "Transactions",
+		"search": "Search transactions",
+		"all": "All",
+		"income": "Income",
+		"expenses": "Expenses",
+		"today": "Today",
+		"yesterday": "Yesterday",
+		"empty": "Nothing found.",
+		"more": "Show more",
+		"status": {
+			"Completed": "Completed",
+			"Pending": "Pending",
+			"Rejected": "Rejected"
+		},
+		"kind": {
+			"TopUp": "Top-up",
+			"InternalTransfer": "Transfer between accounts",
+			"IbanTransfer": "Transfer by IBAN",
+			"SavingsDeposit": "Savings deposit",
+			"SavingsWithdrawal": "Savings withdrawal",
+			"Purchase": "Card purchase",
+			"Exchange": "Currency exchange",
+			"AdminAdjustment": "Balance adjustment",
+			"MobileTopUp": "Mobile top-up",
+			"LoanRepayment": "Loan repayment",
+			"CardTransfer": "Card transfer",
+			"Compensation": "Compensation",
+			"CashWithdrawal": "Cash withdrawal"
+		}
+	},
+
+	"cards":
+	{
+		"title": "My cards",
+		"subtitle": "Virtual card · Visa Debit",
+		"debit": "Debit",
+		"balance": "Balance",
+		"details": "Card details",
+		"customize": "Customize",
+		"settings": "Card settings",
+		"settingsHint": "Payments, limits and security",
+		"wallets": "Digital wallets",
+		"walletsHint": "Apple Pay and Google Pay",
+		"limits": "Spending limits",
+		"limitsHint": "Monthly card limit",
+		"active": "Your virtual card is active and ready for payments.",
+		"blockedStatus": "This card is blocked. Unblock it to pay again.",
+		"closedStatus": "This card is closed.",
+		"add": "Add card",
+		"added": "Card issued",
+		"empty": "No cards yet"
+	},
+
+	"cardDetails":
+	{
+		"title": "Card details",
+		"privacy": "Only reveal your details in a private place.",
+		"number": "Card number",
+		"expires": "Expires",
+		"cvv": "CVV",
+		"reveal": "Show card details",
+		"password": "Account password",
+		"passwordHint": "Enter your password to reveal the full card number and CVV.",
+		"hidden": "Your card details are hidden and protected.",
+		"autoHide": "Details hide automatically after 30 seconds.",
+		"hide": "Hide details",
+		"copyNumber": "Copy card number",
+		"iban": "Account IBAN",
+		"sandbox": "Test card"
+	},
+
+	"cardSettings":
+	{
+		"title": "Card settings",
+		"online": "Online payments",
+		"onlineHint": "Pay on websites and in apps",
+		"contactless": "Contactless payments",
+		"contactlessHint": "Tap to pay in stores",
+		"cash": "Cash withdrawals",
+		"cashHint": "Withdraw at ATMs",
+		"hideBalance": "Hide balance",
+		"hideBalanceHint": "Keep amounts private on your home screen",
+		"design": "Card design",
+		"designHint": "Original or minimal",
+		"block": "Block card",
+		"blockHint": "Pause all payments instantly",
+		"blockTitle": "Block this card?",
+		"blockText": "Online, in-store and wallet payments will be paused until you unblock the card.",
+		"blocked": "Card blocked",
+		"unblocked": "Card unblocked",
+		"frozen": "This card is frozen by the bank, so its settings cannot be changed.",
+		"note": "Changes apply to card"
+	},
+
+	"cardDesign":
+	{
+		"title": "Card design",
+		"heading": "Choose your virtual card design",
+		"text": "Keep the original FLENTA artwork or hide the decorative motif.",
+		"original": "Original",
+		"originalHint": "Current design",
+		"minimal": "Minimal",
+		"minimalHint": "Same card, without the motif"
+	},
+
+	"wallets":
+	{
+		"title": "Digital wallets",
+		"heading": "Pay with your phone",
+		"text": "Choose a wallet to mark it as connected for this card.",
+		"apple": "Apple Pay",
+		"google": "Google Pay",
+		"connected": "Connected",
+		"notConnected": "Not connected",
+		"connect": "Connect",
+		"disconnect": "Disconnect"
+	},
+
+	"limits":
+	{
+		"title": "Spending limits",
+		"caption": "Monthly limit",
+		"label": "Maximum per month",
+		"hint": "Set the maximum amount you can spend with this card in a month. Leave the field empty to remove the limit.",
+		"current": "Current limit",
+		"none": "No limit",
+		"invalid": "Enter an amount greater than zero."
+	},
+
+	"blocked":
+	{
+		"title": "Card blocked",
+		"heading": "Payments are paused",
+		"text": "Online, in-store and wallet payments are blocked. Your money stays safe.",
+		"unblock": "Unblock card",
+		"settings": "Card settings"
+	},
+
+	"analytics":
+	{
+		"title": "Analytics",
+		"week": "Week",
+		"month": "Month",
+		"year": "Year",
+		"net": "Net result",
+		"breakdown": "Money flow",
+		"income": "Income",
+		"expenses": "Expenses",
+		"fees": "Fees",
+		"cashback": "Cashback",
+		"available": "Available balance",
+		"savingsBalance": "Savings",
+		"empty": "No activity for this period.",
+		"transactions": "Transactions"
+	},
+
+	"notifications":
+	{
+		"title": "Notifications",
+		"eyebrow": "STAY IN THE KNOW",
+		"heading": "Your notifications",
+		"text": "Security alerts, updates and offers, all in one place.",
+		"all": "All",
+		"unread": "Unread",
+		"read": "Read",
+		"today": "Today",
+		"yesterday": "Yesterday",
+		"earlier": "Earlier",
+		"newCount": "new",
+		"markAll": "Mark all as read",
+		"empty": "You are all caught up."
+	},
+
+	"help":
+	{
+		"title": "Help center",
+		"eyebrow": "WE’RE HERE FOR YOU",
+		"heading": "How can we help?",
+		"text": "Find an answer or get in touch with our team.",
+		"search": "Search for answers",
+		"cards": "Cards",
+		"payments": "Payments",
+		"security": "Security",
+		"empty": "No answers found. Try another search or contact support.",
+		"stillNeed": "Still need help?",
+		"chatText": "Write to our support team and we will reply in the app.",
+		"chat": "Chat with us",
+		"faq": {
+			"q1": "How do I block my card?",
+			"a1": "Open Cards, choose your card, tap Card settings and select Block card. You can unblock it at any time.",
+			"q2": "How do I see my card number and CVV?",
+			"a2": "Open Card details and confirm with your account password. The details hide again automatically after 30 seconds.",
+			"q3": "How do I change my spending limit?",
+			"a3": "Go to Card settings, open Spending limits, enter a new monthly limit and save it.",
+			"q4": "How do I top up my account?",
+			"a4": "On the Home screen tap Top Up, choose the account and enter the amount.",
+			"q5": "Where can I see my payment history?",
+			"a5": "Open Transactions from Recent transactions on the Home screen. You can search and filter by income or expenses.",
+			"q6": "What should I do if I notice suspicious activity?",
+			"a6": "Block your card right away, change your password and contact support through Chat with us."
+		}
+	},
+
+	"support":
+	{
+		"title": "Support",
+		"newRequest": "New request",
+		"subject": "Subject",
+		"message": "Message",
+		"send": "Send",
+		"sent": "Request sent",
+		"reply": "Write a reply",
+		"empty": "You have no requests yet.",
+		"staff": "Support team",
+		"you": "You",
+		"close": "Close request",
+		"closed": "Request closed",
+		"statusClosed": "Closed",
+		"statusOpen": "Open"
+	},
+
+	"profileScreen":
+	{
+		"title": "Profile",
+		"personal": "Personal info",
+		"name": "Name",
+		"email": "Email",
+		"saveName": "Save name",
+		"security": "Security",
+		"changePassword": "Change password",
+		"changePasswordHint": "Update the password for your account",
+		"preferences": "Preferences",
+		"language": "Language",
+		"appearance": "Appearance",
+		"light": "Light",
+		"dark": "Dark",
+		"system": "System",
+		"hideBalance": "Hide balance",
+		"hideBalanceHint": "Keep amounts private on your home screen",
+		"help": "Help center",
+		"helpHint": "Answers and contact with support",
+		"notifications": "Notifications",
+		"notificationsHint": "Security alerts and updates",
+		"logout": "Log out"
+	},
+
+	"exchange":
+	{
+		"title": "Currency exchange",
+		"eyebrow": "EXCHANGE",
+		"heading": "Buy currency",
+		"text": "Exchange money between your accounts at the current rate.",
+		"from": "From account",
+		"to": "To account",
+		"amount": "Amount",
+		"rate": "Rate",
+		"fee": "Fee",
+		"receive": "You receive",
+		"getQuote": "Get quote",
+		"confirm": "Confirm exchange",
+		"done": "Exchange completed",
+		"needTwo": "You need accounts in two different currencies to exchange money.",
+		"rates": "Rates to UAH",
+		"tools": "Rates and converter"
+	},
+
+	"mobileTopUp":
+	{
+		"title": "Mobile top-up",
+		"phone": "Phone number",
+		"account": "Pay from account",
+		"amount": "Amount",
+		"pay": "Top up",
+		"done": "Mobile top-up completed",
+		"invalidPhone": "Enter the phone number in international format, e.g. +380991234567.",
+		"noAccounts": "You have no accounts yet."
+	},
+
+	"otp": {
+		"title": "Confirm operation",
+		"sandbox": "Sandbox code",
+		"code": "One-time code",
+		"expires": "Expires in",
+		"seconds": "s",
+		"timeout": "Time is up. Close this window and repeat the operation.",
+		"confirm": "Confirm",
+		"invalid": "Incorrect code. Attempts left:"
+	},
+
+	"topUp": {
+		"title": "Top up",
+		"hint": "Sandbox top-up: the amount is credited to the selected account.",
+		"account": "Account",
+		"amount": "Amount",
+		"submit": "Top up",
+		"done": "Account topped up",
+		"noAccounts": "You have no accounts yet."
+	},
+
+	"transfer": {
+		"title": "Transfer",
+		"byIban": "By IBAN",
+		"ownAccounts": "Between my accounts",
+		"from": "From account",
+		"to": "To account",
+		"iban": "Recipient IBAN",
+		"amount": "Amount",
+		"quote": "Calculate fee",
+		"fee": "Fee",
+		"total": "Total",
+		"insufficient": "Insufficient funds.",
+		"confirm": "Confirm transfer",
+		"done": "Transfer completed",
+		"noAccounts": "You have no accounts yet.",
+		"needTwo": "You need at least two accounts for a transfer between them."
 	}
 }

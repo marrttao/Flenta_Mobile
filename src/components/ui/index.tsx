@@ -69,6 +69,25 @@ export { Field } from './components/Field/components/Field';
 export { Message } from './components/Message/components/Message';
 export { useAction } from './hooks/useAction/hooks/useAction';
 
+// Navigation and layout
+export type { ScreenHeaderProps } from './components/ScreenHeader/components/ScreenHeader';
+export type { SettingRowProps } from './components/SettingRow/components/SettingRow';
+export type { ToggleProps } from './components/Toggle/components/Toggle';
+export type { SegmentedOption, SegmentedProps } from './components/Segmented/components/Segmented';
+export type { ScreenProps } from './components/Screen/components/Screen';
+export { Screen } from './components/Screen/components/Screen';
+export type { SectionHeaderProps } from './components/SectionHeader/components/SectionHeader';
+export { SectionHeader } from './components/SectionHeader/components/SectionHeader';
+export { ScreenHeader } from './components/ScreenHeader/components/ScreenHeader';
+export { SettingRow } from './components/SettingRow/components/SettingRow';
+export { Toggle } from './components/Toggle/components/Toggle';
+export { Segmented } from './components/Segmented/components/Segmented';
+export { BottomNav } from './components/BottomNav/components/BottomNav';
+
+// Icon
+export type { IconName, IconProps } from './components/Icon/components/Icon';
+export { Icon } from './components/Icon/components/Icon';
+
 // Loader
 export type { LoaderProps } from './components/Loader/components/Loader';
 export { Loader } from './components/Loader/components/Loader';

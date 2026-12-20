@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ThemeProvider } from '../features/theme/index';
 import { LocalizationProvider } from '../features/localization/index';
+import { PreferencesProvider } from '../features/preferences/index';
 import { ToastProvider } from '../components/ui/index';
 import { AuthProvider } from '../features/auth/providers/AuthProvider';
 import { KycProvider } from '../features/kyc/providers/KycProvider';
@@ -13,6 +14,7 @@ if (__DEV__) require('../features/testing/registrations');
 import { useTheme } from '../features/theme';
 
 import { IdleTimeoutHost } from '../features/auth/components/IdleTimeoutHost';
+import { OperationConfirmationHost } from '../features/auth/components/OperationConfirmationHost';
 import { StatusBar } from 'expo-status-bar';
 
 import * as SplashScreen from 'expo-splash-screen';
@@ -79,14 +81,17 @@ function ThemedApp()
 			<StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
 			
 			<ToastProvider>
-				<QueryClientProvider client={queryClient}>
-					<AuthProvider>
-						<KycProvider>
-							<Stack screenOptions={{ headerShown: false }}/>
-							<IdleTimeoutHost/>
-						</KycProvider>
-					</AuthProvider>
-				</QueryClientProvider>
+				<PreferencesProvider>
+					<QueryClientProvider client={queryClient}>
+						<AuthProvider>
+							<KycProvider>
+								<Stack screenOptions={{ headerShown: false }}/>
+								<IdleTimeoutHost/>
+								<OperationConfirmationHost/>
+							</KycProvider>
+						</AuthProvider>
+					</QueryClientProvider>
+				</PreferencesProvider>
 			</ToastProvider>
 		</>
 	);

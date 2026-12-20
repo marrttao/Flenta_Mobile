@@ -1,8 +1,10 @@
-import { Redirect, Tabs } from 'expo-router';
+import { Redirect, Stack } from 'expo-router';
 import { Loader, Page } from '../../components/ui';
 import { useAuth } from '../../features/auth/providers/AuthProvider';
 import { useKyc } from '../../features/kyc/providers/KycProvider';
 import { useTheme } from '../../features/theme';
+
+
 
 export default function PrivateLayout()
 {
@@ -11,24 +13,17 @@ export default function PrivateLayout()
 	const { theme } = useTheme();
 
 	if (auth.isRestoringSession) return <Page title="Flenta"><Loader overlay/></Page>;
-	if (!auth.user) return <Redirect href="/auth/login-in" />;
+	if (!auth.user) return <Redirect href="/auth/log-in" />;
 	if (kyc.pending) return <Page title="Перевірка доступу"><Loader overlay/></Page>;
 	if (!kyc.status?.canAccess) return <Redirect href="/kyc" />;
 
+	const legacyHeader = { headerShown: true, headerStyle: { backgroundColor: theme.colors.neutral.base }, headerTintColor: theme.colors.neutral.primary };
+
 	return (
-		<Tabs
-			key={auth.user.id}
-			screenOptions={{
-				tabBarActiveTintColor: theme.colors.action.primary,
-				tabBarInactiveTintColor: theme.colors.neutral.tertiary,
-				headerTitle: 'Flenta',
-				tabBarStyle: { backgroundColor: theme.colors.neutral.base, borderTopColor: theme.colors.neutral.divider }
-			}}
-		>
-			<Tabs.Screen name="banking" options={{ title: 'Мій банк' }} />
-			<Tabs.Screen name="finance" options={{ title: 'Фінанси' }} />
-			<Tabs.Screen name="profile" options={{ title: 'Профіль' }} />
-			<Tabs.Screen name="tests" options={{ title: 'Tests' }} />
-		</Tabs>
+		<Stack key={auth.user.id} screenOptions={{ headerShown: false, animation: 'fade' }}>
+			<Stack.Screen name="banking" options={{ ...legacyHeader, title: 'Мій банк' }} />
+			<Stack.Screen name="finance" options={{ ...legacyHeader, title: 'Фінанси' }} />
+			<Stack.Screen name="tests" options={{ ...legacyHeader, title: 'Tests' }} />
+		</Stack>
 	);
 }

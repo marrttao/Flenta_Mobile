@@ -46,6 +46,9 @@ interface ThemeColors
 		error: string;
 		warning: string;
 		info: string;
+		successText: string;
+		warningText: string;
+		errorText: string;
 	};
 
 	white: string;
@@ -60,6 +63,7 @@ interface ThemeColors
 		primary: string;
 		secondary: string;
 		tertiary: string;
+		input: string;
 	};
 
 	action:

@@ -3,6 +3,8 @@ import type { AuthRequestOptions } from './types.ts';
 export class ApiError extends Error {
   readonly status: number;
   readonly code: string | null;
+  challenge?: OtpChallenge;
+  remaining?: number;
   constructor(message: string, status: number, code: string | null = null) {
     super(message);
     this.name = 'ApiError';
@@ -10,6 +12,8 @@ export class ApiError extends Error {
     this.code = code;
   }
 }
+
+export interface OtpChallenge { id: string; demoCode: string; expiresAt: string; remaining: number }
 
 export type ApiRequestOptions = AuthRequestOptions & { token?: string };
 export type ApiRequest = <T>(path: string, options?: ApiRequestOptions) => Promise<T>;
@@ -33,6 +37,7 @@ export function createHttpClient(baseUrl: string, fetcher: typeof fetch = fetch)
           ...(options.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
           ...(options.token ? { Authorization: `Bearer ${options.token}` } : {}),
           ...(options.idempotencyKey ? { 'Idempotency-Key': options.idempotencyKey } : {}),
+          ...(options.otp ? { 'X-Otp-Id': options.otp.id, 'X-Otp-Code': options.otp.code } : {}),
         },
         ...(options.body !== undefined ? { body: JSON.stringify(options.body) } : {}),
         signal: controller.signal,
@@ -46,8 +51,14 @@ export function createHttpClient(baseUrl: string, fetcher: typeof fetch = fetch)
           ? Object.values(problem.errors).flat().filter((value): value is string => typeof value === 'string' && Boolean(value.trim())).join(' ') : '';
         const detail = typeof problem.detail === 'string' ? problem.detail.trim() : '';
         const title = typeof problem.title === 'string' ? problem.title.trim() : '';
-        throw new ApiError(validation || detail || title || 'Request failed.', response.status,
+        const failure = new ApiError(validation || detail || title || 'Request failed.', response.status,
           typeof problem.code === 'string' ? problem.code : null);
+        const challenge = problem.challenge;
+        if (failure.code === 'otp.required' && response.status === 428 && challenge !== null && typeof challenge === 'object') {
+          failure.challenge = challenge as OtpChallenge;
+        }
+        if (typeof problem.remaining === 'number') failure.remaining = problem.remaining;
+        throw failure;
       }
       if (response.status === 204) return null as T;
       try { return await response.json() as T; }

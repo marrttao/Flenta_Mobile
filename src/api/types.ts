@@ -3,6 +3,7 @@ interface AuthRequestOptions
     method?: string;
     body?: unknown;
     idempotencyKey?: string;
+    otp?: { id: string; code: string };
     signal?: AbortSignal;
 }
 type AuthRequest = <T>(path: string, options?: AuthRequestOptions) => Promise<T>;

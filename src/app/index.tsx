@@ -87,7 +87,7 @@ function Index()
 	);
 
 	if (isRestoringSession) { return <Page title="Flenta"><Loader overlay size='large'/></Page>; }
-	if (user) { return <Redirect href="/banking"/>; }
+	if (user) { return <Redirect href="/home"/>; }
 	if (__DEV__)
 	{
 		const testing_mode: boolean = false;

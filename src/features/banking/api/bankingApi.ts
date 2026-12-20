@@ -1,6 +1,6 @@
 import * as Crypto from 'expo-crypto';
 import type { AuthRequest } from '../../auth/types';
-import type { Account, Card, CardSecrets, Transaction, Transfer, TransferQuote } from '../types';
+import type { Account, Card, CardSecrets, CardSettings, Transaction, Transfer, TransferQuote } from '../types';
 import { createIdempotentRequest } from '../../../api/idempotency';
 
 export function createBankingApi(request: AuthRequest) {
@@ -20,8 +20,12 @@ export function createBankingApi(request: AuthRequest) {
       request<Card>('/api/cards', { method: 'POST', body: { accountId } }),
     changeCard: (id: string, action: 'block' | 'unblock' | 'close') =>
       request<Card>(`/api/cards/${encodeURIComponent(id)}/${action}`, { method: 'POST' }),
+    updateCardSettings: (id: string, body: CardSettings) =>
+      request<Card>(`/api/cards/${encodeURIComponent(id)}/settings`, { method: 'PUT', body }),
     requisites: (id: string, password: string) =>
       request<CardSecrets>(`/api/cards/${encodeURIComponent(id)}/requisites`, { method: 'POST', body: { password } }),
+    mobileTopUp: (accountId: string, reference: string, amount: number) =>
+      operation<Transaction>('/api/payments', { accountId, amount, kind: 'MobileTopUp', reference }),
     topUp: (id: string, amount: number) =>
       operation<Transaction>(`/api/accounts/${encodeURIComponent(id)}/top-ups`, { amount }),
     quote: (body: Transfer & { byIban: boolean }) =>

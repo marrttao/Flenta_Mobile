@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { useTranslation } from './useTranslation';
 
 import { getLocaleForLanguage } from '../utils/languages';
-import { formatDate, formatNumber, formatRate, formatAmount } from '../utils/formatters';
+import { formatDate, formatNumber, formatRate, formatAmount, formatMoney } from '../utils/formatters';
 
 
 
@@ -14,6 +14,7 @@ interface Formatters
 	formatDate: (date: Date | string, options?: Intl.DateTimeFormatOptions) => string;
 	formatNumber: (value: number, options?: Intl.NumberFormatOptions) => string;
 	formatAmount: (amount: number) => string;
+	formatMoney: (amount: number, currency: string) => string;
 	formatRate: (rate: number) => string;
 }
 
@@ -36,6 +37,7 @@ function useFormatters(): Formatters
 				formatNumber: (value, options) => formatNumber(value, locale, options),
 
 				formatAmount: (amount) => formatAmount(amount, locale),
+				formatMoney: (amount, currency) => formatMoney(amount, currency, locale),
 				formatRate: (rate) => formatRate(rate, locale),
 			}
 		),

@@ -54,7 +54,7 @@ interface Pending
 function OperationConfirmationHost()
 {
 	const { translate } = useTranslation();
-	const { setOperationConfirmer } = useAuth();
+	const { user, setOperationConfirmer } = useAuth();
 
 	const styles = useThemedStyles(createStyles);
 
@@ -80,6 +80,8 @@ function OperationConfirmationHost()
 		close();
 	}, [close]);
 
+	useEffect(() => { cancel(); }, [user?.id, cancel]);
+
 	useEffect
 	(
 		() =>
@@ -100,7 +102,11 @@ function OperationConfirmationHost()
 				)
 			);
 
-			return () => setOperationConfirmer(null);
+			return () => {
+				setOperationConfirmer(null);
+				current.current?.reject(new ApiError('Confirmation cancelled.', 0, 'otp.cancelled'));
+				current.current = null;
+			};
 		},
 		[setOperationConfirmer]
 	);
@@ -128,10 +134,12 @@ function OperationConfirmationHost()
 		try
 		{
 			item.resolve(await item.verify(code));
+			if (current.current !== item) { return; }
 			close();
 		}
 		catch (failure)
 		{
+			if (current.current !== item) { return; }
 			if (failure instanceof ApiError && failure.code === 'otp.invalid')
 			{
 				setError(`${translate('otp.invalid')} ${failure.remaining ?? ''}`.trim());

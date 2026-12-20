@@ -1,8 +1,8 @@
-import { ApiError, type OtpChallenge } from '@/api/httpClient';
+import { ApiError, type OtpChallenge } from '../../../api/httpClient.ts';
 import type { ApiRequest } from '@/api/types';
 import type { AuthApi } from '../api/authApi';
 import type { AsyncStorageAdapter, AuthRequest, AuthSession, AuthUser } from '../types';
-import { StorageKeys } from '../../../storage/keys';
+import { StorageKeys } from '../../../storage/keys.ts';
 
 /** Asks the user for a one-time code and runs `verify` with it; resolves with the operation result. */
 export type OperationConfirmer = <T>(challenge: OtpChallenge, verify: (code: string) => Promise<T>) => Promise<T>;
@@ -132,6 +132,7 @@ export class SessionService {
     const send = async (accessToken: string) => {
       try {
         const result = await this.send<T>(path, { ...options, token: accessToken }).catch((failure: unknown) => {
+          this.assertVersion(version);
           const challenge = failure instanceof ApiError ? failure.challenge : undefined;
           if (!challenge || !this.confirmer) throw failure;
           // Money operations answer 428 with a challenge; the same request is repeated with the code.

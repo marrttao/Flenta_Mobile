@@ -15,6 +15,15 @@ export class ApiError extends Error {
 
 export interface OtpChallenge { id: string; demoCode: string; expiresAt: string; remaining: number }
 
+function isOtpChallenge(value: unknown): value is OtpChallenge {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+  const challenge = value as Record<string, unknown>;
+  return typeof challenge.id === 'string' && Boolean(challenge.id.trim()) &&
+    typeof challenge.demoCode === 'string' &&
+    typeof challenge.expiresAt === 'string' && Number.isFinite(Date.parse(challenge.expiresAt)) &&
+    typeof challenge.remaining === 'number' && Number.isInteger(challenge.remaining) && challenge.remaining >= 0;
+}
+
 export type ApiRequestOptions = AuthRequestOptions & { token?: string };
 export type ApiRequest = <T>(path: string, options?: ApiRequestOptions) => Promise<T>;
 
@@ -54,8 +63,8 @@ export function createHttpClient(baseUrl: string, fetcher: typeof fetch = fetch)
         const failure = new ApiError(validation || detail || title || 'Request failed.', response.status,
           typeof problem.code === 'string' ? problem.code : null);
         const challenge = problem.challenge;
-        if (failure.code === 'otp.required' && response.status === 428 && challenge !== null && typeof challenge === 'object') {
-          failure.challenge = challenge as OtpChallenge;
+        if (failure.code === 'otp.required' && response.status === 428 && isOtpChallenge(challenge)) {
+          failure.challenge = challenge;
         }
         if (typeof problem.remaining === 'number') failure.remaining = problem.remaining;
         throw failure;

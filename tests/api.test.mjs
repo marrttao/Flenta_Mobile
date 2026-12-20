@@ -1,10 +1,34 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ApiError, createHttpClient } from '../src/features/auth/api/httpClient.ts';
+import { ApiError, createHttpClient } from '../src/api/httpClient.ts';
 import { createAuthApi } from '../src/features/auth/api/authApi.ts';
-import { createIdempotentRequest } from '../src/features/banking/api/idempotency.ts';
+import { createIdempotentRequest } from '../src/api/idempotency.ts';
 import { parseAmount } from '../src/features/banking/utils/money.ts';
 import { normalizeIncomingPath, readCallbackCode } from '../src/features/auth/utils/callback.ts';
+
+test('OTP challenges are validated before entering the confirmation UI', async () => {
+  const valid = { id: 'challenge-1', demoCode: '123456', expiresAt: '2030-01-01T00:00:00Z', remaining: 3 };
+  for (const challenge of [valid, [], {}, null, { ...valid, id: {} }, { ...valid, demoCode: {} },
+    { ...valid, expiresAt: 'invalid' }, { ...valid, remaining: -1 }, { ...valid, remaining: '3' }]) {
+    const request = createHttpClient('https://api.test', async () => Response.json({ code: 'otp.required', challenge }, { status: 428 }));
+    await assert.rejects(request('/api/payments'), error => {
+      assert.equal(error.status, 428);
+      assert.equal(error.code, 'otp.required');
+      assert.deepEqual(error.challenge, challenge === valid ? valid : undefined);
+      return true;
+    });
+  }
+});
+
+test('confirmed HTTP requests preserve authorization and idempotency headers', async () => {
+  let headers;
+  const request = createHttpClient('https://api.test', async (_url, options) => { headers = options.headers; return new Response(null, { status: 204 }); });
+  await request('/api/payments', { method: 'POST', token: 'access', idempotencyKey: 'operation', otp: { id: 'challenge', code: '123456' } });
+  assert.equal(headers.Authorization, 'Bearer access');
+  assert.equal(headers['Idempotency-Key'], 'operation');
+  assert.equal(headers['X-Otp-Id'], 'challenge');
+  assert.equal(headers['X-Otp-Code'], '123456');
+});
 
 test('HTTP sends backend auth and idempotency headers, handles 204 and validation Problem Details', async () => {
   const calls = []; const responses = [new Response(null, { status: 204 }), Response.json({ errors: { amount: ['Invalid amount'] }, code: 'amount.invalid' }, { status: 400 })];
@@ -34,7 +58,7 @@ test('malformed Problem Details preserve the HTTP status and safe error fields',
     for (const body of bodies) {
       const request = createHttpClient('https://api.test', async () => Response.json(body, { status }));
       await assert.rejects(request('/api/profile'), (error) =>
-        error instanceof ApiError && error.status === status && error.code === null && error.message === 'Запит не виконано.');
+        error instanceof ApiError && error.status === status && error.code === null && error.message === 'Request failed.');
     }
   }
 });

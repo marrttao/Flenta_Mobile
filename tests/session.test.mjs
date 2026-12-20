@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SessionService } from '../src/features/auth/services/sessionService.ts';
-import { ApiError, createHttpClient } from '../src/features/auth/api/httpClient.ts';
+import { ApiError, createHttpClient } from '../src/api/httpClient.ts';
 import { StorageKeys } from '../src/storage/keys.ts';
 
 const deferred = () => { let resolve, reject; const promise = new Promise((yes, no) => { resolve = yes; reject = no; }); return { promise, resolve, reject }; };
@@ -15,6 +15,45 @@ function fixture(overrides = {}) {
   const login = (value = session()) => service.completeAuthentication(value, service.beginAuthentication());
   return { service, login, stored };
 }
+
+test('a late OTP challenge after logout cannot open confirmation for another session', async () => {
+  const gate = deferred();
+  const ready = deferred();
+  let confirmations = 0;
+  const { service, login } = fixture({ send: async () => { ready.resolve(); return gate.promise; } });
+  await login();
+  service.setConfirmer(async () => { confirmations++; });
+  const request = service.request('/api/payments');
+  const rejected = assert.rejects(request);
+  await ready.promise;
+  await service.logout();
+  await login(session('other', 'user-2'));
+  const failure = new ApiError('Confirm', 428, 'otp.required');
+  failure.challenge = { id: 'old-challenge', demoCode: '123456', expiresAt: '2030-01-01T00:00:00Z', remaining: 3 };
+  gate.reject(failure);
+  await rejected;
+  assert.equal(confirmations, 0);
+  assert.equal(service.getSnapshot().user.id, 'user-2');
+});
+
+test('OTP verification repeats the original operation with the same payload and key', async () => {
+  const challenge = { id: 'challenge', demoCode: '123456', expiresAt: '2030-01-01T00:00:00Z', remaining: 3 };
+  const calls = [];
+  const { service, login } = fixture({ send: async (path, options) => {
+    calls.push({ path, ...options });
+    if (!options.otp) { const error = new ApiError('Confirm', 428, 'otp.required'); error.challenge = challenge; throw error; }
+    return { status: 'Completed' };
+  } });
+  await login();
+  service.setConfirmer(async (received, verify) => { assert.equal(received, challenge); return verify('123456'); });
+  const body = { amount: 5 };
+  assert.deepEqual(await service.request('/api/payments', { method: 'POST', body, idempotencyKey: 'original-key' }), { status: 'Completed' });
+  assert.equal(calls.length, 2);
+  assert.equal(calls[1].body, body);
+  assert.equal(calls[1].idempotencyKey, calls[0].idempotencyKey);
+  assert.equal(calls[1].token, 'old');
+  assert.deepEqual(calls[1].otp, { id: challenge.id, code: '123456' });
+});
 
 test('concurrent 401 responses rotate once and retry each request with the new token', async () => {
   let refreshes = 0; const gate = deferred(); const ready = deferred(); const tokens = [];

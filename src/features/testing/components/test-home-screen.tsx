@@ -12,7 +12,7 @@ function TestHomeScreen()
 			<Button title="Back" secondary onPress={() => router.back()}/>
 			
 			<Button title="Features" onPress={() => router.push('/tests/features')}/>
-			<Button title="UI" onPress={() => router.push('/tests/ui')}/>
+			<Button title="UI" onPress={() => router.push('/tests/ui/home-ui')}/>
 			<Button title="API" onPress={() => router.push('/tests/api')}/>
 		</Page>
 	);

@@ -39,7 +39,7 @@ const createStyles = (theme: AppTheme) =>
 		{
 			...theme.typography.bodyText,
 
-			color: theme.colors.feedback.errorText,
+			color: theme.colors.feedback.color.error,
 		},
 		row: { flexDirection: 'row' as const, justifyContent: 'space-between' as const },
 		value: { ...theme.typography.bodyText, color: theme.colors.neutral.primary },

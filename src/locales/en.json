@@ -4,15 +4,18 @@
 	"common":
 	{
 		"confirm": "Confirm",
+		"continue": "Continue",
 		"cancel": "Cancel",
 		"close": "Close",
+		"back": "Back",
 		"loading": "Loading...",
 		"empty": "No data"
 	},
 
 	"splash":
 	{
-		"slogan": "Your money. Your flow."
+		"slogan_1": "Your money.",
+		"slogan_2": "Your flow."
 	},
 
 	"welcome":
@@ -36,6 +39,338 @@
 			"logout": "Log out"
 		},
 
+		"components":
+		{
+			"password_fields":
+			{
+				"fields":
+				{
+					"password":
+					{
+						"label": "Password"
+					},
+
+					"confirm_password":
+					{
+						"label": "Confirm password"
+					}
+				},
+
+				"status_card":
+				{
+					"strength":
+					{
+						"empty_field": "Password not entered",
+						"weak": "Weak password",
+						"medium": "Medium password",
+						"strong": "Strong password"
+					},
+					"requirements":
+					{
+						"length": "At least 12 characters",
+						"number": "Includes a number",
+						"special": "Includes a special character (!@#)",
+						"match": "Passwords match"
+					}
+				}
+			}
+		},
+
+		"log_in":
+		{
+			"header":
+			{
+				"title": "Log In",
+				"welcome_back": "Welcome back!",
+				"description": "Log in for a simpler way to manage your money."
+			},
+
+			"fields":
+			{
+				"phone_number": "Phone Number",
+				"password": "Password",
+				
+				"forgot_password?": "Forgot password?"
+			},
+
+			"footer":
+			{
+				"button": "Log In",
+
+				"new?": "New to FLENTA?",
+				"create_account": "Create an account",
+
+				"secured": "Secure connection · Your data is protected"
+			}
+		},
+		
+		"sign_up":
+		{
+			"header":
+			{
+				"title": "Create account",
+				"description": "A little about you. A new flow for your money."
+			},
+
+			"your_details":
+			{
+				"title": "Your details",
+
+				"fields":
+				{
+					"full_name":
+					{
+						"label": "Full legal name",
+						"placeholder": "Alexander Kovalenko"
+					},
+					"date_of_birth":
+					{
+						"label": "Date of birth"
+					},
+					"phone_number":
+					{
+						"label": "Phone number"
+					},
+					"email_address":
+					{
+						"label": "Email address",
+						"placeholder": "alex.kovalenko@example.com"
+					},
+					"tax_number":
+					{
+						"label": "Tax ID",
+						"placeholder": "Enter your 10-digit tax ID",
+						"description": "We use your tax ID to confirm your identity and keep your account secure."
+					}
+				}
+			},
+
+			"kyc":
+			{
+				"title": "Verify your identity"
+			},
+
+			"password":
+			{
+				"title": "Keep it secure"
+			},
+
+			"policy":
+			{
+				"part_1": "I agree to the ",
+				"part_2": "Terms of Service ",
+				"part_3": "and ",
+				"part_4": "Privacy Policy, ",
+				"part_5": "and confirm I am 18 or older."
+			},
+
+			"footer":
+			{
+				"button": "Create account",
+
+				"already_have?": "Already have an account?",
+				"log_in": "Log in",
+
+				"secured": "Secure connection · Your data is protected"
+			},
+
+			"confirm_otp":
+			{
+				"title": "Check your messages",
+
+				"header":
+				{
+					"description": "We sent a verification code to",
+					"telegram_prefix": "Open Telegram bot"
+				},
+
+				"code_label": "6-digit code",
+
+				"resend_in": "Resend code in",
+				"sending": "Sending...",
+				"resend": "Resend code",
+
+				"links":
+				{
+					"change_phone": "Change phone number",
+					"change_email": "Change email address"
+				},
+
+				"badge":
+				{
+					"title": "Keep your code private",
+					"description": "Our support team will never ask for your verification codes."
+				},
+
+				"buttons":
+				{
+					"continue": "Continue"
+				},
+
+				"toast":
+				{
+					"resend_success":
+					{
+						"title": "Code sent",
+						"description": "We've sent a new verification code."
+					},
+					"resend_error":
+					{
+						"title": "Failed to resend code",
+						"description": "Please try again later."
+					},
+					"verify_error":
+					{
+						"title": "Invalid code",
+						"description": "The verification code is incorrect or expired."
+					}
+				}
+			}
+		},
+
+		"forgot_password":
+		{
+			"send_otp":
+			{
+				"title": "Forgot password?",
+
+				"header":
+				{
+					"backButton": "Back",
+
+					"step": "step 1 of 3",
+					"description": "Enter the phone number or email linked to your account."
+				},
+
+				"fields":
+				{
+					"phone_number":
+					{
+						"title": "Phone number"
+					},
+					"email":
+					{
+						"title": "Email"
+					}
+				},
+
+				"badge":
+				{
+					"title": "Let’s make sure it’s you",
+					"description": "We’ll send a one-time code to keep your account secure."
+				},
+
+				"buttons":
+				{
+					"back": "Back to log in"
+				},
+
+				"phone_warning":
+				{
+					"badge":
+					{
+						"title": "Telegram required",
+						"description": "To receive the code via phone,\nfirst link your Telegram account in the Flenta bot."
+					}
+				}
+			},
+
+			"apply_otp":
+			{
+				"title": "Check your messages",
+
+				"header":
+				{
+					"step": "step 2 of 3",
+					"description": "We sent a verification code to",
+					"telegram_prefix": "Open Telegram bot"
+				},
+
+				"code_label": "6-digit code",
+
+				"resend_in": "Resend code in",
+				"sending": "Sending...",
+				"resend": "Resend code",
+
+				"links":
+				{
+					"change_phone": "Change phone number",
+					"change_email": "Change email address"
+				},
+
+				"badge":
+				{
+					"title": "Keep your code private",
+					"description": "Our support team will never ask for your SMS codes."
+				},
+
+				"buttons":
+				{
+					"continue": "Continue"
+				},
+
+				"toast":
+				{
+					"resend_success":
+					{
+						"title": "Code sent",
+						"description": "We've sent a new verification code."
+					},
+					"resend_error":
+					{
+						"title": "Failed to resend code",
+						"description": "Please try again later."
+					},
+					"verify_error":
+					{
+						"title": "Invalid code",
+						"description": "The verification code is incorrect or expired."
+					}
+				}
+			},
+
+			"change_password":
+			{
+				"title": "Create a password",
+
+				"header":
+				{
+					"step": "step 3 of 3",
+					"description": "Choose a strong password you don’t use anywhere else."
+				},
+
+				"footer":
+				{
+					"description": "Never share your password, even with bank staff."
+				},
+
+				"toast":
+				{
+					"error":
+					{
+						"title": "Failed to change password",
+						"description": "Please try again later."
+					}
+				}
+			},
+
+			"password_reset_confirmation":
+			{
+				"title": "Password updated",
+
+				"header":
+				{
+					"description": "You’re all set! Log in with your new password."
+				},
+
+				"badge":
+				{
+					"title": "Your account is secure",
+					"description": "All other sessions have been signed out. If this wasn’t you, contact support."
+				}
+			}
+		},
+
 		"errors":
 		{
 			"invalid_credentials": "Incorrect email or password.",
@@ -44,17 +379,306 @@
 			"rate_limited": "Too many attempts. Try again in a minute.",
 			"invalid_session": "Session is invalid. Sign in again.",
 			"security": "Security error. Refresh the page and try again.",
-			"password_invalid_length": "Password must contain 12–128 characters.",
 			"profile_invalid_name": "Name must contain 1–100 characters.",
 			"email_invalid": "Invalid email address.",
 			"provider_unavailable": "Authentication service is temporarily unavailable. Please try again later.",
-			"generic": "Could not perform the action."
+
+			"generic":
+			{
+				"title": "Error",
+				"description": "Could not perform the action."
+			},
+			
+			"invalid_full_name":
+			{
+				"too_short":
+				{
+					"title": "The name is too short",
+					"description": "Your full legal name must be at least 2 characters long."
+				},
+				"too_long":
+				{
+					"title": "The name is too long",
+					"description": "Your full legal name must be a maximum of 100 characters."
+				},
+				"invalid_format":
+				{
+					"title": "The name is invalid",
+					"description": "Please enter your full legal name using letters, spaces, hyphens or apostrophes only."
+				}
+			},
+
+			"invalid_phone":
+			{
+				"title": "The phone number is invalid",
+				"description": "Please enter a valid phone number."
+			},
+			
+			"invalid_password":
+			{
+				"too_short":
+				{
+					"title": "The password is too short",
+					"description": "Password must be at least 12 characters long."
+				},
+				"too_long":
+				{
+					"title": "The password is too long",
+					"description": "Password must be a maximum of 128 characters."
+				}
+			},
+			"passwords_mismatch":
+			{
+				"title": "Passwords do not match",
+				"description": "Please make sure both passwords match."
+			},
+
+			"invalid_email":
+			{
+				"title": "The email address is invalid",
+				"description": "Please enter a valid email address."
+			},
+
+			"invalid_tax":
+			{
+				"title": "The taxpayer identification number is invalid",
+				"description": "Please enter a valid taxpayer identification number."
+			},
+
+			"no_otp_was_entered":
+			{
+				"title": "Verification required",
+    			"description": "Please verify your identity before continuing."
+			}
+		}
+	},
+
+	"kyc":
+	{
+		"components":
+		{
+			"kyc_status_card":
+			{
+				"action_required":
+				{
+					"title": "ID document & selfie",
+					"subtitle": "Have your passport or ID ready.",
+					"button_title": "Verify identity"
+				},
+				"verified":
+				{
+					"title": "Identity verified",
+					"subtitle": "Your ID and selfie have been confirmed.",
+					"button_title": "View status"
+				},
+				"verifying":
+				{
+					"title": "Verification in progress",
+					"subtitle": "We are reviewing your ID document and selfie.",
+					"button_title": "Check status"
+				},
+				"error":
+				{
+					"title": "Verification failed",
+					"subtitle": "We could not verify your ID or selfie. Please try again.",
+					"button_title": "Try again"
+				}
+			}
+		},
+
+		"personal_details":
+		{
+			"title": "Let’s get to know you",
+
+			"header":
+			{
+				"backButton": "Identity verification",
+
+				"step": "step 1 of 3 · personal details",
+				"description": "Enter your details exactly as they appear on your ID."
+			},
+
+			"fields":
+			{
+				"full_name":
+				{
+					"label": "Full legal name",
+					"placeholder": "Alexander Kovalenko"
+				},
+				"tax_number":
+				{
+					"label": "Tax ID",
+					"placeholder": "Enter your 10-digit tax ID",
+					"description": "Your 10-digit taxpayer identification number"
+				},
+				"segmented_control":
+				{
+					"options":
+					{
+						"id": "ID card",
+						"passport": "Internal Passport"
+					}
+				},
+
+				"id_card_number":
+				 {
+					"label": "ID card number",
+					"placeholder": "001234567"
+				},
+				"passport_number":
+				{
+					"label": "Internal Passport",
+					"placeholder": "AA123456"
+				},
+				"date_of_issue":
+				{
+					"label": "Date of issue"
+				},
+				"issuing_authority":
+				{
+					"label": "Issuing authority",
+					"placeholder":
+					{
+						"id": "e.g. 1234",
+						"passport": "e.g. State Migration Service of Ukraine"
+					}
+				}
+			},
+
+			"badge":
+			{
+				"title": "For identity verification only",
+				"description": "Your personal data is encrypted and protected."
+			},
+
+			"errors":
+			{
+				"number":
+				{
+					"id_card": "The ID card number must consist of 9 digits",
+					"passport": "The passport number must consist of 2 cyrillic letters and 6 digits"
+				},
+				"date_of_issue":
+				{
+					"too_old": "Issue date cannot be earlier than 1950",
+					"in_future": "Issue date cannot be in the future"
+				},
+				"issuing_authority":
+				{
+					"id_card": "Issuing authority for an ID card must be exactly 4 digits",
+					"passport":
+					{
+						"too_short": "Issuing authority must be at least 2 characters",
+						"too_long": "Issuing authority must not exceed 200 characters",
+						"invalid_format": "Issuing authority contains invalid characters"
+					}
+				},
+				"incorrect_url": "An invalid verification link was received."
+			}
+		},
+
+		"didit":
+		{
+			"title": "Verify your identity",
+			"back_button": "Identity verification",
+			"step": "step 2 of 3 · documents",
+
+			"opening":
+			{
+				"title": "Preparing verification",
+				"description": "The Didit verification page will open shortly. Complete all steps to confirm your identity."
+			},
+			"refreshing":
+			{
+				"title": "Checking status",
+				"description": "Please wait, we are updating your verification status."
+			},
+			"error":
+			{
+				"title": "Could not start verification",
+				"description": "Please try again. If the problem persists, contact support.",
+				"retry": "Try again"
+			}
+		},
+
+		"status":
+		{
+			"header": "Identity verification",
+
+			"verifying":
+			{
+				"step": "step 3 of 3 · status",
+				
+				"title": "Under review",
+				"subtitle": "We've received your documents and are reviewing your details. You can close this screen — we'll notify you when it's done.",
+				
+				"details_received": "Details received",
+				"documents_uploaded": "Documents uploaded",
+				"in_progress": "Verifying your identity",
+				
+				"button": "Back to home"
+			},
+
+			"verified":
+			{
+				"step": "Identity verified",
+				
+				"title": "Approved",
+				"subtitle": "You're verified, {name}! You can now enjoy everything FLENTA has to offer.",
+				
+				"unlocked_title": "You've unlocked",
+				"item_transfers": "Transfers and payments",
+				"item_accounts": "Multi-currency accounts",
+				"item_cards": "Card management",
+				
+				"button": "Get started"
+			},
+
+			"error":
+			{
+				"step": "an action is needed",
+				
+				"title": "Not approved",
+				"subtitle": "We couldn't verify your identity. Please take a new photo and upload your ID again.",
+				
+				"reason_title": "Why it wasn't approved",
+				"reason_default": "Glare on the back of your ID makes the number and date of issue unreadable.",
+				
+				"retry": "Try again",
+				"contact_support": "Contact support"
+			}
+		}
+	},
+
+	"telegram":
+	{
+		"link_modal":
+		{
+			"title": "Link Telegram",
+			"description": "To receive the code via phone, link your Telegram account first. Send /start to the Flenta bot and share your phone.",
+			
+			"waiting": "Waiting for confirmation in Telegram...",
+			"error": "Could not complete Telegram linking. Please try again.",
+			
+			"confirm": "Open Telegram"
+		},
+
+		"errors":
+		{
+			"status_failed": "Failed to load Telegram status.",
+			"invalid_link": "Invalid Telegram link.",
+			"timed_out": "Telegram linking timed out.",
+			"linking_failed": "Failed to start Telegram linking."
 		}
 	},
 
 	"errors":
 	{
-		"generic": "Could not perform the action.",
+		"generic":
+		{
+			"title": "Error",
+			"description": "Could not perform the action."
+		},
 
 		"client":
 		{

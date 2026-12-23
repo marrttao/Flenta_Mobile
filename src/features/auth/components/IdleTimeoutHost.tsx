@@ -1,5 +1,8 @@
+import { activityTracker } from '@/components/ActivityTracking';
+
 import { useAuth } from '../providers/AuthProvider';
 import { useIdleTimeout } from '../hooks/useIdleTimeout';
+
 import { IdleTimeoutModal } from './IdleTimeoutModal';
 
 
@@ -13,9 +16,13 @@ function IdleTimeoutHost()
 		{
 			expiresAt: auth.expiresAt,
 			msBeforeExpiry: 30_000,
+
+			getLastActivityAt: () => activityTracker.getLastActivityAt(),
+			msIdleThreshold: 30_000,
+			autoRefreshIfActive: true,
+
 			onRefresh: auth.refreshSession,
-	
-			onLogout: auth.logout,
+			onLogout: auth.logout
 		}
 	);
 

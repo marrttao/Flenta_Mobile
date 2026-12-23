@@ -1,4 +1,4 @@
-import { ValidationError } from '../../../api/errors';
+import { ValidationError } from '../../../api/errors.ts';
 
 export function normalizeIncomingPath(path: string): string {
   try {

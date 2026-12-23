@@ -1,19 +1,20 @@
 import { useEffect, useState } from 'react';
-import { Animated, Easing, Text, View } from 'react-native';
 
 import type { AppTheme } from '../../theme/types';
 
 import { useThemedStyles } from '../../theme/hooks/useThemedStyles';
 import { useTranslation } from '@/features/localization';
 
+import { Animated, Easing, Text, View } from 'react-native';
 import { FlentaLogo } from '../../../components/FlentaLogo/index';
 
 
 
 interface SplashOverlayProps
 {
+    minDurationMs?: number;
+
 	onFinish?: () => void;
-	minDurationMs?: number;
 }
 
 
@@ -77,7 +78,7 @@ const createStyles = (theme: AppTheme) =>
 
 
 
-function SplashOverlay({ onFinish, minDurationMs = 2000 }: SplashOverlayProps)
+function SplashOverlay({ onFinish, minDurationMs = 200 }: SplashOverlayProps)
 {
     const { translate } = useTranslation();
     
@@ -127,7 +128,7 @@ function SplashOverlay({ onFinish, minDurationMs = 2000 }: SplashOverlayProps)
 		<Animated.View style={[styles.root, { opacity }]}>
 			<View style={styles.center}>
 				<FlentaLogo/>
-				<Text style={styles.tagline}>{translate('splash.slogan')}</Text>
+				<Text style={styles.tagline}>{translate('splash.slogan_1')} {translate('splash.slogan_2')}</Text>
 			</View>
 
 			<View style={styles.bottom}>

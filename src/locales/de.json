@@ -4,15 +4,18 @@
 	"common":
 	{
 		"confirm": "Bestätigen",
+		"continue": "Weiter",
 		"cancel": "Abbrechen",
 		"close": "Schließen",
+		"back": "Zurück",
 		"loading": "Wird geladen...",
 		"empty": "Keine Daten"
 	},
 
 	"splash":
 	{
-		"slogan": "Dein Geld. Dein Flow."
+		"slogan_1": "Dein Geld.",
+		"slogan_2": "Dein Flow."
 	},
 
 	"welcome":
@@ -36,6 +39,338 @@
 			"logout": "Abmelden"
 		},
 
+		"components":
+		{
+			"password_fields":
+			{
+				"fields":
+				{
+					"password":
+					{
+						"label": "Passwort"
+					},
+
+					"confirm_password":
+					{
+						"label": "Passwort bestätigen"
+					}
+				},
+
+				"status_card":
+				{
+					"strength":
+					{
+						"empty_field": "Kein Passwort eingegeben",
+						"weak": "Schwaches Passwort",
+						"medium": "Mittleres Passwort",
+						"strong": "Starkes Passwort"
+					},
+					"requirements":
+					{
+						"length": "Mindestens 12 Zeichen",
+						"number": "Enthält eine Zahl",
+						"special": "Enthält ein Sonderzeichen (!@#)",
+						"match": "Passwörter stimmen überein"
+					}
+				}
+			}
+		},
+
+		"log_in":
+		{
+			"header":
+			{
+				"title": "Anmelden",
+				"welcome_back": "Willkommen zurück!",
+				"description": "Melde dich an, um deine Finanzen einfacher zu verwalten."
+			},
+
+			"fields":
+			{
+				"phone_number": "Telefonnummer",
+				"password": "Passwort",
+				
+				"forgot_password?": "Passwort vergessen?"
+			},
+
+			"footer":
+			{
+				"button": "Anmelden",
+
+				"new?": "Neu bei FLENTA?",
+				"create_account": "Konto erstellen",
+
+				"secured": "Sichere Verbindung · Deine Daten sind geschützt"
+			}
+		},
+		
+		"sign_up":
+		{
+			"header":
+			{
+				"title": "Benutzerkonto erstellen",
+				"description": "Ein bisschen über dich. Ein neuer Flow für dein Geld."
+			},
+
+			"your_details":
+			{
+				"title": "Deine Angaben",
+
+				"fields":
+				{
+					"full_name":
+					{
+						"label": "Vollständiger gesetzlicher Name",
+						"placeholder": "Alexander Kowalenko"
+					},
+					"date_of_birth":
+					{
+						"label": "Geburtsdatum"
+					},
+					"phone_number":
+					{
+						"label": "Telefonnummer"
+					},
+					"email_address":
+					{
+						"label": "E-Mail-Adresse",
+						"placeholder": "alex.kovalenko@example.com"
+					},
+					"tax_number":
+					{
+						"label": "Steuer-ID",
+						"placeholder": "Gib deine 10-stellige Steuer-ID ein",
+						"description": "Wir verwenden deine Steuer-ID, um deine Identität zu bestätigen und dein Konto sicher zu halten."
+					}
+				}
+			},
+
+			"kyc":
+			{
+				"title": "Identität bestätigen"
+			},
+
+			"password":
+			{
+				"title": "Sicher halten"
+			},
+
+			"policy":
+			{
+				"part_1": "Ich stimme den ",
+				"part_2": "Nutzungsbedingungen ",
+				"part_3": "und der ",
+				"part_4": "Datenschutzrichtlinie zu ",
+				"part_5": "und bestätige, dass ich 18 Jahre oder älter bin."
+			},
+
+			"footer":
+			{
+				"button": "Konto erstellen",
+
+				"already_have?": "Hast du bereits ein Konto?",
+				"log_in": "Anmelden",
+
+				"secured": "Sichere Verbindung · Deine Daten sind geschützt"
+			},
+
+			"confirm_otp":
+			{
+				"title": "Überprüfe deine Nachrichten",
+
+				"header":
+				{
+					"description": "Wir haben einen Bestätigungscode gesendet an",
+					"telegram_prefix": "Telegram-Bot öffnen"
+				},
+
+				"code_label": "6-stelliger Code",
+
+				"resend_in": "Code erneut senden in",
+				"sending": "Wird gesendet...",
+				"resend": "Code erneut senden",
+
+				"links":
+				{
+					"change_phone": "Telefonnummer ändern",
+					"change_email": "E-Mail-Adresse ändern"
+				},
+
+				"badge":
+				{
+					"title": "Halte deinen Code geheim",
+					"description": "Unser Support-Team wird dich niemals nach deinen Bestätigungscodes fragen."
+				},
+
+				"buttons":
+				{
+					"continue": "Weiter"
+				},
+
+				"toast":
+				{
+					"resend_success":
+					{
+						"title": "Code gesendet",
+						"description": "Wir haben einen neuen Bestätigungscode gesendet."
+					},
+					"resend_error":
+					{
+						"title": "Code konnte nicht erneut gesendet werden",
+						"description": "Bitte versuche es später erneut."
+					},
+					"verify_error":
+					{
+						"title": "Ungültiger Code",
+						"description": "Der Bestätigungscode ist falsch oder abgelaufen."
+					}
+				}
+			}
+		},
+
+		"forgot_password":
+		{
+			"send_otp":
+			{
+				"title": "Passwort vergessen?",
+
+				"header":
+				{
+					"backButton": "Zurück",
+
+					"step": "Schritt 1 von 3",
+					"description": "Gib die Telefonnummer oder E-Mail-Adresse ein, die mit deinem Konto verknüpft ist."
+				},
+
+				"fields":
+				{
+					"phone_number":
+					{
+						"title": "Telefonnummer"
+					},
+					"email":
+					{
+						"title": "E-Mail"
+					}
+				},
+
+				"badge":
+				{
+					"title": "Stellen wir sicher, dass du es bist",
+					"description": "Wir senden einen Einmalcode, um dein Konto zu schützen."
+				},
+
+				"buttons":
+				{
+					"back": "Zurück zur Anmeldung"
+				},
+
+				"phone_warning":
+				{
+					"badge":
+					{
+						"title": "Telegram erforderlich",
+						"description": "Um den Code per Telefon zu erhalten,\nverknüpfe zuerst dein Telegram-Konto im Flenta-Bot."
+					}
+				}
+			},
+
+			"apply_otp":
+			{
+				"title": "Überprüfe deine Nachrichten",
+
+				"header":
+				{
+					"step": "Schritt 2 von 3",
+					"description": "Wir haben einen Bestätigungscode gesendet an",
+					"telegram_prefix": "Telegram-Bot öffnen"
+				},
+
+				"code_label": "6-stelliger Code",
+
+				"resend_in": "Code erneut senden in",
+				"sending": "Wird gesendet...",
+				"resend": "Code erneut senden",
+
+				"links":
+				{
+					"change_phone": "Telefonnummer ändern",
+					"change_email": "E-Mail-Adresse ändern"
+				},
+
+				"badge":
+				{
+					"title": "Halte deinen Code geheim",
+					"description": "Unser Support-Team wird dich niemals nach deinen SMS-Codes fragen."
+				},
+
+				"buttons":
+				{
+					"continue": "Weiter"
+				},
+
+				"toast":
+				{
+					"resend_success":
+					{
+						"title": "Code gesendet",
+						"description": "Wir haben einen neuen Bestätigungscode gesendet."
+					},
+					"resend_error":
+					{
+						"title": "Code konnte nicht erneut gesendet werden",
+						"description": "Bitte versuche es später erneut."
+					},
+					"verify_error":
+					{
+						"title": "Ungültiger Code",
+						"description": "Der Bestätigungscode ist falsch oder abgelaufen."
+					}
+				}
+			},
+
+			"change_password":
+			{
+				"title": "Passwort erstellen",
+
+				"header":
+				{
+					"step": "Schritt 3 von 3",
+					"description": "Wähle ein starkes Passwort, das du nirgendwo sonst verwendest."
+				},
+
+				"footer":
+				{
+					"description": "Teile dein Passwort niemals mit, auch nicht mit Bankmitarbeitern."
+				},
+
+				"toast":
+				{
+					"error":
+					{
+						"title": "Passwort konnte nicht geändert werden",
+						"description": "Bitte versuche es später erneut."
+					}
+				}
+			},
+
+			"password_reset_confirmation":
+			{
+				"title": "Passwort aktualisiert",
+
+				"header":
+				{
+					"description": "Alles erledigt! Melde dich mit deinem neuen Passwort an."
+				},
+
+				"badge":
+				{
+					"title": "Dein Konto ist sicher",
+					"description": "Alle anderen Sitzungen wurden abgemeldet. Wenn du das nicht warst, kontaktiere den Support."
+				}
+			}
+		},
+
 		"errors":
 		{
 			"invalid_credentials": "Falsche E-Mail oder falsches Passwort.",
@@ -44,17 +379,306 @@
 			"rate_limited": "Zu viele Versuche. Versuchen Sie es in einer Minute erneut.",
 			"invalid_session": "Sitzung ist ungültig. Melden Sie sich erneut an.",
 			"security": "Sicherheitsfehler. Seite neu laden und erneut versuchen.",
-			"password_invalid_length": "Passwort muss 12–128 Zeichen enthalten.",
 			"profile_invalid_name": "Name muss 1–100 Zeichen enthalten.",
 			"email_invalid": "Ungültige E-Mail-Adresse.",
 			"provider_unavailable": "Der Authentifizierungsdienst ist vorübergehend nicht verfügbar. Bitte später erneut versuchen.",
-			"generic": "Aktion konnte nicht ausgeführt werden."
+
+			"generic":
+			{
+				"title": "Fehler",
+				"description": "Aktion konnte nicht ausgeführt werden."
+			},
+			
+			"invalid_full_name":
+			{
+				"too_short":
+				{
+					"title": "Der Name ist zu kurz",
+					"description": "Dein vollständiger gesetzlicher Name muss mindestens 2 Zeichen lang sein."
+				},
+				"too_long":
+				{
+					"title": "Der Name ist zu lang",
+					"description": "Dein vollständiger gesetzlicher Name darf maximal 100 Zeichen lang sein."
+				},
+				"invalid_format":
+				{
+					"title": "Der Name ist ungültig",
+					"description": "Bitte gib deinen vollständigen gesetzlichen Namen nur mit Buchstaben, Leerzeichen, Bindestrichen oder Apostrophen ein."
+				}
+			},
+
+			"invalid_phone":
+			{
+				"title": "Die Telefonnummer ist ungültig",
+				"description": "Bitte geben Sie eine gültige Telefonnummer ein."
+			},
+			
+			"invalid_password":
+			{
+				"too_short":
+				{
+					"title": "Das Passwort ist zu kurz",
+					"description": "Das Passwort muss mindestens 12 Zeichen lang sein."
+				},
+				"too_long":
+				{
+					"title": "Das Passwort ist zu lang",
+					"description": "Das Passwort darf maximal 128 Zeichen lang sein."
+				}
+			},
+			"passwords_mismatch":
+			{
+				"title": "Passwörter stimmen nicht überein",
+				"description": "Bitte stelle sicher, dass beide Passwörter übereinstimmen."
+			},
+
+			"invalid_email":
+			{
+				"title": "Die E-Mail-Adresse ist ungültig",
+				"description": "Bitte gib eine gültige E-Mail-Adresse ein."
+			},
+
+			"invalid_tax":
+			{
+				"title": "Die Steueridentifikationsnummer ist ungültig",
+				"description": "Bitte gib eine gültige Steueridentifikationsnummer ein."
+			},
+
+			"no_otp_was_entered":
+			{
+				"title": "Bestätigung erforderlich",
+				"description": "Bitte bestätige deine Identität, bevor du fortfährst."
+			}
+		}
+	},
+
+	"kyc":
+	{
+		"components":
+		{
+			"kyc_status_card":
+			{
+				"action_required":
+				{
+					"title": "Ausweis & Selfie",
+					"subtitle": "Halte deinen Reisepass oder Ausweis bereit.",
+					"button_title": "Identität bestätigen"
+				},
+				"verified":
+				{
+					"title": "Identität bestätigt",
+					"subtitle": "Dein Ausweis und Selfie wurden bestätigt.",
+					"button_title": "Status anzeigen"
+				},
+				"verifying":
+				{
+					"title": "Überprüfung läuft",
+					"subtitle": "Wir prüfen dein Ausweisdokument und Selfie.",
+					"button_title": "Status prüfen"
+				},
+				"error":
+				{
+					"title": "Überprüfung fehlgeschlagen",
+					"subtitle": "Wir konnten deinen Ausweis oder dein Selfie nicht verifizieren. Bitte versuche es erneut.",
+					"button_title": "Erneut versuchen"
+				}
+			}
+		},
+
+		"personal_details":
+		{
+			"title": "Lernen wir dich kennen",
+
+			"header":
+			{
+				"backButton": "Identitätsbestätigung",
+
+				"step": "Schritt 1 von 3 · persönliche Angaben",
+				"description": "Gib deine Daten genau so ein, wie sie auf deinem Ausweis erscheinen."
+			},
+
+			"fields":
+			{
+				"full_name":
+				{
+					"label": "Vollständiger gesetzlicher Name",
+					"placeholder": "Alexander Kowalenko"
+				},
+				"tax_number":
+				{
+					"label": "Steuer-ID",
+					"placeholder": "Gib deine 10-stellige Steuer-ID ein",
+					"description": "Deine 10-stellige Steueridentifikationsnummer"
+				},
+				"segmented_control":
+				{
+					"options":
+					{
+						"id": "ID-Karte",
+						"passport": "Inlandspass"
+					}
+				},
+
+				"id_card_number":
+				{
+					"label": "ID-Kartennummer",
+					"placeholder": "001234567"
+				},
+				"passport_number":
+				{
+					"label": "Inlandspass",
+					"placeholder": "AA123456"
+				},
+				"date_of_issue":
+				{
+					"label": "Ausstellungsdatum"
+				},
+				"issuing_authority":
+				{
+					"label": "Ausstellungsbehörde",
+					"placeholder":
+					{
+						"id": "z. B. 1234",
+						"passport": "z. B. Staatlicher Migrationsdienst der Ukraine"
+					}
+				}
+			},
+
+			"badge":
+			{
+				"title": "Nur zur Identitätsbestätigung",
+				"description": "Deine persönlichen Daten sind verschlüsselt und geschützt."
+			},
+
+			"errors":
+			{
+				"number":
+				{
+					"id_card": "Die ID-Kartennummer muss aus 9 Ziffern bestehen",
+					"passport": "Die Passnummer muss aus 2 kyrillischen Buchstaben und 6 Ziffern bestehen"
+				},
+				"date_of_issue":
+				{
+					"too_old": "Das Ausstellungsdatum darf nicht vor 1950 liegen",
+					"in_future": "Das Ausstellungsdatum darf nicht in der Zukunft liegen"
+				},
+				"issuing_authority":
+				{
+					"id_card": "Die Ausstellungsbehörde einer ID-Karte muss genau 4 Ziffern haben",
+					"passport":
+					{
+						"too_short": "Die Ausstellungsbehörde muss mindestens 2 Zeichen lang sein",
+						"too_long": "Die Ausstellungsbehörde darf 200 Zeichen nicht überschreiten",
+						"invalid_format": "Die Ausstellungsbehörde enthält ungültige Zeichen"
+					}
+				},
+				"incorrect_url": "Es wurde ein ungültiger Bestätigungslink empfangen."
+			}
+		},
+
+		"didit":
+		{
+			"title": "Identität bestätigen",
+			"back_button": "Identitätsbestätigung",
+			"step": "Schritt 2 von 3 · Dokumente",
+
+			"opening":
+			{
+				"title": "Überprüfung wird vorbereitet",
+				"description": "Die Didit-Überprüfungsseite wird in Kürze geöffnet. Schließe alle Schritte ab, um deine Identität zu bestätigen."
+			},
+			"refreshing":
+			{
+				"title": "Status wird geprüft",
+				"description": "Bitte warte, wir aktualisieren deinen Überprüfungsstatus."
+			},
+			"error":
+			{
+				"title": "Überprüfung konnte nicht gestartet werden",
+				"description": "Bitte versuche es erneut. Wenn das Problem weiterhin besteht, kontaktiere den Support.",
+				"retry": "Erneut versuchen"
+			}
+		},
+
+		"status":
+		{
+			"header": "Identitätsbestätigung",
+
+			"verifying":
+			{
+				"step": "Schritt 3 von 3 · Status",
+				
+				"title": "Wird geprüft",
+				"subtitle": "Wir haben deine Dokumente erhalten und prüfen deine Angaben. Du kannst diesen Bildschirm schließen — wir benachrichtigen dich, wenn es erledigt ist.",
+				
+				"details_received": "Angaben erhalten",
+				"documents_uploaded": "Dokumente hochgeladen",
+				"in_progress": "Deine Identität wird überprüft",
+				
+				"button": "Zurück zur Startseite"
+			},
+
+			"verified":
+			{
+				"step": "Identität bestätigt",
+				
+				"title": "Freigegeben",
+				"subtitle": "Du bist verifiziert, {name}! Du kannst jetzt alles genießen, was FLENTA zu bieten hat.",
+				
+				"unlocked_title": "Du hast freigeschaltet",
+				"item_transfers": "Überweisungen und Zahlungen",
+				"item_accounts": "Multiwährungs-Konten",
+				"item_cards": "Kartenverwaltung",
+				
+				"button": "Loslegen"
+			},
+
+			"error":
+			{
+				"step": "eine Aktion ist erforderlich",
+				
+				"title": "Nicht freigegeben",
+				"subtitle": "Wir konnten deine Identität nicht bestätigen. Bitte mache ein neues Foto und lade deinen Ausweis erneut hoch.",
+				
+				"reason_title": "Warum es nicht freigegeben wurde",
+				"reason_default": "Blendung auf der Rückseite deines Ausweises macht die Nummer und das Ausstellungsdatum unlesbar.",
+				
+				"retry": "Erneut versuchen",
+				"contact_support": "Support kontaktieren"
+			}
+		}
+	},
+
+	"telegram":
+	{
+		"link_modal":
+		{
+			"title": "Telegram verknüpfen",
+			"description": "Um den Code per Telefon zu erhalten, verknüpfe zuerst dein Telegram-Konto. Sende /start an den Flenta-Bot und teile deine Telefonnummer.",
+			
+			"waiting": "Warte auf Bestätigung in Telegram...",
+			"error": "Telegram-Verknüpfung konnte nicht abgeschlossen werden. Bitte versuche es erneut.",
+			
+			"confirm": "Telegram öffnen"
+		},
+
+		"errors":
+		{
+			"status_failed": "Telegram-Status konnte nicht geladen werden.",
+			"invalid_link": "Ungültiger Telegram-Link.",
+			"timed_out": "Zeitüberschreitung bei der Telegram-Verknüpfung.",
+			"linking_failed": "Telegram-Verknüpfung konnte nicht gestartet werden."
 		}
 	},
 
 	"errors":
 	{
-		"generic": "Aktion konnte nicht ausgeführt werden.",
+		"generic":
+		{
+			"title": "Fehler",
+			"description": "Aktion konnte nicht ausgeführt werden."
+		},
 
 		"client":
 		{

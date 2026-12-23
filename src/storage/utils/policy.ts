@@ -8,6 +8,8 @@ const SENSITIVE_KEYS: ReadonlySet<StorageKeys> = new Set
 		StorageKeys.ACCESS_TOKEN,
 		StorageKeys.REFRESH_TOKEN,
 		StorageKeys.SESSION_USER_ID,
+
+		StorageKeys.SIGN_UP_DRAFT
 	]
 )
 

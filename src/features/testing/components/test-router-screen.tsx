@@ -5,9 +5,9 @@ import type { TypeOfTest } from '../registry';
 import { getRegistry } from '../registry';
 
 import { Text, View } from 'react-native';
-import { Button, Page } from '../../../components/ui';
+import { Button, Page } from '@/components/ui';
 
-import { styles } from '../../../components/ui';
+import { styles } from '@/components/ui';
 
 
 
@@ -36,16 +36,7 @@ function TestRouterScreen({ type, name }: TestRouterScreenProps)
 		)
 	}
 
-	return (
-		<View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-			<Page title={name}>
-				<Button title="Home" secondary onPress={() => router.push('/')}/>
-				<Button title="Back" secondary onPress={() => router.back()}/>
-
-				<Component/>
-			</Page>
-		</View>
-	);
+	return <Component/>;
 }
 
 

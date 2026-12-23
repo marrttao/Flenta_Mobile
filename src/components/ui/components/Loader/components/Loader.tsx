@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
 
-import type { AppTheme } from '../../../../../features/theme/types';
+import type { AppTheme } from '@/features/theme/types';
 
-import { useThemedStyles } from '../../../../../features/theme/hooks/useThemedStyles';
-import { useTranslation } from '../../../../../features/localization';
-import { useTheme } from '../../../../../features/theme';
+import { useThemedStyles } from '@/features/theme/hooks/useThemedStyles';
+import { useTranslation } from '@/features/localization';
+import { useTheme } from '@/features/theme';
 
 import { Animated, Easing, Modal, Text, View, useAnimatedValue } from 'react-native';
 
@@ -22,6 +22,8 @@ const createStyles = (theme: AppTheme) =>
 			alignItems: 'center' as const,
 			justifyContent: 'center' as const,
 			gap: theme.spacing.md,
+
+			zIndex: theme.zIndex.loader
 		},
 
 		overlay:
@@ -30,7 +32,7 @@ const createStyles = (theme: AppTheme) =>
 			alignItems: 'center' as const,
 			justifyContent: 'center' as const,
 
-			backgroundColor: theme.colors.neutral.bg + 'E6',
+			backgroundColor: theme.colors.neutral.bg + 'E6'
 		},
 
 		ring:

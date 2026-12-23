@@ -25,10 +25,10 @@ const typography =
 	bodyLarge:		 { fontFamily: fonts.regular, fontSize: 18, fontWeight: fontWeights.regular },
 	bodyText:		 { fontFamily: fonts.regular, fontSize: 16, fontWeight: fontWeights.regular },
 	bodySmall:		 { fontFamily: fonts.regular, fontSize: 14, fontWeight: fontWeights.regular },
-	buttonText:		 { fontFamily: fonts.medium, fontSize: 18, fontWeight: fontWeights.medium },
-	smallButtonText: { fontFamily: fonts.medium, fontSize: 16, fontWeight: fontWeights.medium },
-	inputLabel:		 { fontFamily: fonts.medium, fontSize: 16, fontWeight: fontWeights.medium },
-	secondaryLabel:	 { fontFamily: fonts.medium, fontSize: 14, fontWeight: fontWeights.medium },
+	buttonText:		 { fontFamily: fonts.medium, fontSize: 16, fontWeight: fontWeights.medium },
+	smallButtonText: { fontFamily: fonts.medium, fontSize: 14, fontWeight: fontWeights.medium },
+	inputLabel:		 { fontFamily: fonts.medium, fontSize: 14, fontWeight: fontWeights.medium },
+	secondaryLabel:	 { fontFamily: fonts.medium, fontSize: 12, fontWeight: fontWeights.medium },
 } as const;
 
 
@@ -57,13 +57,21 @@ const lightTheme: AppTheme =
 
 		feedback:
 		{
-			success: palette.lightSuccess,
-			error: palette.lightError,
-			warning: palette.lightWarning,
-			info: palette.lightInfo,
-			successText: palette.lightSuccessText,
-			warningText: palette.lightWarningText,
-			errorText: palette.lightErrorText
+			color:
+			{
+				success: palette.lightSuccess,
+				error: palette.lightError,
+				warning: palette.lightWarning,
+				info: palette.lightInfo
+			},
+			
+			bg:
+			{
+				success: palette.lightBgSuccess,
+				error: palette.lightBgError,
+				warning: palette.lightBgWarning,
+				info: palette.lightBgInfo
+			}
 		},
 
 		white: palette.white,
@@ -96,6 +104,7 @@ const lightTheme: AppTheme =
 		...typography,
 	},
 
+	fontWeights,
 	spacing,
 	radii,
 	opacity,

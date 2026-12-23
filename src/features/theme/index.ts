@@ -41,6 +41,10 @@ export type { ThemeContextValue, ThemeProviderProps } from './providers/ThemePro
 
 
 
+export { default as hexWithOpacity } from './utils/hexWithOpacity';
+export { default as hexSaturate } from './utils/hexSaturate'
+
+
 export { useTheme } from './hooks/useTheme';
 export { useThemedStyles } from './hooks/useThemedStyles';
 

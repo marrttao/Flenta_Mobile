@@ -1,12 +1,96 @@
 import type { ReactNode } from 'react';
+import type { AppTheme } from '@/features/theme';
 
+import { hexWithOpacity, zIndex } from '@/features/theme';
+
+import { useThemedStyles } from '@/features/theme';
 import { useTranslation } from '../../../../../features/localization';
 
-import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, Text, View } from 'react-native';
+import { AnimatedIcon } from '@/components/AnimatedIcon';
+
+import XIcon from '@/assets/icons/x.svg';
 
 
+const createStyles = (theme: AppTheme) =>
+(
+    {
+		backdrop:
+		{
+			padding: theme.spacing.lg,
 
-type ModalSize = 'small' | 'medium' | 'large';
+			alignItems: 'center',
+			justifyContent: 'center',
+			flex: 1,
+
+			backgroundColor: hexWithOpacity(theme.colors.black, 0.7)
+		},
+
+		dialog:
+		{
+			width: '100%',
+			maxHeight: '85%',
+
+			padding: theme.spacing.xxl,
+			
+			display: 'flex',
+			gap: theme.spacing.xxl,
+
+			backgroundColor: theme.scheme === 'dark' ? theme.colors.brand.deepIris : theme.colors.neutral.base,
+			
+			borderWidth: 1,
+			borderColor: theme.colors.action.primary,
+			borderRadius: theme.radii.sm,
+			
+			overflow: 'hidden',
+			zIndex: theme.zIndex.modal
+		},
+
+		closeButtonView:
+		{
+			alignItems: 'flex-end'
+		},
+		closeButton:
+		{
+			height: theme.iconSizes.xs + (theme.iconSizes.xs / 3),
+			width: theme.iconSizes.xs + (theme.iconSizes.xs / 3),
+
+			color: theme.colors.neutral.secondary
+		},
+
+		body:
+		{
+			alignItems: 'center',
+			gap: theme.spacing.md,
+
+			color: theme.colors.neutral.secondary,
+
+			...theme.typography.bodySmall
+		},
+		title:
+		{
+			color: theme.colors.neutral.primary,
+
+			...theme.typography.h3
+		},
+
+		overlay:
+		{
+			position: 'absolute',
+			top: 0,
+			right: 0,
+			bottom: 0,
+			left: 0,
+
+			alignItems: 'center',
+			justifyContent: 'center',
+
+			backgroundColor: hexWithOpacity(theme.colors.black, 0.6)
+		}
+	}
+);
+
+
 
 interface BasicModalProps
 {
@@ -16,146 +100,45 @@ interface BasicModalProps
 	closeOnEscapeClick?: boolean;
 	showCloseButton?: boolean;
 	
-	size?: ModalSize;
 	title?: string;
 	children?: ReactNode;
 	footer?: ReactNode;
+	overlay?: ReactNode;
 	
 	onClose?: () => void;
 }
 
 
 
-const sizeStyles = StyleSheet.create
-(
-	{
-		small: { maxWidth: 360 },
-		medium: { maxWidth: 520 },
-		large: { maxWidth: 760 },
-	}
-);
-
-const styles = StyleSheet.create
-(
-	{
-		backdrop:
-		{
-			padding: 16,
-
-			flex: 1,
-			alignItems: 'center',
-			justifyContent: 'center',
-
-			backgroundColor: 'rgba(0,0,0,0.7)'
-		},
-
-		dialog:
-		{
-			width: '100%',
-			maxHeight: '85%',
-
-			backgroundColor: '#ffffff',
-			
-			borderRadius: 16,
-			
-			overflow: 'hidden'
-		},
-
-		header:
-		{
-			paddingHorizontal: 20,
-			paddingVertical: 16,
-
-			flexDirection: 'row',
-			alignItems: 'center',
-			justifyContent: 'space-between',
-			gap: 12,
-			
-			borderBottomWidth: 1,
-			borderBottomColor: '#e5e7eb'
-		},
-
-		title:
-		{
-			flex: 1,
-		
-			fontSize: 18,
-			fontWeight: '600',
-			color: '#132744'
-		},
-		
-		close_button:
-		{
-			width: 32,
-			height: 32,
-		
-			alignItems: 'center',
-			justifyContent: 'center',
-		
-			borderRadius: 8,
-		
-			backgroundColor: '#f3f4f6'
-		},
-
-		close_x:
-		{
-			color: '#6b7280',
-
-			fontSize: 20,
-			lineHeight: 20
-		},
-
-		body:
-		{
-			padding: 20,
-			gap: 12
-		},
-		
-		footer:
-		{
-			paddingHorizontal: 20,
-			paddingVertical: 16,
-			
-			flexDirection: 'row',
-			justifyContent: 'flex-end',
-			gap: 8,
-			
-			borderTopWidth: 1,
-			borderTopColor: '#e5e7eb'
-		}
-	}
-);
-
-
-
-function BasicModal({ isOpen, closeOnBackdropClick = true, closeOnEscapeClick = true, showCloseButton = true, size = 'medium', title, children, footer, onClose }: BasicModalProps)
+function BasicModal({ isOpen, closeOnBackdropClick = true, closeOnEscapeClick = true, showCloseButton = true, title, children, footer, overlay, onClose }: BasicModalProps)
 {
 	const { translate } = useTranslation();
+
+	// @ts-expect-error
+	const styles = useThemedStyles(createStyles);
 	const requestClose = closeOnEscapeClick ? onClose : undefined;
 
 	return (
 		<Modal visible={isOpen} transparent animationType="fade" onRequestClose={requestClose}>
 			<Pressable style={styles.backdrop} onPress={closeOnBackdropClick ? onClose : undefined}>
-				<Pressable style={[styles.dialog, sizeStyles[size]]} onPress={() => {}}>
+				<Pressable style={styles.dialog} onPress={() => {}}>
 					{
-						(title || showCloseButton) &&
+						showCloseButton &&
 						(
-							<View style={styles.header}>
-								{title ? <Text style={styles.title}>{title}</Text> : <View style={{ flex: 1 }}/>}
-								{
-									showCloseButton &&
-									(
-										<Pressable accessibilityRole="button" accessibilityLabel={translate('common.close')} onPress={onClose} style={styles.close_button} hitSlop={8}>
-											<Text style={styles.close_x}>×</Text>
-										</Pressable>
-									)
-								}
-							</View>
+							<AnimatedIcon onPress={onClose} style={styles.closeButtonView} hitSlop={8} accessibilityLabel={translate('common.close')}>
+								<XIcon style={styles.closeButton}/>
+							</AnimatedIcon>
 						)
 					}
+					
+					<View style={styles.body}>
+						{title && <Text style={styles.title}>{title}</Text>}
+						<View>{children}</View>
+					</View>
 
-					<View style={styles.body}>{children}</View>
-					{footer ? <View style={styles.footer}>{footer}</View> : null}
+					{footer && <View>{footer}</View>}
+					
+					{overlay && <View style={styles.overlay}>{overlay}</View>}
 				</Pressable>
 			</Pressable>
 		</Modal>
@@ -164,6 +147,6 @@ function BasicModal({ isOpen, closeOnBackdropClick = true, closeOnEscapeClick = 
 
 
 
-export type { ModalSize, BasicModalProps };
+export type { BasicModalProps };
 
 export { BasicModal };

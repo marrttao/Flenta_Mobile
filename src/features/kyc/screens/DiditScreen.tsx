@@ -82,8 +82,6 @@ function DiditSessionPage()
     const auth = useAuth();
     const kyc = useKyc();
 
-    if (!auth.user) { return <Redirect href="/auth/log-in"/>; }
-
     const [phase, setPhase] = useState<Phase>('opening');
     const [error, setError] = useState('');
     const hasStartedRef = useRef(false);
@@ -92,6 +90,8 @@ function DiditSessionPage()
     (
         async () =>
         {
+            if (!auth.user) { return; }
+
             setPhase('opening');
             setError('');
 
@@ -121,12 +121,15 @@ function DiditSessionPage()
     (
         () =>
         {
+            if (!auth.user) { return; }
             if (hasStartedRef.current) { return; }
             hasStartedRef.current = true;
             void start();
         },
         [start]
     );
+
+    if (!auth.user) { return <Redirect href="/auth/log-in"/>; }
 
     return (
         <Page title={translate('kyc.didit.title')} non_scrollable>

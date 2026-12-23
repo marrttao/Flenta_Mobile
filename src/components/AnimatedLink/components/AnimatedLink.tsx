@@ -1,7 +1,7 @@
 import type { StyleProp, ViewStyle } from 'react-native';
 import type { ReactNode } from 'react';
 
-import { useMemo, useCallback, useRef } from 'react';
+import { useMemo, useCallback, useState } from 'react';
 
 import { Animated, Easing, Pressable } from 'react-native';
 
@@ -21,8 +21,8 @@ interface AnimatedLinkProps
 
 function AnimatedLink({ isScaling = false, style, children, onPress }: AnimatedLinkProps)
 {
-	const hover = useRef(new Animated.Value(0)).current;
-	const press = useRef(new Animated.Value(0)).current;
+	const [hover] = useState(() => new Animated.Value(0));
+	const [press] = useState(() => new Animated.Value(0));
 
 	const animate = useCallback
 	(

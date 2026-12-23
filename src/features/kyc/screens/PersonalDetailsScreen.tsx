@@ -5,7 +5,7 @@ import { kycApi } from '../api/kycApi';
 import type { AppTheme } from "@/features/theme";
 import type { FieldBlurToast } from "@/components/ui";
 
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback } from "react";
 import { useSignUpDraft } from '@/features/auth';
 import { useThemedStyles } from "@/features/theme";
 import { useTranslation, useFormatters } from "@/features/localization";
@@ -59,6 +59,7 @@ function validateIdCardNumber(value: string, translate: (key: string) => string)
     if (!/^\d{9}$/.test(trimmed)) { return translate('kyc.personal_details.errors.number.id_card'); }
     return null;
 }
+
 function validatePassportNumber(value: string, translate: (key: string) => string): string | null
 {
     const trimmed = value.trim();
@@ -168,7 +169,7 @@ function PersonalDetailsScreen()
     const action = useAction();
     const auth = useAuth();
     const kyc = useKyc();
-    
+
     const styles = useThemedStyles(createStyles);
 
     const [fullName, setFullName] = useState('');
@@ -181,21 +182,18 @@ function PersonalDetailsScreen()
 
     const idCardLabel = translate(DocumentType.ID_CARD);
     const passportLabel = translate(DocumentType.PASSPORT);
-    
+
     const [showDatePicker, setShowDatePicker] = useState(false);
 
 
 
-    useEffect
-    (
-        () =>
-        {
-            if (!draftLoaded) { return; }
-            if (draft.fullName) { setFullName(draft.fullName); }
-            if (draft.taxNumber) { setTaxNumber(draft.taxNumber); }
-        },
-        [draftLoaded, draft]
-    );
+    const [hydrated, setHydrated] = useState(false);
+    if (draftLoaded && !hydrated)
+    {
+        setHydrated(true);
+        if (draft.fullName) { setFullName(draft.fullName); }
+        if (draft.taxNumber) { setTaxNumber(draft.taxNumber); }
+    }
 
 
 
@@ -324,11 +322,51 @@ function PersonalDetailsScreen()
 
 
 
+    const isFormValid =
+        fullName.trim().length > 0 && !validateFullNameValue(fullName, translate)
+        && taxNumber.trim().length > 0 && isValidTax(taxNumber)
+        && documentNumber.trim().length > 0 && !validateDocumentNumber(documentNumber)
+        && dateOfIssue !== null && !validateDateOfIssueValue(dateOfIssue, translate)
+        && issuingAuthority.trim().length > 0 && !validateIssuingAuthority(issuingAuthority);
+
+    const handleContinue = useCallback
+    (
+        () =>
+        {
+            if (!auth.user) { return; }
+            if (!dateOfIssue || !isFormValid) { return; }
+
+            void action.run
+            (
+                async () =>
+                {
+                    await kycApi.savePersonalDetails
+                    (
+                        auth.request,
+                        {
+                            fullName: fullName.trim(),
+                            taxNumber: taxNumber.trim(),
+                            documentType: documentType === DocumentType.ID_CARD ? 'id_card' : 'passport',
+                            documentNumber: documentNumber.trim(),
+                            dateOfIssue: dateOfIssue.toISOString().slice(0, 10),
+                            issuingAuthority: issuingAuthority.trim(),
+                        }
+                    );
+
+                    router.replace('/kyc/didit');
+                }
+            );
+        },
+        [action, auth.user, auth.request, dateOfIssue, documentNumber, documentType, fullName, isFormValid, issuingAuthority, taxNumber]
+    );
+
+
+
     if (!auth.user) { return <Redirect href="/auth/log-in"/>; }
-    if (kyc.status?.status !== 'NotStarted' && kyc.status?.status !== 'Expired' && kyc.status?.status !== 'Rejected' ) { return <Redirect href='/kyc/status'/>; }
+    if (kyc.status?.status !== 'NotStarted' && kyc.status?.status !== 'Expired' && kyc.status?.status !== 'Rejected') { return <Redirect href='/kyc/status'/>; }
 
 
-    
+
     const documentLabel = translate
     (
         documentType === DocumentType.ID_CARD
@@ -352,44 +390,9 @@ function PersonalDetailsScreen()
         documentType === DocumentType.ID_CARD
             ? 'kyc.personal_details.fields.issuing_authority.placeholder.id'
             : 'kyc.personal_details.fields.issuing_authority.placeholder.passport'
-    )
-
-    const isFormValid =
-        fullName.trim().length > 0 && !validateFullNameValue(fullName, translate)
-        && taxNumber.trim().length > 0 && isValidTax(taxNumber)
-        && documentNumber.trim().length > 0 && !validateDocumentNumber(documentNumber)
-        && dateOfIssue !== null && !validateDateOfIssueValue(dateOfIssue, translate)
-        && issuingAuthority.trim().length > 0 && !validateIssuingAuthority(issuingAuthority);
-
-    const handleContinue = useCallback
-    (
-        () =>
-        {
-            if (!dateOfIssue || !isFormValid) { return; }
-            
-            void action.run
-            (
-                async () =>
-                {
-                    await kycApi.savePersonalDetails
-                    (
-                        auth.request,
-                        {
-                            fullName: fullName.trim(),
-                            taxNumber: taxNumber.trim(),
-                            documentType: documentType === DocumentType.ID_CARD ? 'id_card' : 'passport',
-                            documentNumber: documentNumber.trim(),
-                            dateOfIssue: dateOfIssue.toISOString().slice(0, 10),
-                            issuingAuthority: issuingAuthority.trim(),
-                        }
-                    );
-
-                    router.replace('/kyc/didit');
-                }
-            );
-        },
-        [action, auth.request, dateOfIssue, documentNumber, documentType, fullName, isFormValid, issuingAuthority, kyc, taxNumber, translate]
     );
+
+
 
     return (
         <Page title="personal_details">
@@ -492,14 +495,14 @@ function PersonalDetailsScreen()
 
                 <Button
                     title={translate('common.continue')}
-                    
+
                     icon
 
                     disabled={!isFormValid || action.busy}
 
                     onPress={handleContinue}
                 />
-                
+
                 {action.busy && <Loader overlay/>}
             </View>
         </Page>

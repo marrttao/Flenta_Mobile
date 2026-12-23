@@ -1,7 +1,7 @@
 import type { StyleProp, ViewStyle } from 'react-native';
 import type { ReactNode } from 'react';
 
-import { useCallback, useRef } from 'react';
+import { useCallback, useState } from 'react';
 import { useTheme } from '@/features/theme';
 
 import { Animated, Easing, Pressable } from 'react-native';
@@ -25,7 +25,7 @@ function AnimatedIcon({ style, children, onPress, hitSlop = 8, accessibilityLabe
 {
 	const { theme } = useTheme();
 
-	const opacity = useRef(new Animated.Value(theme.opacity.muted)).current;
+	const [opacity] = useState(() => new Animated.Value(theme.opacity.muted));
 
 	const animate = useCallback
 	(

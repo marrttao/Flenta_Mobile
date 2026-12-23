@@ -3,7 +3,7 @@ import type { SvgProps } from 'react-native-svg';
 import type { TextInputProps } from 'react-native';
 import type { AppTheme } from '@/features/theme/types';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTheme } from '@/features/theme/hooks/useTheme';
 import { useThemedStyles } from '@/features/theme/hooks/useThemedStyles';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
@@ -148,8 +148,12 @@ function Field
 	
 	const [isFocused, setIsFocused] = useState(false);
 
-	const placeholderAnimation = useRef(new Animated.Value(placeholder && !stringValue ? 1 : 0)).current;
-	const placeholderShift = placeholderAnimation.interpolate({ inputRange: [0, 1], outputRange: [4, 0] });
+	const [placeholderAnimation] = useState(() => new Animated.Value(placeholder && !stringValue ? 1 : 0));
+	const placeholderShift = useMemo
+	(
+		() => placeholderAnimation.interpolate({ inputRange: [0, 1], outputRange: [4, 0] }),
+		[placeholderAnimation]
+	);
 
 	const shouldShowPlaceholder = !!placeholder && !stringValue && !isFocused;
 

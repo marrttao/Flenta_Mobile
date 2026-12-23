@@ -60,64 +60,70 @@ interface MessageProps
 
 function Message({ error, text }: MessageProps)
 {
-	// @ts-expect-error
-	const styles = useThemedStyles(createStyles);
-	
-	const { theme } = useTheme();
+    // @ts-expect-error
+    const styles = useThemedStyles(createStyles);
+    const { theme } = useTheme();
 
-	const [content, setContent] = useState<{ error?: string; text?: string } | null>(() => error ? { error } : text ? { text } : null);
-	
-	const opacity = useRef(new Animated.Value(content ? 1 : 0)).current;
-	const translateY = useRef(new Animated.Value(content ? 0 : -10)).current;
+    const hasContent = !!(error || text);
+    const [content, setContent] = useState<{ error?: string; text?: string } | null>(() => error ? { error } : text ? { text } : null);
+    const [prevHasContent, setPrevHasContent] = useState(hasContent);
 
-	useEffect
-	(
-		() =>
-		{
-			if (error || text)
-			{
-				LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-				setContent({ error, text });
+    if (hasContent !== prevHasContent)
+    {
+        setPrevHasContent(hasContent);
+        if (hasContent) { setContent({ error, text }); }
+    }
 
-				Animated.parallel
-				(
-					[
-						Animated.timing(opacity, { toValue: 1, duration: 200, useNativeDriver: true }),
-						Animated.timing(translateY, { toValue: 0, duration: 200, useNativeDriver: true })
-					]
-				).start();
-			}
-			else if (content)
-			{
-				Animated.parallel
-				(
-					[
-						Animated.timing(opacity, { toValue: 0, duration: 200, useNativeDriver: true }),
-						Animated.timing(translateY, { toValue: -10, duration: 200, useNativeDriver: true })
-					]
-				).start
-				(
-					({ finished }) =>
-					{
-						if (finished)
-						{
-							LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-							setContent(null);
-						}
-					}
-				);
-			}
-		},
-		[error, text] 
-	);
+    const [opacity] = useState(() => new Animated.Value(content ? 1 : 0));
+    const [translateY] = useState(() => new Animated.Value(content ? 0 : -10));
 
-	if (!content) { return null; }
+    useEffect
+    (
+        () =>
+        {
+            if (hasContent)
+            {
+                LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
 
-	return (
-		<Animated.View style={[styles.base, content.error ? styles.error : styles.success, { opacity, transform: [{ translateY }] }]}>
-			<Text accessibilityRole={content.error ? 'alert' : undefined} style={[styles.text, { color: theme.colors.feedback.color.error }]}>{content.error || content.text}</Text>
-		</Animated.View>
-	);
+                Animated.parallel
+                (
+                    [
+                        Animated.timing(opacity, { toValue: 1, duration: 200, useNativeDriver: true }),
+                        Animated.timing(translateY, { toValue: 0, duration: 200, useNativeDriver: true })
+                    ]
+                ).start();
+            }
+            else if (content)
+            {
+                Animated.parallel
+                (
+                    [
+                        Animated.timing(opacity, { toValue: 0, duration: 200, useNativeDriver: true }),
+                        Animated.timing(translateY, { toValue: -10, duration: 200, useNativeDriver: true })
+                    ]
+                ).start
+                (
+                    ({ finished }) =>
+                    {
+                        if (finished)
+                        {
+                            LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+                            setContent(null);
+                        }
+                    }
+                );
+            }
+        },
+        [hasContent, content, opacity, translateY]
+    );
+
+    if (!content) { return null; }
+
+    return (
+        <Animated.View style={[styles.base, content.error ? styles.error : styles.success, { opacity, transform: [{ translateY }] }]}>
+            <Text accessibilityRole={content.error ? 'alert' : undefined} style={[styles.text, { color: theme.colors.feedback.color.error }]}>{content.error || content.text}</Text>
+        </Animated.View>
+    );
 }
 
 

@@ -9,7 +9,7 @@ import { useTheme, useThemedStyles } from '@/features/theme';
 
 import type { ToastItemData } from '../providers/ToastProvider';
 
-import { Animated, Easing, Pressable, Text, View, useAnimatedValue, PanResponder } from 'react-native';
+import { Animated, Easing, Pressable, Text, View, PanResponder } from 'react-native';
 
 import XIcon from '@/assets/icons/x.svg';
 import CheckIcon from '@/assets/icons/check.svg';
@@ -157,12 +157,12 @@ function ToastItem({ toast, removeToast }: ToastItemProps)
 	const styles = useThemedStyles(createStyles);
 	
 	const [exiting, setExiting] = useState(false);
-	const opacity = useAnimatedValue(0);
-	const translateX = useAnimatedValue(20);
-
-
-
-	const panX = useAnimatedValue(0);
+	const [opacity] = useState(() => new Animated.Value(0));
+	const [translateX] = useState(() => new Animated.Value(20));
+	
+	
+	
+	const [panX] = useState(() => new Animated.Value(0));
 
 	const dragOpacity = useMemo
 	(

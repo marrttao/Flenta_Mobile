@@ -7,7 +7,7 @@ import { isValidEmail } from '@/components/ui';
 import { isValidPhone } from '@/components/ui/';
 import { isValidTax } from '@/components/ui/';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 import { useTranslation, useFormatters } from '@/features/localization';
 import { useTheme, useThemedStyles } from '@/features/theme';
 import { useSignUpDraft } from '../../hooks/useSignUpDraft';
@@ -231,23 +231,18 @@ function SignUpScreen()
 	const isKycVerified = kyc.status?.status === 'Verified';
 	// const isKycVerified = true;
 
+	
 
-		
-	useEffect
-	(
-		() =>
-		{
-			if (isLoaded)
-			{
-				setFullName(draft.fullName);
-				setDateOfBirth(parseDate(draft.dateOfBirth));
-				setPhone(draft.phone);
-				setEmail(draft.email);
-				setTaxNumber(draft.taxNumber);
-			}
-		},
-		[isLoaded, draft]
-	);
+	const [hydrated, setHydrated] = useState(false);
+		if (isLoaded && !hydrated)
+	{
+		setHydrated(true);
+		setFullName(draft.fullName);
+		setDateOfBirth(parseDate(draft.dateOfBirth));
+		setPhone(draft.phone);
+		setEmail(draft.email);
+		setTaxNumber(draft.taxNumber);
+}
 	
 
 
@@ -276,21 +271,25 @@ function SignUpScreen()
 
 
 
-	const handleSave = async () =>
-	{
-		setIsPending(true);
-		await saveDraft
-		(
-			{
-				fullName,
-				dateOfBirth: dateOfBirth ? dateOfBirth.toISOString() : null,
-				phone,
-				email,
-				taxNumber,
-			}
-		);
-		setIsPending(false);
-	};
+	const handleSave = useCallback
+	(
+		async () =>
+		{
+			setIsPending(true);
+			await saveDraft
+			(
+				{
+					fullName,
+					dateOfBirth: dateOfBirth ? dateOfBirth.toISOString() : null,
+					phone,
+					email,
+					taxNumber,
+				}
+			);
+			setIsPending(false);
+		},
+		[saveDraft, fullName, dateOfBirth, phone, email, taxNumber]
+	);
 	const handleBeforeKyc = useCallback
 	(
 		async () =>
@@ -316,7 +315,7 @@ function SignUpScreen()
 			);
 			setIsPending(false);
 		},
-		[auth, dateOfBirth, email, fullName, password, phone, taxNumber, translate]
+		[auth, dateOfBirth, email, fullName, handleSave, password, phone, taxNumber, translate]
 	);
 
 

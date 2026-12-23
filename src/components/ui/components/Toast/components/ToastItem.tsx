@@ -1,3 +1,5 @@
+/* eslint-disable react-hooks/refs -- ToastItem's refs (dismissed/removeToast/toastId) are read only in PanResponder gesture handlers; the rule can't prove this and false-positives */
+
 import type { ComponentType } from 'react';
 import type { SvgProps } from 'react-native-svg';
 import type { AppTheme } from '@/features/theme';
@@ -208,7 +210,7 @@ function ToastItem({ toast, removeToast }: ToastItemProps)
 	const panResponder = useMemo
 	(
 		() =>
-		PanResponder.create
+			PanResponder.create
 		(
 			{
 				onStartShouldSetPanResponder: () => false,
@@ -256,7 +258,6 @@ function ToastItem({ toast, removeToast }: ToastItemProps)
 		),
 		[panX, opacity, dismiss, snapBack]
 	);
-
 
 
 	useEffect

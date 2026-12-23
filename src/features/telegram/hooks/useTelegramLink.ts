@@ -65,12 +65,21 @@ function useTelegramLink(): UseTelegramLinkResult
         [auth.user, auth.request, translate]
     );
 
+    const isSignedIn = !!auth.user;
+    const [prevSignedIn, setPrevSignedIn] = useState(isSignedIn);
+
+    if (isSignedIn !== prevSignedIn)
+    {
+        setPrevSignedIn(isSignedIn);
+        if (!isSignedIn) { setStatus(null); }
+    }
+
     useEffect
     (
         () =>
         {
             canceledRef.current = false;
-            if (!auth.user) { setStatus(null); return; }
+            if (!auth.user) { return; }
             void refresh();
         },
         [auth.user, refresh]

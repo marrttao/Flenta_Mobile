@@ -114,7 +114,7 @@ function CardSettingsScreen()
 				message={translate('cardSettings.blockText')}
 				confirmText={translate('cardSettings.block')}
 				cancelText={translate('common.cancel')}
-				variant="danger"
+				type="warning"
 				loading={action.busy}
 				onClose={() => setConfirmBlock(false)}
 				onConfirm={block}

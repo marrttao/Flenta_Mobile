@@ -52,9 +52,8 @@
 //   return { busy, error, message, setMessage, run };
 // }
 
-export function Message({ error, text }: { error?: string; text?: string }) {
-  return <>{error}</>;
-}
+import { Text } from 'react-native';
+export function Message({ error, text }: { error?: string; text?: string }) { return <Text>{error}</Text>; }
 
 
 export type { PageProps } from './components/Page';
@@ -106,5 +105,22 @@ export type { ToastType, ToastOptions, ToastItemData, ToastContextValue } from '
 export { useToast } from './components/Toast';
 export { ToastProvider } from './components/Toast';
 
+export { Screen } from './components/Screen/components/Screen';
+export type { ScreenProps } from './components/Screen/components/Screen';
+
+export { SettingRow } from './components/SettingRow/components/SettingRow';
+export type { SettingRowProps } from './components/SettingRow/components/SettingRow';
+
+export { Segmented } from './components/Segmented/components/Segmented';
+export type { SegmentedProps, SegmentedOption } from './components/Segmented/components/Segmented';
+
+export { Icon } from './components/Icon/components/Icon';
+export type { IconName, IconProps } from './components/Icon/components/Icon';
+
+export { SectionHeader } from './components/SectionHeader/components/SectionHeader';
+export type { SectionHeaderProps } from './components/SectionHeader/components/SectionHeader';
+
+export { BottomNav } from './components/BottomNav/components/BottomNav';
+ 
 // @deprecated - legacy hardcoded StyleSheet, kept for backward compatibility only.
 export { styles } from './components/legacy/styles';

@@ -80,6 +80,7 @@ function useTelegramLink(): UseTelegramLinkResult
         {
             canceledRef.current = false;
             if (!auth.user) { return; }
+            // eslint-disable-next-line react-hooks/set-state-in-effect
             void refresh();
         },
         [auth.user, refresh]

@@ -165,10 +165,11 @@ function AnalyticsScreen()
 	const active = current ? current.income + current.expenses + current.fees > 0 : false;
 
 	const rows = current
-		? [
-			{ label: translate('analytics.income'), value: current.income, color: theme.colors.feedback.successText },
+		?
+		[
+			{ label: translate('analytics.income'), value: current.income, color: theme.colors.feedback.color.success },
 			{ label: translate('analytics.expenses'), value: current.expenses, color: theme.colors.action.link },
-			{ label: translate('analytics.fees'), value: current.fees, color: theme.colors.feedback.warningText },
+			{ label: translate('analytics.fees'), value: current.fees, color: theme.colors.feedback.color.warning },
 		]
 		: [];
 

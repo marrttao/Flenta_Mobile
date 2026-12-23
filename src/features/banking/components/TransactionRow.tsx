@@ -73,7 +73,7 @@ const createStyles = (theme: AppTheme) =>
 		},
 		amount_income:
 		{
-			color: theme.colors.feedback.successText,
+			color: theme.colors.feedback.color.success,
 		},
 
 		pill:
@@ -116,9 +116,9 @@ function TransactionRow({ transaction, accounts }: TransactionRowProps)
 	const sign = direction === 'income' ? '+' : direction === 'expense' ? '−' : '';
 
 	const pill =
-		transaction.status === 'Completed' ? { background: theme.colors.feedback.success, color: theme.colors.feedback.successText }
-		: transaction.status === 'Pending' ? { background: theme.colors.feedback.warning, color: theme.colors.feedback.warningText }
-		: { background: theme.colors.feedback.error, color: theme.colors.feedback.errorText };
+		transaction.status === 'Completed' ? { background: theme.colors.feedback.bg.success, color: theme.colors.feedback.color.success }
+		: transaction.status === 'Pending' ? { background: theme.colors.feedback.bg.warning, color: theme.colors.feedback.color.warning }
+		: { background: theme.colors.feedback.bg.error, color: theme.colors.feedback.color.error };
 
 	return (
 		<View style={styles.row}>

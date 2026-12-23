@@ -25,15 +25,13 @@ function HeaderWithBackTest()
 				<Text>With help</Text>
 				<HeaderWithBack
 					textForBackButton="Back"
-					helpIconVisible
-				
-                    onBackPress={() => setLastAction('back')}
-					onHelpPress={() => setLastAction('help')}
+					iconVisible
+					onBackPress={() => setLastAction('back')}
 				/>
 
 				<Text>With help, no handler</Text>
 
-				<HeaderWithBack textForBackButton="Back" helpIconVisible onBackPress={() => setLastAction('back')}/>
+				<HeaderWithBack textForBackButton="Back" iconVisible onBackPress={() => setLastAction('back')}/>
 			</Panel>
 		</Page>
 	);

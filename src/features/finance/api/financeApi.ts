@@ -2,7 +2,7 @@ import * as Crypto from 'expo-crypto';
 import type { AuthRequest } from '../../auth/types';
 import type { Transaction } from '../../banking/types';
 import { createIdempotentRequest } from '../../../api/idempotency';
-import type { Analytics, ExchangeQuote, Goal, GoalSettings, Rates, AnalyticsSummary } from '../types';
+import type { AnalyticsSummary, ExchangeQuote, Goal, GoalSettings, Rates } from '../types';
 
 export function createFinanceApi(request: AuthRequest) {
   const money = createIdempotentRequest(request, Crypto.randomUUID);

@@ -65,9 +65,17 @@ export function FinancePage() {
     </Panel>
     <Panel><Text style={styles.heading}>Аналітика</Text><Field label="Від (YYYY-MM-DD)" value={from} onChangeText={setFrom} /><Field label="До (YYYY-MM-DD)" value={through} onChangeText={setThrough} />
       <Button title="Показати період" secondary disabled={action.busy} onPress={() => void action.run(async () => { const start = parseDeadline(from); const end = parseDeadline(through); if (!start || !end || start > end) throw new Error('Вкажи правильний період.'); setPeriod({ from: start, through: end }); })} />
-      <Message error={analytics.error} />{analytics.pending && <Loader overlay/>}{analytics.data?.currencies.map((item) => <Text key={item.currency} style={styles.text}>
-        {item.currency}: баланс {item.availableBalance.toFixed(2)} · заощадження {item.savingsBalance.toFixed(2)} · надходження {item.income.toFixed(2)} · витрати {item.expenses.toFixed(2)} · комісії {item.fees.toFixed(2)} · кешбек {item.cashback.toFixed(2)}
-      </Text>)}
+      <Message error={analytics.error} />{analytics.pending && <Loader overlay/>}
+      {analytics.data && (
+        <>
+          <Text style={styles.text}>
+            {analytics.data.currency}: витрати {analytics.data.spending.total.toFixed(2)} · надходження {analytics.data.income.total.toFixed(2)}
+          </Text>
+          <Text style={styles.muted}>
+            Період: {analytics.data.from}–{analytics.data.through} (попередній: {analytics.data.previousFrom}–{analytics.data.previousThrough})
+          </Text>
+        </>
+      )}
     </Panel>
   </Page>;
 }

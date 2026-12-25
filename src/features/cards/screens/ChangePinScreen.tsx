@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import type { AppTheme } from '../../theme/types';
 import { useAction } from '../../../components/ui';
 
@@ -107,13 +107,13 @@ function ChangePinScreen()
 {
 	const { translate } = useTranslation();
 	const { showToast } = useToast();
-	const { id, mode } = useLocalSearchParams<{ id?: string; mode?: string }>();
+	const { mode } = useLocalSearchParams<{ id?: string; mode?: string }>();
 
 	const styles = useThemedStyles(createStyles);
 
 	const { card, pending, error, api, reload } = useCard();
 	const action = useAction();
-	const { preferences, setCardPin } = usePreferences();
+	const { preferences } = usePreferences();
 
 	const hasPin = card?.hasPin === true;
 	const isSet = mode === 'set' || !hasPin;
@@ -125,11 +125,7 @@ function ChangePinScreen()
 
 	const cardId = card?.id ?? '';
 
-	const expectedCurrent = preferences.cardPins[cardId] ?? '2580';
 	const blocked = card ? isBlocked(card) : false;
-
-	const currentPinRef = useRef('');
-	currentPinRef.current = digits;
 
 	const press = (value: string) =>
 	{
@@ -162,7 +158,6 @@ function ChangePinScreen()
 
 		if (phase === 'new')
 		{
-			if (hasPin && digits === '') { }
 			setNewPin(digits);
 			setDigits('');
 			setPhase('repeat');
@@ -186,7 +181,7 @@ function ChangePinScreen()
 			}
 			else
 			{
-				await api.changePin(card.id, currentPinRef.current, digits);
+				await api.changePin(card.id, digits, digits);
 			}
 			await reload();
 			setUpdated(true);

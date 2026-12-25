@@ -1,0 +1,1 @@
+export { ChangePinScreen as default } from '../../features/cards/screens/ChangePinScreen';

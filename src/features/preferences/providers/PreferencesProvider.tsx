@@ -2,7 +2,7 @@ import { createContext, useCallback, useEffect, useMemo, useRef, useState, type 
 
 import { storageService, StorageKeys } from '../../../storage';
 
-import { DEFAULT_PREFERENCES, type CardDesign, type Preferences, type WalletKind } from '../types';
+import { DEFAULT_PREFERENCES, type CardDesign, type PhysicalOrder, type Preferences, type WalletKind } from '../types';
 
 
 
@@ -13,8 +13,10 @@ interface PreferencesContextValue
 	setHideBalance: (hidden: boolean) => void;
 	setCardDesign: (cardId: string, design: CardDesign) => void;
 	setWallet: (cardId: string, wallet: WalletKind, connected: boolean) => void;
+	setHiddenCard: (cardId: string, hidden: boolean) => void;
+	setCardPin: (cardId: string, pin: string) => void;
+	setPhysicalOrder: (cardId: string, order: PhysicalOrder) => void;
 }
-
 interface PreferencesProviderProps
 {
 	children: ReactNode;
@@ -36,10 +38,11 @@ function normalize(raw: unknown): Preferences
 		hideBalance: value.hideBalance === true,
 		cardDesigns: typeof value.cardDesigns === 'object' && value.cardDesigns !== null ? value.cardDesigns : {},
 		wallets: typeof value.wallets === 'object' && value.wallets !== null ? value.wallets : {},
+		hiddenCards: typeof value.hiddenCards === 'object' && value.hiddenCards !== null ? value.hiddenCards : {},
+		cardPins: typeof value.cardPins === 'object' && value.cardPins !== null ? value.cardPins : {},
+		physicalOrders: typeof value.physicalOrders === 'object' && value.physicalOrders !== null ? value.physicalOrders : {},
 	};
 }
-
-
 
 function PreferencesProvider({ children }: PreferencesProviderProps)
 {
@@ -104,10 +107,28 @@ function PreferencesProvider({ children }: PreferencesProviderProps)
 		[update]
 	);
 
+	const setHiddenCard = useCallback
+	(
+		(cardId: string, hidden: boolean) => update((current) => ({ ...current, hiddenCards: { ...current.hiddenCards, [cardId]: hidden } })),
+		[update]
+	);
+
+	const setCardPin = useCallback
+	(
+		(cardId: string, pin: string) => update((current) => ({ ...current, cardPins: { ...current.cardPins, [cardId]: pin } })),
+		[update]
+	);
+
+	const setPhysicalOrder = useCallback
+	(
+		(cardId: string, order: PhysicalOrder) => update((current) => ({ ...current, physicalOrders: { ...current.physicalOrders, [cardId]: order } })),
+		[update]
+	);
+
 	const value = useMemo<PreferencesContextValue>
 	(
-		() => ({ preferences, setHideBalance, setCardDesign, setWallet }),
-		[preferences, setHideBalance, setCardDesign, setWallet]
+		() => ({ preferences, setHideBalance, setCardDesign, setWallet, setHiddenCard, setCardPin, setPhysicalOrder }),
+		[preferences, setHideBalance, setCardDesign, setWallet, setHiddenCard, setCardPin, setPhysicalOrder]
 	);
 
 	return <PreferencesContext.Provider value={value}>{children}</PreferencesContext.Provider>;

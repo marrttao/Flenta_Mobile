@@ -1,9 +1,10 @@
+import { useState } from 'react';
 import type { AppTheme } from '../../theme/types';
 
 import { router } from 'expo-router';
 import { Text, View } from 'react-native';
 
-import { Button, Loader, Message, Screen, useAction, useToast } from '../../../components/ui';
+import { Button, ConfirmModal, Loader, Message, Screen, useAction, useToast } from '../../../components/ui';
 
 import { useTranslation } from '../../localization';
 import { useThemedStyles } from '../../theme/hooks/useThemedStyles';
@@ -12,8 +13,6 @@ import { BankCard } from '../components/BankCard';
 import { CardCaption } from '../components/CardCaption';
 import { useCard } from '../hooks/useCard';
 import { lastDigits } from '../utils/card';
-
-
 
 const createStyles = (theme: AppTheme) =>
 (
@@ -41,8 +40,6 @@ const createStyles = (theme: AppTheme) =>
 	}
 );
 
-
-
 function CardBlockedScreen()
 {
 	const { translate } = useTranslation();
@@ -52,6 +49,7 @@ function CardBlockedScreen()
 	const action = useAction();
 
 	const { card, display, pending, error, api } = useCard();
+	const [confirmClose, setConfirmClose] = useState(false);
 
 	const unblock = () => void action.run
 	(
@@ -63,6 +61,20 @@ function CardBlockedScreen()
 
 			showToast({ type: 'success', title: translate('cardSettings.unblocked') });
 			router.replace({ pathname: '/card-settings', params: { id: card.id } });
+		}
+	);
+
+	const close = () => void action.run
+	(
+		async () =>
+		{
+			if (!card) { return; }
+
+			await api.changeCard(card.id, 'close');
+			setConfirmClose(false);
+
+			showToast({ type: 'success', title: translate('blocked.closed') });
+			router.replace('/cards');
 		}
 	);
 
@@ -83,12 +95,23 @@ function CardBlockedScreen()
 				<View style={styles.buttons}>
 					<Button title={translate('blocked.unblock')} disabled={action.busy || card.adminFrozen || card.status === 'Closed'} onPress={unblock}/>
 					<Button title={translate('blocked.settings')} secondary onPress={() => router.replace({ pathname: '/card-settings', params: { id: card.id } })}/>
+					<Button title={translate('blocked.close')} secondary disabled={action.busy || card.status === 'Closed'} onPress={() => setConfirmClose(true)}/>
 				</View>
 			)}
+
+			<ConfirmModal
+				isOpen={confirmClose}
+				title={translate('blocked.closeTitle')}
+				message={translate('blocked.closeText')}
+				type="warning"
+				confirmText={translate('blocked.closeConfirm')}
+				cancelText={translate('common.cancel')}
+				loading={action.busy}
+				onClose={() => setConfirmClose(false)}
+				onConfirm={close}
+			/>
 		</Screen>
 	);
 }
-
-
 
 export { CardBlockedScreen };

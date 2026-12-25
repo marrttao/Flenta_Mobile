@@ -81,12 +81,19 @@ const SECTION_OF: Record<string, string> =
 	'mobile-top-up': 'home',
 	banking: 'home',
 	finance: 'home',
+	
+	'change-pin': 'cards',
+	'order-card': 'cards',
 
 	'card-details': 'cards',
 	'card-settings': 'cards',
 	'card-design': 'cards',
 	'digital-wallets': 'cards',
 	'spending-limits': 'cards',
+
+	'transaction-filters': 'home',
+	'select-dates': 'home',
+	'transaction-details': 'home'
 };
 
 function BottomNav()

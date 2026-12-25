@@ -22,10 +22,19 @@ function transactionDirection(transaction: Transaction, accounts: readonly Accou
 	return transaction.kind === 'TopUp' || transaction.kind === 'Compensation' ? 'income' : 'expense';
 }
 
-function transactionIcon(kind: string): IconName
+function transactionIcon(kindOrCategory: string): IconName
 {
-	switch (kind)
+	switch (kindOrCategory)
 	{
+		case 'Groceries': return 'bag';
+		case 'Shopping': return 'wallet';
+		case 'Bills': return 'sliders';
+		case 'Transport': return 'truck';
+		case 'Entertainment': return 'music';
+		case 'Salary': return 'arrow-down-left';
+		case 'Transfer': return 'swap';
+		case 'Other': return 'card';
+
 		case 'TopUp': return 'arrow-down-left';
 		case 'InternalTransfer':
 		case 'IbanTransfer':

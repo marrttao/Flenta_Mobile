@@ -2,7 +2,7 @@ import * as Crypto from 'expo-crypto';
 import type { AuthRequest } from '../../auth/types';
 import type { Transaction } from '../../banking/types';
 import { createIdempotentRequest } from '../../../api/idempotency';
-import type { Analytics, ExchangeQuote, Goal, GoalSettings, Rates } from '../types';
+import type { Analytics, ExchangeQuote, Goal, GoalSettings, Rates, AnalyticsSummary } from '../types';
 
 export function createFinanceApi(request: AuthRequest) {
   const money = createIdempotentRequest(request, Crypto.randomUUID);
@@ -10,8 +10,14 @@ export function createFinanceApi(request: AuthRequest) {
     goals: () => request<Goal[]>('/api/goals'),
     rates: () => request<Rates>('/api/finance/rates'),
     cashback: () => request<{ percentage: number; transactions: Transaction[] }>('/api/finance/cashback'),
-    analytics: (from: string, through: string) =>
-      request<Analytics>(`/api/finance/analytics?from=${encodeURIComponent(from)}&through=${encodeURIComponent(through)}`),
+    analytics: (from: string, through: string, currency?: string) => {
+      const params = new URLSearchParams();
+      if (from) { params.set('from', from); }
+      if (through) { params.set('through', through); }
+      if (currency) { params.set('currency', currency); }
+      const query = params.toString();
+      return request<AnalyticsSummary>(`/api/finance/analytics${query ? `?${query}` : ''}`);
+    },
     createGoal: (body: { fundingAccountId: string; name: string; target: number; deadline: string | null }) =>
       request<Goal>('/api/goals', { method: 'POST', body }),
     updateGoal: (id: string, body: GoalSettings) =>
@@ -24,7 +30,7 @@ export function createFinanceApi(request: AuthRequest) {
       request<ExchangeQuote>('/api/finance/exchange-quotes', { method: 'POST', body: { sourceAccountId, destinationAccountId, amount } }),
     exchange: (quoteId: string) =>
       money<Transaction>('/api/finance/exchanges', { quoteId }),
-    purchase: (cardId: string, amount: number) =>
-      money<Transaction>('/api/finance/purchases', { cardId, amount }),
+    purchase: (cardId: string, amount: number, category?: string, merchant?: string, channel?: string) =>
+      money<Transaction>('/api/finance/purchases', { cardId, amount, category, merchant, channel }),
   };
 }

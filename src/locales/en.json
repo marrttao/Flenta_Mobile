@@ -826,6 +826,57 @@
 			"CardTransfer": "Card transfer",
 			"Compensation": "Compensation",
 			"CashWithdrawal": "Cash withdrawal"
+		},
+		"searchResults": "Search results",
+		"incomingTitle": "Incoming transactions",
+		"outgoingTitle": "Outgoing transactions",
+		"pendingTitle": "Pending transactions",
+		"dateRangeTitle": "Transactions · Date range",
+		"clear": "Clear search & filters",
+		"categories":
+		{
+			"Groceries": "Groceries",
+			"Shopping": "Shopping",
+			"Bills": "Bills",
+			"Transport": "Transport",
+			"Entertainment": "Entertainment",
+			"Salary": "Salary",
+			"Transfer": "Transfer",
+			"Other": "Other"
+		},
+		"filters":
+		{
+			"title": "Transaction filters",
+			"all": "All transactions",
+			"incoming": "Incoming only",
+			"outgoing": "Outgoing only",
+			"pending": "Pending payments",
+			"groceries": "Groceries · Completed",
+			"incomingChip": "Incoming · All statuses",
+			"outgoingChip": "Outgoing · All statuses",
+			"reportingPeriod": "Reporting period",
+			"clear": "Clear filters"
+		},
+		"dates":
+		{
+			"title": "Select dates",
+			"subtitle": "Choose a reporting period",
+			"from": "From",
+			"to": "To",
+			"presetHint": "Preset date range for this prototype.",
+			"apply": "Apply",
+			"full": "Full reporting period",
+			"invalidRange": "From date must be before to date."
+		},
+		"details":
+		{
+			"title": "Transaction details",
+			"paidWith": "Paid with",
+			"category": "Category",
+			"merchant": "Merchant",
+			"reference": "Reference",
+			"accountIban": "Account IBAN",
+			"back": "Back to transactions"
 		}
 	},
 
@@ -848,7 +899,19 @@
 		"closedStatus": "This card is closed.",
 		"add": "Add card",
 		"added": "Card issued",
-		"empty": "No cards yet"
+		"empty": "No cards yet",
+		"hide": "Hide card",
+		"hideHint": "Remove this card from the main list",
+		"hideTitle": "Hide this card?",
+		"hideText": "Visa •••• {last4} will disappear from the overview. Payments and subscriptions will continue.",
+		"hideConfirm": "Hide card",
+		"changePin": "Change PIN",
+		"changePinHint": "Update the 4-digit PIN for this card",
+		"orderPhysical": "Order physical card",
+		"orderPhysicalHint": "Delivery in 3–5 business days",
+		"hidden": "Hidden cards",
+		"hiddenHint": "Cards you removed from the main list",
+		"unhide": "Unhide"
 	},
 
 	"cardDetails":
@@ -913,7 +976,12 @@
 		"connected": "Connected",
 		"notConnected": "Not connected",
 		"connect": "Connect",
-		"disconnect": "Disconnect"
+		"disconnect": "Disconnect",
+		"appleDoneTitle": "Apple Pay preview complete",
+		"googleDoneTitle": "Google Pay preview complete",
+		"doneMessage": "Visa •••• {last4} is ready in this simulated wallet flow. No card was added to a real wallet.",
+		"done": "Done",
+		"backToCard": "Back to card"
 	},
 
 	"limits":
@@ -933,7 +1001,18 @@
 		"heading": "Payments are paused",
 		"text": "Online, in-store and wallet payments are blocked. Your money stays safe.",
 		"unblock": "Unblock card",
-		"settings": "Card settings"
+		"settings": "Card settings",
+		"caption": "VISA DEBIT · •••• {last4} · BLOCKED",
+		"unblockRow": "Unblock card",
+		"unblockRowHint": "Resume card payments",
+		"back": "Back to blocked card",
+		"settingsNote": "Spending limits and PIN changes are unavailable while this card is blocked. Unblock your card first.",
+		"unavailable": "This card is blocked. Unblock it to use this feature.",
+		"close": "Close card",
+		"closeTitle": "Close this card?",
+		"closeText": "Closing a card is permanent. You will not be able to use it again.",
+		"closeConfirm": "Close card",
+		"closed": "Card closed"
 	},
 
 	"analytics":
@@ -951,7 +1030,12 @@
 		"available": "Available balance",
 		"savingsBalance": "Savings",
 		"empty": "No activity for this period.",
-		"transactions": "Transactions"
+		"transactions": "Transactions",
+		"spending": "Spending",
+		"reportingPeriod": "Reporting period",
+		"totalSpent": "Total spent",
+		"totalReceived": "Total received",
+		"comparedWith": "compared with"
 	},
 
 	"notifications":
@@ -1113,5 +1197,49 @@
 		"done": "Transfer completed",
 		"noAccounts": "You have no accounts yet.",
 		"needTwo": "You need at least two accounts for a transfer between them."
+	},
+
+	"pin":
+	{
+		"title": "Change PIN",
+		"currentTitle": "Enter your current PIN",
+		"newTitle": "Choose your new PIN",
+		"repeatTitle": "Repeat your new PIN",
+		"currentLabel": "Current 4-digit PIN",
+		"newLabel": "New 4-digit PIN",
+		"repeatLabel": "Repeat new 4-digit PIN",
+		"setDescription": "Choose a 4-digit PIN for this card. Keep it private and never share it with anyone.",
+		"continue": "Continue",
+		"cancel": "Cancel",
+		"delete": "Delete",
+		"wrongCurrent": "Incorrect current PIN",
+		"sameAsCurrent": "New PIN must be different from the current PIN",
+		"mismatch": "PIN does not match. Try again.",
+		"updatedTitle": "PIN updated",
+		"updatedMessage": "Your PIN has been changed in this prototype. Keep it private and never share it with anyone.",
+		"done": "Done"
+	},
+
+	"orderCard":
+	{
+		"title": "Order physical card",
+		"subtitle": "Visa Debit · UAH",
+		"linked": "Linked to your existing balance · •••• {last4}",
+		"recipient": "Recipient",
+		"phone": "Phone number",
+		"address": "Delivery address",
+		"issuance": "Issuance: 0.00 ₴ · Delivery: 0.00 ₴",
+		"estimated": "Estimated delivery: 3–5 business days",
+		"review": "Review order",
+		"confirmTitle": "Confirm your order",
+		"addressPlaceholder": "Enter delivery address",
+		"confirmMessage": "Visa Debit · •••• {last4}\n{address}\nTotal: 0.00 ₴ · Delivery in 3–5 business days",
+		"confirm": "Confirm order",
+		"orderedTitle": "Your card is on its way",
+		"orderedMessage": "Visa Debit · Order {number}\nDelivery in 3–5 business days to Kyiv. Your virtual card stays active.",
+		"done": "Done",
+		"viewOrder": "View order",
+		"detailsTitle": "Order {number}",
+		"unavailable": "Ordering is unavailable while this card is blocked or closed."
 	}
 }

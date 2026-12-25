@@ -1,0 +1,1 @@
+export { OrderPhysicalCardScreen as default } from '../../features/cards/screens/OrderPhysicalCardScreen';

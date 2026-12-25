@@ -32,6 +32,14 @@ export function createBankingApi(request: AuthRequest) {
       request<TransferQuote>('/api/transactions/quote', { method: 'POST', body }),
     transfer: (byIban: boolean, body: Transfer & { destinationAccountId?: string; iban?: string }) =>
       operation<Transaction>(`/api/transactions/${byIban ? 'iban' : 'internal'}`, body),
+    setPin: (id: string, pin: string) =>
+      request<Card>(`/api/cards/${encodeURIComponent(id)}/pin`, { method: 'POST', body: { pin } }),
+    changePin: (id: string, currentPin: string, newPin: string) =>
+      request<Card>(`/api/cards/${encodeURIComponent(id)}/pin`, { method: 'PUT', body: { currentPin, newPin } }),
+    verifyPin: (id: string, pin: string) =>
+      request<boolean>(`/api/cards/${encodeURIComponent(id)}/pin/verify`, { method: 'POST', body: { pin } }),
+    transactions: (filter: { offset?: number; limit?: number; q?: string; from?: string; through?: string; kind?: string; status?: string; category?: string; direction?: string; cardId?: string }) =>
+      request<Transaction[]>(`/api/transactions?${new URLSearchParams(Object.entries(filter).filter(([, v]) => v !== undefined && v !== '').map(([k, v]) => [k, String(v)])).toString()}`),
   };
 }
 

@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import type { AppTheme } from '../../theme/types';
 
+import { router, useLocalSearchParams } from 'expo-router';
 import { Pressable, Text, View } from 'react-native';
 
 import { Loader, Message, Screen, Segmented } from '../../../components/ui';
@@ -11,8 +12,9 @@ import { useThemedStyles } from '../../theme/hooks/useThemedStyles';
 import { useTheme } from '../../theme';
 
 import { createFinanceApi } from '../../finance/api/financeApi';
-import { localDate } from '../../finance/utils/date';
-
+import { createBankingApi } from '../../banking/api/bankingApi';
+import type { AnalyticsSummary } from '../../finance/types';
+import type { Account, Transaction } from '../../banking/types';
 import { useResource } from '../../../hooks/useResource';
 
 import { Donut } from '../components/Donut';
@@ -22,34 +24,33 @@ import { Donut } from '../components/Donut';
 const createStyles = (theme: AppTheme) =>
 (
 	{
-		chips:
+		period:
 		{
 			flexDirection: 'row' as const,
-			gap: theme.spacing.sm,
-		},
-		chip:
-		{
-			paddingHorizontal: theme.spacing.md,
-			paddingVertical: theme.spacing.sm,
+			alignItems: 'center' as const,
+			justifyContent: 'space-between' as const,
+			gap: theme.spacing.md,
+
+			paddingHorizontal: theme.spacing.lg,
+			paddingVertical: theme.spacing.md,
 
 			borderRadius: theme.radii.lg,
-			backgroundColor: theme.colors.neutral.base,
+			backgroundColor: theme.colors.neutral.input,
+			borderWidth: 1,
+			borderColor: theme.colors.neutral.divider,
 		},
-		chip_active:
-		{
-			backgroundColor: theme.colors.action.secondary,
-		},
-		chip_text:
+		period_label:
 		{
 			...theme.typography.secondaryLabel,
 
 			color: theme.colors.neutral.secondary,
 		},
-		chip_text_active:
+		period_value:
 		{
-			color: theme.colors.action.link,
-		},
+			...theme.typography.bodyText,
 
+			color: theme.colors.neutral.primary,
+		},
 		chart:
 		{
 			alignItems: 'center' as const,
@@ -71,7 +72,6 @@ const createStyles = (theme: AppTheme) =>
 
 			color: theme.colors.neutral.primary,
 		},
-
 		panel:
 		{
 			paddingHorizontal: theme.spacing.lg,
@@ -109,10 +109,16 @@ const createStyles = (theme: AppTheme) =>
 
 			color: theme.colors.neutral.primary,
 		},
+		row_date:
+		{
+			...theme.typography.secondaryLabel,
+			fontSize: 12,
+
+			color: theme.colors.neutral.secondary,
+		},
 		heading:
 		{
-			...theme.typography.bodyText,
-			fontFamily: theme.typography.buttonText.fontFamily,
+			...theme.typography.h5,
 
 			color: theme.colors.neutral.primary,
 		},
@@ -125,126 +131,150 @@ const createStyles = (theme: AppTheme) =>
 	}
 );
 
+type Mode = 'spending' | 'income';
 
-
-type Period = 'week' | 'month' | 'year';
-
-function periodStart(period: Period): Date
-{
-	const date = new Date();
-
-	if (period === 'week') { date.setDate(date.getDate() - 6); }
-	else if (period === 'month') { date.setDate(1); }
-	else { date.setMonth(0, 1); }
-
-	return date;
-}
-
-
+const COLORS = ['#4F3CFB', '#A99AFF', '#B8F0D5', '#7A6F9B', '#E8E4FF', '#FFD591'];
 
 function AnalyticsScreen()
 {
 	const { theme } = useTheme();
 	const { translate } = useTranslation();
-	const { formatAmount } = useFormatters();
+	const { formatAmount, formatMoney, formatDate } = useFormatters();
 	const { request } = useAuth();
-
 	const styles = useThemedStyles(createStyles);
 
+	const params = useLocalSearchParams<{ from?: string; through?: string }>();
+	const from = params.from ?? '';
+	const through = params.through ?? '';
+
+	const [mode, setMode] = useState<Mode>('spending');
+
 	const api = useMemo(() => createFinanceApi(request), [request]);
+	const banking = useMemo(() => createBankingApi(request), [request]);
 
-	const [period, setPeriod] = useState<Period>('month');
-	const [currency, setCurrency] = useState<string | null>(null);
+	const resource = useResource
+	(
+		useCallback
+		(
+			async () =>
+			{
+				const [summary, accounts] = await Promise.all
+				([
+					api.analytics(from, through),
+					request<Account[]>('/api/accounts'),
+				]);
+				const currency = summary.currency ?? accounts[0]?.currency ?? 'UAH';
+				const transactions = await banking.transactions({
+					from: summary.from,
+					through: summary.through,
+					limit: 200,
+				});
+				return { summary, transactions };
+			},
+			[api, banking, request, from, through]
+		)
+	);
 
-	const resource = useResource(useCallback(() => api.analytics(localDate(periodStart(period)), localDate()), [api, period]));
+	const summary: AnalyticsSummary | null = resource.data?.summary ?? null;
+	const transactions: Transaction[] = resource.data?.transactions ?? [];
+	const bucket = summary ? (mode === 'spending' ? summary.spending : summary.income) : null;
 
-	const currencies = resource.data?.currencies ?? [];
-	const current = currencies.find((item) => item.currency === currency) ?? currencies[0];
+	const rows = bucket ? bucket.categories.map((category, index) => ({ ...category, color: COLORS[index % COLORS.length] })) : [];
 
-	const net = current ? current.income - current.expenses - current.fees : 0;
-	const active = current ? current.income + current.expenses + current.fees > 0 : false;
-
-	const rows = current
-		?
-		[
-			{ label: translate('analytics.income'), value: current.income, color: theme.colors.feedback.color.success },
-			{ label: translate('analytics.expenses'), value: current.expenses, color: theme.colors.action.link },
-			{ label: translate('analytics.fees'), value: current.fees, color: theme.colors.feedback.color.warning },
-		]
-		: [];
+	const visibleTransactions = useMemo
+	(
+		() =>
+		{
+			if (!summary) { return []; }
+			return transactions
+				.filter((item) => item.status === 'Completed')
+				.filter((item) => item.currency === summary.currency)
+				.slice(0, 10);
+		},
+		[transactions, summary]
+	);
 
 	return (
 		<Screen title={translate('analytics.title')} back={false} refreshing={resource.pending} onRefresh={() => void resource.reload()}>
 			<Message error={resource.error}/>
-			{resource.pending && !resource.data && <Loader overlay/>}
+			{resource.pending && !summary && <Loader overlay/>}
 
-			<Segmented
-				value={period}
-				onChange={setPeriod}
-				options={[{ value: 'week', label: translate('analytics.week') }, { value: 'month', label: translate('analytics.month') }, { value: 'year', label: translate('analytics.year') }]}
-			/>
+			<Segmented value={mode} onChange={setMode} options={[{ value: 'spending', label: translate('analytics.spending') }, { value: 'income', label: translate('analytics.income') }]}/>
 
-			{currencies.length > 1 && (
-				<View style={styles.chips}>
-					{
-						currencies.map
-						(
-							(item) =>
-							(
-								<Pressable key={item.currency} accessibilityRole="button" accessibilityState={{ selected: item.currency === current?.currency }} onPress={() => setCurrency(item.currency)} style={[styles.chip, item.currency === current?.currency && styles.chip_active]}>
-									<Text style={[styles.chip_text, item.currency === current?.currency && styles.chip_text_active]}>{item.currency}</Text>
-								</Pressable>
-							)
-						)
-					}
-				</View>
-			)}
+			<Pressable accessibilityRole="button" onPress={() => router.push({ pathname: '/select-dates', params: { from, through, returnTo: 'analytics' } })} style={styles.period}>
+				<Text style={styles.period_label}>{translate('analytics.reportingPeriod')}</Text>
+				<Text style={styles.period_value}>{`${summary?.from ?? (from || '—')}–${summary?.through ?? (through || '—')}`}</Text>
+			</Pressable>
 
-			{current && (
-				<>
-					<Text style={styles.heading}>{translate('analytics.breakdown')}</Text>
+			{
+				summary && bucket && (
+					<>
+						<View style={styles.chart}>
+							<Donut track={theme.colors.neutral.divider} segments={rows.map((row) => ({ value: row.amount, color: row.color }))}>
+								<View style={styles.center}>
+									<Text style={styles.center_value}>{formatMoney(bucket.total, summary.currency)}</Text>
+									<Text style={styles.center_label}>{mode === 'spending' ? translate('analytics.totalSpent') : translate('analytics.totalReceived')}</Text>
+								</View>
+							</Donut>
+						</View>
 
-					<View style={styles.chart}>
-						<Donut track={theme.colors.neutral.divider} segments={rows.map((row) => ({ value: row.value, color: row.color }))}>
-							<View style={styles.center}>
-								<Text style={styles.center_label}>{translate('analytics.net')}</Text>
-								<Text style={styles.center_value}>{`${net > 0 ? '+' : net < 0 ? '−' : ''}${formatAmount(Math.abs(net))}`}</Text>
-								<Text style={styles.center_label}>{current.currency}</Text>
-							</View>
-						</Donut>
-					</View>
+						<Text style={styles.text}>{`${bucket.changePercent > 0 ? '+' : ''}${bucket.changePercent.toFixed(1)}% ${translate('analytics.comparedWith')} ${previousLabel(summary)}`}</Text>
 
-					{!active && <Text style={styles.text}>{translate('analytics.empty')}</Text>}
-
-					<View style={styles.panel}>
-						{
-							rows.map
-							(
-								(row) =>
+						<View style={styles.panel}>
+							{
+								rows.map
 								(
-									<View key={row.label} style={styles.row}>
-										<View style={[styles.dot, { backgroundColor: row.color }]}/>
-										<Text style={styles.row_label}>{row.label}</Text>
-										<Text style={styles.row_value}>{`${formatAmount(row.value)} ${current.currency}`}</Text>
-									</View>
+									(row) =>
+									(
+										<View key={row.name} style={styles.row}>
+											<View style={[styles.dot, { backgroundColor: row.color }]}/>
+											<Text style={styles.row_label}>{translate(`transactions.categories.${row.name}`)}</Text>
+											<Text style={styles.row_value}>{`${formatAmount(row.amount)} · ${row.percent.toFixed(0)}%`}</Text>
+										</View>
+									)
 								)
-							)
-						}
-					</View>
+							}
+						</View>
 
-					<View style={styles.panel}>
-						<View style={styles.row}><Text style={styles.row_label}>{translate('analytics.cashback')}</Text><Text style={styles.row_value}>{`${formatAmount(current.cashback)} ${current.currency}`}</Text></View>
-						<View style={styles.row}><Text style={styles.row_label}>{translate('analytics.available')}</Text><Text style={styles.row_value}>{`${formatAmount(current.availableBalance)} ${current.currency}`}</Text></View>
-						<View style={styles.row}><Text style={styles.row_label}>{translate('analytics.savingsBalance')}</Text><Text style={styles.row_value}>{`${formatAmount(current.savingsBalance)} ${current.currency}`}</Text></View>
-					</View>
-				</>
-			)}
+						<View style={styles.panel}>
+							<View style={styles.row}>
+								<Text style={styles.row_label}>{translate('analytics.income')}</Text>
+								<Text style={styles.row_value}>{formatMoney(summary.income.total, summary.currency)}</Text>
+							</View>
+							<View style={styles.row}>
+								<Text style={styles.row_label}>{translate('analytics.expenses')}</Text>
+								<Text style={styles.row_value}>{formatMoney(summary.spending.total, summary.currency)}</Text>
+							</View>
+						</View>
 
-			{resource.data && currencies.length === 0 && <Text style={styles.text}>{translate('analytics.empty')}</Text>}
+						<Text style={styles.heading}>{mode === 'spending' ? translate('analytics.expenses') : translate('analytics.income')}</Text>
+
+						<View style={[styles.panel, { paddingVertical: 18 }]}>
+							{
+								visibleTransactions.length === 0
+									? <Text style={styles.text}>{translate('analytics.empty')}</Text>
+									: visibleTransactions.map
+									(
+										(item) =>
+										(
+											<View key={item.id} style={styles.row}>
+												<View style={{ flex: 1 }}>
+													<Text style={styles.row_label}>{item.merchant || translate(`transactions.kind.${item.kind}`)}</Text>
+													<Text style={styles.row_date}>{formatDate(item.createdAt, { dateStyle: 'medium' })}</Text>
+												</View>
+												<Text style={styles.row_value}>{formatMoney(item.amount, item.currency)}</Text>
+											</View>
+										)
+									)
+							}
+						</View>
+					</>
+				)
+			}
 		</Screen>
 	);
 }
 
-
+function previousLabel(summary: AnalyticsSummary) { return `${summary.previousFrom}–${summary.previousThrough}`; }
 
 export { AnalyticsScreen };

@@ -362,8 +362,9 @@ function PersonalDetailsScreen()
 
 
 
+    const isKycErrorStatus = (status: string | undefined): boolean => status === 'Rejected' || status === 'NeedsResubmission' || status === 'Expired';
     if (!auth.user) { return <Redirect href="/auth/log-in"/>; }
-    if (kyc.status?.status !== 'NotStarted' && kyc.status?.status !== 'Expired' && kyc.status?.status !== 'Rejected') { return <Redirect href='/kyc/status'/>; }
+    if (isKycErrorStatus(kyc.status?.status)) { return <Redirect href='/kyc/status'/>; }
 
 
 

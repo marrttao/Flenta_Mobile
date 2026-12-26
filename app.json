@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "flenta_mobile",
-    "slug": "flenta_mobile",
+    "name": "Flenta Mobile",
+    "slug": "flenta-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -12,8 +12,10 @@
       "infoPlist": {
         "NSAppTransportSecurity": {
           "NSAllowsArbitraryLoads": true
-        }
-      }
+        },
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "bundleIdentifier": "com.flenta.mobile"
     },
     "android": {
       "adaptiveIcon": {
@@ -22,39 +24,52 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.flenta.mobile"
     },
     "web": {
       "output": "server",
       "favicon": "./assets/images/favicon.png"
     },
-      "plugins": [
+    "plugins": [
       [
         "expo-router",
-       {
+        {
           "root": "src/app"
-       }
-     ],
-     [
-       "expo-splash-screen",
-       {
-         "backgroundColor": "#15151E",
-         "resizeMode": "contain",
-          "dark": {
-           "backgroundColor": "#F7F6FC"
-         }
         }
-     ],
-     "expo-secure-store",
-     "expo-web-browser",
-     "expo-status-bar",
-     "expo-font",
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#15151E",
+          "resizeMode": "contain",
+          "dark": {
+            "backgroundColor": "#F7F6FC"
+          }
+        }
+      ],
+      "expo-secure-store",
+      "expo-web-browser",
+      "expo-status-bar",
+      "expo-font",
       "@react-native-community/datetimepicker",
       "expo-image"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {
+        "root": "src/app",
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "4eb61101-4ad5-4bfc-bf63-799feccc1d78"
+      }
+    },
+    "owner": "flenta"
   }
 }

@@ -1,1 +1,1 @@
-export { BankingPage as default } from '../../features/banking/pages/BankingPage';
+export { HomeScreen as default } from '../../features/home/screens/HomeScreen';

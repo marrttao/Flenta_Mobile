@@ -71,6 +71,8 @@ function Index()
 	const kyc = useKyc();
 	const { translate, setLanguage } = useTranslation();
 
+	
+	
 	// @ts-expect-error
 	const styles = useThemedStyles(createStyles);
 	const { width: screenWidth } = useDeviceProperties();

@@ -81,7 +81,7 @@ const SECTION_OF: Record<string, string> =
 	'mobile-top-up': 'home',
 	banking: 'home',
 	finance: 'home',
-	
+
 	'change-pin': 'cards',
 	'order-card': 'cards',
 

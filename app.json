@@ -28,28 +28,29 @@
       "output": "server",
       "favicon": "./assets/images/favicon.png"
     },
-    "plugins": [
+      "plugins": [
       [
         "expo-router",
-        {
+       {
           "root": "src/app"
-        }
-      ],
-      [
-        "expo-splash-screen",
-        {
-          "backgroundColor": "#15151E",
-          "resizeMode": "contain",
+       }
+     ],
+     [
+       "expo-splash-screen",
+       {
+         "backgroundColor": "#15151E",
+         "resizeMode": "contain",
           "dark": {
-            "backgroundColor": "#F7F6FC"
-          }
+           "backgroundColor": "#F7F6FC"
+         }
         }
-      ],
-      "expo-secure-store",
-      "expo-web-browser",
-      "expo-status-bar",
-      "expo-font",
-      "@react-native-community/datetimepicker"
+     ],
+     "expo-secure-store",
+     "expo-web-browser",
+     "expo-status-bar",
+     "expo-font",
+      "@react-native-community/datetimepicker",
+      "expo-image"
     ],
     "experiments": {
       "typedRoutes": true,

@@ -15,24 +15,34 @@ permissions:
 
 jobs:
   check:
-    name: Typecheck and lint
+    name: Mobile checks
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
-      - run: npm ci
+      - name: Install dependencies
+        run: npm ci
 
       - name: Typecheck
-        run: npx tsc --noEmit
+        run: npm run typecheck
 
       - name: Lint
-        run: npm run lint --if-present
+        run: npm run lint
 
-      # тестии...
+      - name: Tests
+        run: npm test
+
+      - name: Expo Doctor
+        run: npx expo-doctor
+
+      - name: Expo export
+        run: npx expo export --platform all

@@ -81,7 +81,7 @@ function Index()
 		{
 			if (__DEV__)
 			{
-				const lang_num: number = 2;
+				const lang_num: number = 0;
 				setLanguage(LANGUAGES[lang_num].reduction);
 			}
 		},
@@ -93,7 +93,7 @@ function Index()
     {
         if (kyc.pending) { return <Page title="Flenta"><Loader overlay size='large'/></Page>; }
         if (kyc.error || !kyc.status) { return <Redirect href="/kyc"/>; }
-        if (kyc.status.canAccess) { return <Redirect href="/banking"/>; }
+        if (kyc.status.canAccess) { return <Redirect href="/home"/>; }
 
         if (kyc.status.status === 'InProgress' || kyc.status.status === 'PendingReview') { return <Redirect href="/kyc/status"/>; }
 

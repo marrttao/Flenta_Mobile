@@ -826,6 +826,57 @@
 			"CardTransfer": "Kartenüberweisung",
 			"Compensation": "Erstattung",
 			"CashWithdrawal": "Bargeldabhebung"
+		},
+		"searchResults": "Suchergebnisse",
+		"incomingTitle": "Eingehende Transaktionen",
+		"outgoingTitle": "Ausgehende Transaktionen",
+		"pendingTitle": "Ausstehende Transaktionen",
+		"dateRangeTitle": "Transaktionen · Datumsbereich",
+		"clear": "Suche und Filter zurücksetzen",
+		"categories":
+		{
+			"Groceries": "Lebensmittel",
+			"Shopping": "Einkäufe",
+			"Bills": "Rechnungen",
+			"Transport": "Transport",
+			"Entertainment": "Unterhaltung",
+			"Salary": "Gehalt",
+			"Transfer": "Überweisung",
+			"Other": "Sonstiges"
+		},
+		"filters":
+		{
+			"title": "Transaktionsfilter",
+			"all": "Alle Transaktionen",
+			"incoming": "Nur eingehende",
+			"outgoing": "Nur ausgehende",
+			"pending": "Ausstehende Zahlungen",
+			"groceries": "Lebensmittel · Abgeschlossen",
+			"incomingChip": "Eingehend · Alle Status",
+			"outgoingChip": "Ausgehend · Alle Status",
+			"reportingPeriod": "Abrechnungszeitraum",
+			"clear": "Filter zurücksetzen"
+		},
+		"dates":
+		{
+			"title": "Daten auswählen",
+			"subtitle": "Abrechnungszeitraum wählen",
+			"from": "Von",
+			"to": "Bis",
+			"presetHint": "Voreingestellter Datumsbereich für diesen Prototyp.",
+			"apply": "Anwenden",
+			"full": "Vollständiger Abrechnungszeitraum",
+			"invalidRange": "Das Datum „Von“ muss vor dem Datum „Bis“ liegen."
+		},
+		"details":
+		{
+			"title": "Transaktionsdetails",
+			"paidWith": "Bezahlt mit",
+			"category": "Kategorie",
+			"merchant": "Händler",
+			"reference": "Referenz",
+			"accountIban": "Konto-IBAN",
+			"back": "Zurück zu den Transaktionen"
 		}
 	},
 
@@ -848,7 +899,19 @@
 		"closedStatus": "Diese Karte ist geschlossen.",
 		"add": "Karte hinzufügen",
 		"added": "Karte erstellt",
-		"empty": "Noch keine Karten"
+		"empty": "Noch keine Karten",
+		"hide": "Karte ausblenden",
+		"hideHint": "Diese Karte aus der Hauptliste entfernen",
+		"hideTitle": "Diese Karte ausblenden?",
+		"hideText": "Visa •••• {last4} verschwindet aus der Übersicht. Zahlungen und Abonnements laufen weiter.",
+		"hideConfirm": "Karte ausblenden",
+		"changePin": "PIN ändern",
+		"changePinHint": "Die 4-stellige PIN für diese Karte aktualisieren",
+		"orderPhysical": "Physische Karte bestellen",
+		"orderPhysicalHint": "Lieferung in 3–5 Werktagen",
+		"hidden": "Ausgeblendete Karten",
+		"hiddenHint": "Karten, die Sie aus der Hauptliste entfernt haben",
+		"unhide": "Einblenden"
 	},
 
 	"cardDetails":
@@ -913,7 +976,12 @@
 		"connected": "Verbunden",
 		"notConnected": "Nicht verbunden",
 		"connect": "Verbinden",
-		"disconnect": "Trennen"
+		"disconnect": "Trennen",
+		"appleDoneTitle": "Apple-Pay-Vorschau abgeschlossen",
+		"googleDoneTitle": "Google-Pay-Vorschau abgeschlossen",
+		"doneMessage": "Visa •••• {last4} ist in diesem simulierten Wallet-Ablauf bereit. Es wurde keine Karte zu einem echten Wallet hinzugefügt.",
+		"done": "Fertig",
+		"backToCard": "Zurück zur Karte"
 	},
 
 	"limits":
@@ -933,7 +1001,18 @@
 		"heading": "Zahlungen pausiert",
 		"text": "Online-, Laden- und Wallet-Zahlungen sind gesperrt. Ihr Geld bleibt sicher.",
 		"unblock": "Karte entsperren",
-		"settings": "Karteneinstellungen"
+		"settings": "Karteneinstellungen",
+		"caption": "VISA DEBIT · •••• {last4} · GESPERRT",
+		"unblockRow": "Karte entsperren",
+		"unblockRowHint": "Kartenzahlungen wieder aktivieren",
+		"back": "Zurück zur gesperrten Karte",
+		"settingsNote": "Ausgabenlimits und PIN-Änderungen sind nicht verfügbar, solange die Karte gesperrt ist. Entsperren Sie zuerst Ihre Karte.",
+		"unavailable": "Diese Karte ist gesperrt. Entsperren Sie sie, um diese Funktion zu nutzen.",
+		"close": "Karte schließen",
+		"closeTitle": "Diese Karte schließen?",
+		"closeText": "Das Schließen einer Karte ist endgültig. Sie können sie danach nicht mehr verwenden.",
+		"closeConfirm": "Karte schließen",
+		"closed": "Karte geschlossen"
 	},
 
 	"analytics":
@@ -951,7 +1030,12 @@
 		"available": "Verfügbares Guthaben",
 		"savingsBalance": "Ersparnisse",
 		"empty": "Keine Aktivität in diesem Zeitraum.",
-		"transactions": "Transaktionen"
+		"transactions": "Transaktionen",
+		"spending": "Ausgaben",
+		"reportingPeriod": "Abrechnungszeitraum",
+		"totalSpent": "Gesamt ausgegeben",
+		"totalReceived": "Gesamt erhalten",
+		"comparedWith": "im Vergleich zu"
 	},
 
 	"notifications":
@@ -1113,5 +1197,49 @@
 		"done": "Überweisung ausgeführt",
 		"noAccounts": "Du hast noch keine Konten.",
 		"needTwo": "Für eine Überweisung zwischen Konten brauchst du mindestens zwei Konten."
+	},
+
+	"pin":
+	{
+		"title": "PIN ändern",
+		"currentTitle": "Aktuelle PIN eingeben",
+		"newTitle": "Neue PIN wählen",
+		"repeatTitle": "Neue PIN wiederholen",
+		"currentLabel": "Aktuelle 4-stellige PIN",
+		"newLabel": "Neue 4-stellige PIN",
+		"repeatLabel": "Neue 4-stellige PIN wiederholen",
+		"setDescription": "Wählen Sie eine 4-stellige PIN für diese Karte. Halten Sie sie geheim und teilen Sie sie niemandem mit.",
+		"continue": "Weiter",
+		"cancel": "Abbrechen",
+		"delete": "Löschen",
+		"wrongCurrent": "Falsche aktuelle PIN",
+		"sameAsCurrent": "Die neue PIN muss sich von der aktuellen unterscheiden",
+		"mismatch": "PIN stimmt nicht überein. Bitte erneut versuchen.",
+		"updatedTitle": "PIN aktualisiert",
+		"updatedMessage": "Ihre PIN wurde in diesem Prototyp geändert. Halten Sie sie geheim und teilen Sie sie niemandem mit.",
+		"done": "Fertig"
+	},
+
+	"orderCard":
+	{
+		"title": "Physische Karte bestellen",
+		"subtitle": "Visa Debit · UAH",
+		"linked": "Mit Ihrem bestehenden Guthaben verknüpft · •••• {last4}",
+		"recipient": "Empfänger",
+		"phone": "Telefonnummer",
+		"address": "Lieferadresse",
+		"issuance": "Ausstellung: 0.00 ₴ · Lieferung: 0.00 ₴",
+		"estimated": "Voraussichtliche Lieferung: 3–5 Werktage",
+		"review": "Bestellung prüfen",
+		"confirmTitle": "Bestellung bestätigen",
+		"addressPlaceholder": "Lieferadresse eingeben",
+		"confirmMessage": "Visa Debit · •••• {last4}\n{address}\nGesamt: 0.00 ₴ · Lieferung in 3–5 Werktagen",
+		"confirm": "Bestellung bestätigen",
+		"orderedTitle": "Ihre Karte ist unterwegs",
+		"orderedMessage": "Visa Debit · Bestellung {number}\nLieferung in 3–5 Werktagen nach Kiew. Ihre virtuelle Karte bleibt aktiv.",
+		"done": "Fertig",
+		"viewOrder": "Bestellung anzeigen",
+		"detailsTitle": "Bestellung {number}",
+		"unavailable": "Die Bestellung ist nicht möglich, solange diese Karte gesperrt oder geschlossen ist."
 	}
 }

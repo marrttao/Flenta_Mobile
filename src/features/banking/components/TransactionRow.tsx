@@ -108,7 +108,7 @@ function TransactionRow({ transaction, accounts }: TransactionRowProps)
 {
 	const { theme } = useTheme();
 	const { translate } = useTranslation();
-	const { formatDate, formatAmount } = useFormatters();
+	const { formatMoney } = useFormatters();
 
 	const styles = useThemedStyles(createStyles);
 
@@ -120,17 +120,21 @@ function TransactionRow({ transaction, accounts }: TransactionRowProps)
 		: transaction.status === 'Pending' ? { background: theme.colors.feedback.bg.warning, color: theme.colors.feedback.color.warning }
 		: { background: theme.colors.feedback.bg.error, color: theme.colors.feedback.color.error };
 
+	const title = transaction.merchant || translate(`transactions.kind.${transaction.kind}`);
+	const subtitle = transaction.category ? translate(`transactions.categories.${transaction.category}`) : '';
+	const iconName = transactionIcon(transaction.category ?? transaction.kind);
+
 	return (
 		<View style={styles.row}>
-			<View style={styles.icon}><Icon name={transactionIcon(transaction.kind)} size={20} color={theme.colors.action.link}/></View>
+			<View style={styles.icon}><Icon name={iconName} size={20} color={theme.colors.action.link}/></View>
 
 			<View style={styles.details}>
-				<Text numberOfLines={1} style={styles.title}>{translate(`transactions.kind.${transaction.kind}`)}</Text>
-				<Text style={styles.meta}>{formatDate(transaction.createdAt, { dateStyle: 'medium', timeStyle: 'short' })}</Text>
+				<Text numberOfLines={1} style={styles.title}>{title}</Text>
+				{subtitle ? <Text numberOfLines={1} style={styles.meta}>{subtitle}</Text> : null}
 			</View>
 
 			<View style={styles.trailing}>
-				<Text style={[styles.amount, direction === 'income' && styles.amount_income]}>{`${sign}${formatAmount(transaction.amount)} ${transaction.currency}`}</Text>
+				<Text style={[styles.amount, direction === 'income' && styles.amount_income]}>{`${sign}${formatMoney(transaction.amount, transaction.currency)}`}</Text>
 
 				<View style={[styles.pill, { backgroundColor: pill.background }]}>
 					<Text style={[styles.pill_text, { color: pill.color }]}>{translate(`transactions.status.${transaction.status}`)}</Text>

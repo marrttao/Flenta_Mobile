@@ -826,6 +826,57 @@
 			"CardTransfer": "Przelew na kartę",
 			"Compensation": "Rekompensata",
 			"CashWithdrawal": "Wypłata gotówki"
+		},
+		"searchResults": "Wyniki wyszukiwania",
+		"incomingTitle": "Wpływy",
+		"outgoingTitle": "Wydatki",
+		"pendingTitle": "Transakcje w toku",
+		"dateRangeTitle": "Transakcje · Zakres dat",
+		"clear": "Wyczyść wyszukiwanie i filtry",
+		"categories":
+		{
+			"Groceries": "Artykuły spożywcze",
+			"Shopping": "Zakupy",
+			"Bills": "Rachunki",
+			"Transport": "Transport",
+			"Entertainment": "Rozrywka",
+			"Salary": "Wynagrodzenie",
+			"Transfer": "Przelew",
+			"Other": "Inne"
+		},
+		"filters":
+		{
+			"title": "Filtry transakcji",
+			"all": "Wszystkie transakcje",
+			"incoming": "Tylko wpływy",
+			"outgoing": "Tylko wydatki",
+			"pending": "Płatności w toku",
+			"groceries": "Artykuły spożywcze · Zakończone",
+			"incomingChip": "Wpływy · Wszystkie statusy",
+			"outgoingChip": "Wydatki · Wszystkie statusy",
+			"reportingPeriod": "Okres rozliczeniowy",
+			"clear": "Wyczyść filtry"
+		},
+		"dates":
+		{
+			"title": "Wybierz daty",
+			"subtitle": "Wybierz okres rozliczeniowy",
+			"from": "Od",
+			"to": "Do",
+			"presetHint": "Wstępnie ustawiony zakres dat dla tego prototypu.",
+			"apply": "Zastosuj",
+			"full": "Pełny okres rozliczeniowy",
+			"invalidRange": "Data „Od” musi być wcześniejsza niż data „Do”."
+		},
+		"details":
+		{
+			"title": "Szczegóły transakcji",
+			"paidWith": "Opłacono",
+			"category": "Kategoria",
+			"merchant": "Sprzedawca",
+			"reference": "Referencja",
+			"accountIban": "IBAN konta",
+			"back": "Wróć do transakcji"
 		}
 	},
 
@@ -848,7 +899,19 @@
 		"closedStatus": "Ta karta jest zamknięta.",
 		"add": "Dodaj kartę",
 		"added": "Karta wydana",
-		"empty": "Brak kart"
+		"empty": "Brak kart",
+		"hide": "Ukryj kartę",
+		"hideHint": "Usuń tę kartę z głównej listy",
+		"hideTitle": "Ukryć tę kartę?",
+		"hideText": "Visa •••• {last4} zniknie z przeglądu. Płatności i subskrypcje będą działać dalej.",
+		"hideConfirm": "Ukryj kartę",
+		"changePin": "Zmień PIN",
+		"changePinHint": "Zaktualizuj 4-cyfrowy PIN dla tej karty",
+		"orderPhysical": "Zamów kartę plastikową",
+		"orderPhysicalHint": "Dostawa w 3–5 dni roboczych",
+		"hidden": "Ukryte karty",
+		"hiddenHint": "Karty usunięte z głównej listy",
+		"unhide": "Pokaż"
 	},
 
 	"cardDetails":
@@ -913,7 +976,12 @@
 		"connected": "Połączono",
 		"notConnected": "Nie połączono",
 		"connect": "Połącz",
-		"disconnect": "Rozłącz"
+		"disconnect": "Rozłącz",
+		"appleDoneTitle": "Podgląd Apple Pay zakończony",
+		"googleDoneTitle": "Podgląd Google Pay zakończony",
+		"doneMessage": "Visa •••• {last4} jest gotowa w tym symulowanym scenariuszu portfela. Żadna karta nie została dodana do prawdziwego portfela.",
+		"done": "Gotowe",
+		"backToCard": "Wróć do karty"
 	},
 
 	"limits":
@@ -933,7 +1001,18 @@
 		"heading": "Płatności wstrzymane",
 		"text": "Płatności online, w sklepach i przez portfele są zablokowane. Twoje środki są bezpieczne.",
 		"unblock": "Odblokuj kartę",
-		"settings": "Ustawienia karty"
+		"settings": "Ustawienia karty",
+		"caption": "VISA DEBIT · •••• {last4} · ZABLOKOWANA",
+		"unblockRow": "Odblokuj kartę",
+		"unblockRowHint": "Przywróć płatności kartą",
+		"back": "Wróć do zablokowanej karty",
+		"settingsNote": "Limity wydatków i zmiana PIN są niedostępne, gdy karta jest zablokowana. Najpierw odblokuj kartę.",
+		"unavailable": "Karta jest zablokowana. Odblokuj ją, aby skorzystać z tej funkcji.",
+		"close": "Zamknij kartę",
+		"closeTitle": "Zamknąć tę kartę?",
+		"closeText": "Zamknięcie karty jest nieodwracalne. Nie będziesz mógł jej już używać.",
+		"closeConfirm": "Zamknij kartę",
+		"closed": "Karta zamknięta"
 	},
 
 	"analytics":
@@ -951,7 +1030,12 @@
 		"available": "Dostępne saldo",
 		"savingsBalance": "Oszczędności",
 		"empty": "Brak aktywności w tym okresie.",
-		"transactions": "Transakcje"
+		"transactions": "Transakcje",
+		"spending": "Wydatki",
+		"reportingPeriod": "Okres rozliczeniowy",
+		"totalSpent": "Łącznie wydano",
+		"totalReceived": "Łącznie otrzymano",
+		"comparedWith": "w porównaniu z"
 	},
 
 	"notifications":
@@ -1113,5 +1197,49 @@
 		"done": "Przelew wykonany",
 		"noAccounts": "Nie masz jeszcze kont.",
 		"needTwo": "Do przelewu między kontami potrzebujesz co najmniej dwóch kont."
+	},
+
+	"pin":
+	{
+		"title": "Zmień PIN",
+		"currentTitle": "Wprowadź obecny PIN",
+		"newTitle": "Wybierz nowy PIN",
+		"repeatTitle": "Powtórz nowy PIN",
+		"currentLabel": "Obecny 4-cyfrowy PIN",
+		"newLabel": "Nowy 4-cyfrowy PIN",
+		"repeatLabel": "Powtórz nowy 4-cyfrowy PIN",
+		"setDescription": "Wybierz 4-cyfrowy PIN dla tej karty. Trzymaj go w tajemnicy i nikomu nie udostępniaj.",
+		"continue": "Kontynuuj",
+		"cancel": "Anuluj",
+		"delete": "Usuń",
+		"wrongCurrent": "Nieprawidłowy obecny PIN",
+		"sameAsCurrent": "Nowy PIN musi różnić się od obecnego",
+		"mismatch": "PIN się nie zgadza. Spróbuj ponownie.",
+		"updatedTitle": "PIN zaktualizowany",
+		"updatedMessage": "Twój PIN został zmieniony w tym prototypie. Trzymaj go w tajemnicy i nikomu nie udostępniaj.",
+		"done": "Gotowe"
+	},
+
+	"orderCard":
+	{
+		"title": "Zamów kartę plastikową",
+		"subtitle": "Visa Debit · UAH",
+		"linked": "Powiązana z Twoim istniejącym saldem · •••• {last4}",
+		"recipient": "Odbiorca",
+		"phone": "Numer telefonu",
+		"address": "Adres dostawy",
+		"issuance": "Wydanie: 0.00 ₴ · Dostawa: 0.00 ₴",
+		"estimated": "Szacowana dostawa: 3–5 dni roboczych",
+		"review": "Sprawdź zamówienie",
+		"confirmTitle": "Potwierdź zamówienie",
+		"addressPlaceholder": "Wprowadź adres dostawy",
+		"confirmMessage": "Visa Debit · •••• {last4}\n{address}\nRazem: 0.00 ₴ · Dostawa w 3–5 dni roboczych",
+		"confirm": "Potwierdź zamówienie",
+		"orderedTitle": "Twoja karta jest w drodze",
+		"orderedMessage": "Visa Debit · Zamówienie {number}\nDostawa w 3–5 dni roboczych do Kijowa. Twoja karta wirtualna pozostaje aktywna.",
+		"done": "Gotowe",
+		"viewOrder": "Zobacz zamówienie",
+		"detailsTitle": "Zamówienie {number}",
+		"unavailable": "Zamawianie jest niedostępne, gdy ta karta jest zablokowana lub zamknięta."
 	}
 }

@@ -1,5 +1,8 @@
-import { useState } from 'react';
+import { isBlocked } from '../utils/card';
+
 import type { AppTheme } from '../../theme/types';
+
+import { useState } from 'react';
 
 import { Text, View } from 'react-native';
 
@@ -71,8 +74,21 @@ function SpendingLimitsScreen()
 	const action = useAction();
 
 	const { card, currency, pending, error, api, reload } = useCard();
+	const blocked = card ? isBlocked(card) : false;
+
 	// An edit is only valid for the limit it started from; after a save or reload the field shows the stored limit again.
+	// NOTE: must be called before any early return.
 	const [edit, setEdit] = useState<{ base: number | undefined; text: string } | null>(null);
+
+	if (card && blocked)
+	{
+		return (
+			<Screen title={translate('limits.title')}>
+				<Message error={error || translate('blocked.unavailable')}/>
+			</Screen>
+		);
+	}
+
 	const value = edit && edit.base === card?.monthlyLimit ? edit.text : null;
 	const setValue = (text: string) => setEdit({ base: card?.monthlyLimit, text });
 

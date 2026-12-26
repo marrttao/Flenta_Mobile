@@ -11,6 +11,8 @@ import { useThemedStyles } from '../../theme/hooks/useThemedStyles';
 import { BankCard } from '../components/BankCard';
 import { useCard } from '../hooks/useCard';
 
+import { isBlocked } from '../utils/card';
+
 
 
 const createStyles = (theme: AppTheme) =>
@@ -51,6 +53,17 @@ function CardDesignScreen()
 	const styles = useThemedStyles(createStyles);
 
 	const { card, display, pending, error } = useCard();
+
+	const blocked = card ? isBlocked(card) : false;
+
+	if (card && blocked)
+	{
+		return (
+			<Screen title={translate('cardDesign.title')}>
+				<Message error={error || translate('blocked.unavailable')}/>
+			</Screen>
+		);
+	}
 
 	const current: CardDesign = (card && preferences.cardDesigns[card.id]) || 'original';
 

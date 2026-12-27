@@ -77,8 +77,8 @@ const createStyles = (theme: AppTheme) =>
 );
 
 
-
-function SplashOverlay({ onFinish, minDurationMs = 200 }: SplashOverlayProps)
+import { useSignUpDraft } from '@/features/auth';
+function SplashOverlay({ onFinish, minDurationMs = 2000 }: SplashOverlayProps)
 {
     const { translate } = useTranslation();
     
@@ -88,6 +88,7 @@ function SplashOverlay({ onFinish, minDurationMs = 200 }: SplashOverlayProps)
 	const [barTranslate] = useState(() => new Animated.Value(-1));
 	const [opacity] = useState(() => new Animated.Value(1));
 
+    
 	useEffect
 	(
 		() =>

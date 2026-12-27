@@ -132,7 +132,7 @@ function ChangePinScreen()
 		if (digits.length >= 4) { return; }
 		setDigits(digits + value);
 	};
-	
+
 	const erase = () => setDigits(digits.slice(0, -1));
 
 	const advance = () =>
@@ -284,12 +284,12 @@ function ChangePinScreen()
 
 				title={translate('pin.updatedTitle')}
 				message={translate('pin.updatedMessage')}
-				
+
                 type="success"
-				
+
                 confirmText={translate('pin.done')}
 				cancelText={translate('common.cancel')}
-				
+
                 onClose={finish}
 				onConfirm={finish}
 			/>

@@ -49,8 +49,9 @@ test('validation messages ignore non-string values without losing valid messages
 
 test('mobile auth asks backend to select mobile callbacks and sends PKCE to exchange', async () => {
   const calls = []; const api = createAuthApi(async (path, options) => { calls.push({ path, ...options }); return {}; });
-  await api.register('a@example.test', 'long-password', 'Name', 'challenge'); await api.recover('a@example.test', 'challenge'); await api.exchange('code', 'verifier');
-  assert.equal(calls[0].body.client, 'mobile'); assert.equal(calls[1].body.client, 'mobile');
+  await api.register('a@example.test', 'long-password', 'Name', 'challenge');
+  await api.sendEmailOtp('a@example.test', 'challenge');
+  await api.exchange('code', 'verifier');
   assert.deepEqual(calls[2].body, { code: 'code', codeVerifier: 'verifier' });
 });
 

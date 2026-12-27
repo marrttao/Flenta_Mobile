@@ -208,7 +208,7 @@ function SignUpScreen()
 	const { translate } = useTranslation();
 	const { theme } = useTheme();
 	const { formatDate } = useFormatters();
-	const { draft, isLoaded, saveDraft } = useSignUpDraft();
+	const { draft, isLoaded, saveDraft, clearDraft } = useSignUpDraft();
 	
 	const kyc = useKyc();
 	const auth = useAuth();
@@ -242,9 +242,9 @@ function SignUpScreen()
 		setPhone(draft.phone);
 		setEmail(draft.email);
 		setTaxNumber(draft.taxNumber);
-}
+	}
 	
-
+	// clearDraft();
 
 	const validateFullName = useCallback
 	(

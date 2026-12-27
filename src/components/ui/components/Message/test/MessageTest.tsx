@@ -12,7 +12,7 @@ function MessageTest()
 				<Message error="This is an error message."/>
 				<Message text="This is a success message."/>
 				<Message error="Both at once." text="And a success."/>
-				
+
 				<Message/>
 			</Panel>
 		</Page>

@@ -12,10 +12,10 @@ const createStyles = (theme: AppTheme) =>
 		base:
 		{
 			color: theme.colors.neutral.primary,
-			
+
 			paddingHorizontal: theme.spacing.md,
 			paddingVertical: theme.spacing.sm,
-			
+
 			borderRadius: theme.radii.md,
 
 			...theme.typography.bodyText,

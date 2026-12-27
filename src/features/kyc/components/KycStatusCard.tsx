@@ -90,7 +90,8 @@ type CardState = 'action_required' | 'verifying' | 'verified' | 'error';
 
 interface KycStatusCardProps
 {
-    onBeforeNavigate?: () => void | Promise<void>;
+    /** Resolve to false to stay on the current flow instead of opening KYC. */
+    onBeforeNavigate?: () => void | boolean | Promise<void | boolean>;
 }
 
 
@@ -153,7 +154,7 @@ function KycStatusCard({ onBeforeNavigate }: KycStatusCardProps)
 	{
         try
 		{
-            if (onBeforeNavigate) { await onBeforeNavigate(); }
+            if (onBeforeNavigate && await onBeforeNavigate() === false) { return; }
             switch (state)
 			{
 				case 'verified': case 'verifying': case 'error': router.push('/kyc/status');

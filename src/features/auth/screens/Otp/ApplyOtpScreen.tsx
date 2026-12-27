@@ -185,7 +185,7 @@ function ApplyOtpScreen({ mode, channel, autoSend, nextRoute }: ApplyOtpProps)
     {
         user,
         
-        sendEmailOtp, sendPhoneOtp, verifyEmailOtp, verifyPhoneOtp,
+        sendEmailOtp, sendPhoneOtp, verifyEmailOtp, verifyPhoneOtp, verifyRegistration, resendRegistration,
     } = useAuth();
     const { draft } = useSignUpDraft();
 
@@ -243,11 +243,11 @@ function ApplyOtpScreen({ mode, channel, autoSend, nextRoute }: ApplyOtpProps)
         {
             if (!isRegistration && !isReset) { return false; }
 
-            if (method === 'email') { await sendEmailOtp(value); }
+            if (method === 'email') { await (isRegistration ? resendRegistration(value) : sendEmailOtp(value)); }
             else { await sendPhoneOtp(value); }
             return true;
         },
-        [isRegistration, isReset, method, value, sendEmailOtp, sendPhoneOtp]
+        [isRegistration, isReset, method, value, sendEmailOtp, sendPhoneOtp, resendRegistration]
     );
 
 
@@ -325,7 +325,7 @@ function ApplyOtpScreen({ mode, channel, autoSend, nextRoute }: ApplyOtpProps)
                     {
                         if (isRegistration)
                         {
-                            if (method === 'email') { await verifyEmailOtp(value, code); }
+                            if (method === 'email') { await verifyRegistration(value, code); }
                             else { await verifyPhoneOtp(value, code); }
 
                             if (nextRoute) { router.replace(nextRoute); }
@@ -361,7 +361,7 @@ function ApplyOtpScreen({ mode, channel, autoSend, nextRoute }: ApplyOtpProps)
                 }
             );
         },
-        [action, code, isRegistration, isReset, method, value, nextRoute, text, verifyPhoneOtp, verifyEmailOtp, toast, translate]
+        [action, code, isRegistration, isReset, method, value, nextRoute, text, verifyPhoneOtp, verifyEmailOtp, verifyRegistration, toast, translate]
     );
 
     

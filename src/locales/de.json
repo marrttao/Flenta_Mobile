@@ -332,6 +332,7 @@
 			"change_password":
 			{
 				"title": "Passwort erstellen",
+				"current_password": "Aktuelles Passwort",
 
 				"header":
 				{
@@ -349,7 +350,8 @@
 					"error":
 					{
 						"title": "Passwort konnte nicht geändert werden",
-						"description": "Bitte versuche es später erneut."
+						"description": "Bitte versuche es später erneut.",
+						"wrong_password": "Das aktuelle Passwort ist falsch."
 					}
 				}
 			},

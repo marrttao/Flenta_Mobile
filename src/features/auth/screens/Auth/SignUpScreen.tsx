@@ -301,7 +301,7 @@ function SignUpScreen()
 			if (password.length < 12) { throw new Error(translate('auth.errors.passwords_mismatch.description')); }
 			if (!dateOfBirth) { throw new Error(translate('auth.sign_up.your_details.fields.date_of_birth.label')); }
 
-			await auth.registerPending
+			const result = await auth.registerPending
 			(
 				{
 					email: email.trim(),
@@ -313,7 +313,12 @@ function SignUpScreen()
 					taxNumber: taxNumber.trim(),
 				}
 			);
-			setIsPending(false);
+			if (!result.session)
+			{
+				// The account opens only after the code from the email.
+				router.push('/auth/register/confirm-email');
+				return false;
+			}
 		},
 		[auth, dateOfBirth, email, fullName, handleSave, password, phone, taxNumber, translate]
 	);
@@ -352,7 +357,7 @@ function SignUpScreen()
 			}
 			catch { }
 
-			router.replace('/auth/register/confirm-email');
+			router.replace('/auth/register/confirm-phone');
 		},
 		[auth.request]
 	);
@@ -365,7 +370,7 @@ function SignUpScreen()
 			if (!pendingSignUp) { return; }
 			setPendingSignUp(false);
 
-			router.replace('/auth/register/confirm-email');
+			router.replace('/auth/register/confirm-phone');
 		},
 		[pendingSignUp]
 	);

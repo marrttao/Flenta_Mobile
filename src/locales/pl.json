@@ -332,6 +332,7 @@
 			"change_password":
 			{
 				"title": "Utwórz hasło",
+				"current_password": "Obecne hasło",
 
 				"header":
 				{
@@ -349,7 +350,8 @@
 					"error":
 					{
 						"title": "Nie udało się zmienić hasła",
-						"description": "Spróbuj ponownie później."
+						"description": "Spróbuj ponownie później.",
+						"wrong_password": "Obecne hasło jest nieprawidłowe."
 					}
 				}
 			},

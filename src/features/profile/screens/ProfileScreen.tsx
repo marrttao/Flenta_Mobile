@@ -152,7 +152,7 @@ function ProfileScreen()
 				<Text style={styles.heading}>{translate('profileScreen.security')}</Text>
 
 				<View style={styles.list}>
-					<SettingRow icon="key" title={translate('profileScreen.changePassword')} description={translate('profileScreen.changePasswordHint')} onPress={() => router.push('/auth/forgot-password/change-password')}/>
+					<SettingRow icon="key" title={translate('profileScreen.changePassword')} description={translate('profileScreen.changePasswordHint')} onPress={() => router.push({ pathname: '/auth/forgot-password/change-password', params: { from: 'profile' } })}/>
 				</View>
 			</View>
 

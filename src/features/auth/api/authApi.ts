@@ -8,7 +8,11 @@ export function createAuthApi(request: ApiRequest) {
     register: (email: string, password: string, displayName: string, codeChallenge: string) =>
       request<RegistrationResult>('/api/auth/register', { method: 'POST', body: { email, password, displayName, codeChallenge, client: 'mobile' } }),
     registerPending: (input: RegisterPendingInput) =>
-      request<AuthSession>('/api/auth/register-pending', { method: 'POST', body: input }),
+      request<RegistrationResult>('/api/auth/register-pending', { method: 'POST', body: input }),
+    verifyRegistration: (email: string, code: string) =>
+      request<AuthSession>('/api/auth/register-pending/verify', { method: 'POST', body: { email, code } }),
+    resendRegistration: (email: string) =>
+      request<void>('/api/auth/register-pending/resend', { method: 'POST', body: { email } }),
     refresh: (refreshToken: string) =>
       request<AuthSession>('/api/auth/refresh', { method: 'POST', body: { refreshToken } }),
 
@@ -25,8 +29,8 @@ export function createAuthApi(request: ApiRequest) {
       request<AuthSession>('/api/auth/exchange', { method: 'POST', body: { code, codeVerifier } }),
     logout: (token: string) =>
       request<void>('/api/auth/logout', { method: 'POST', token }),
-    changePassword: (newPassword: string) =>
-      request<void>('/api/auth/password', { method: 'PUT', body: { newPassword } }),
+    changePassword: (newPassword: string, currentPassword?: string) =>
+      request<void>('/api/auth/password', { method: 'PUT', body: { newPassword, currentPassword } }),
   };
 }
 

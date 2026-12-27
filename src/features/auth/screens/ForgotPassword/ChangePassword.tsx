@@ -1,15 +1,16 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 
 import type { AppTheme } from "@/features/theme";
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { ApiError } from '@/api/httpClient';
 import { useAuth } from "../../providers/AuthProvider";
 import { useTranslation } from "@/features/localization";
 import { useThemedStyles } from "@/features/theme";
 import { useAction, useToast } from "@/components/ui";
 
 import { View, Text, Keyboard, TouchableWithoutFeedback } from 'react-native';
-import { Page, Button, Loader } from "@/components/ui";
+import { Page, Button, Loader, PasswordField } from "@/components/ui";
 import { ProgressBar } from '@/components/ProgressBar';
 import { PasswordFields } from '../../components/PasswordFields';
 
@@ -48,7 +49,9 @@ const createStyles = (theme: AppTheme) =>
 
         inputView:
         {
-            marginTop: theme.spacing.xxl
+            marginTop: theme.spacing.xxl,
+
+            gap: theme.spacing.lg
         },
 
         footerView:
@@ -80,7 +83,12 @@ function ChangePasswordPage()
 
     const [isPasswordValid, setIsPasswordValid] = useState(false);
     const [password, setPassword] = useState('');
+    const [currentPassword, setCurrentPassword] = useState('');
     const [passwordKey, setPasswordKey] = useState(0);
+
+    // After recovery the one-time code already proved who the user is; from the profile the current password does.
+    const askCurrent = useLocalSearchParams<{ from?: string }>().from === 'profile';
+    const canContinue = isPasswordValid && (!askCurrent || currentPassword.length > 0) && !action.busy;
 
     const completedRef = useRef(false);
 
@@ -112,7 +120,7 @@ function ChangePasswordPage()
     (
         () =>
         {
-            if (!isPasswordValid || action.busy) { return; }
+            if (!canContinue) { return; }
 
             void action.run
             (
@@ -125,7 +133,7 @@ function ChangePasswordPage()
                             '/api/auth/password',
                             {
                                 method: 'PUT',
-                                body: { newPassword: password }
+                                body: { newPassword: password, ...(askCurrent && { currentPassword }) }
                             }
                         );
 
@@ -135,26 +143,28 @@ function ChangePasswordPage()
                         catch { }
 
                         setPassword('');
+                        setCurrentPassword('');
                         setIsPasswordValid(false);
                         setPasswordKey((current) => current + 1);
 
                         router.replace('/auth/forgot-password/password-reset-confirmation');
                     }
-                    catch
+                    catch (error)
                     {
+                        const wrongPassword = error instanceof ApiError && error.code === 'auth.invalid_current_password';
                         toast.showToast
                         (
                             {
                                 type: 'error',
                                 title: translate('auth.forgot_password.change_password.toast.error.title'),
-                                message: translate('auth.forgot_password.change_password.toast.error.description'),
+                                message: translate(`auth.forgot_password.change_password.toast.error.${wrongPassword ? 'wrong_password' : 'description'}`),
                             }
                         );
                     }
                 }
             );
         },
-        [action, isPasswordValid, password, request, logout, toast, translate]
+        [action, askCurrent, canContinue, currentPassword, password, request, logout, toast, translate]
     ); 
 
 
@@ -164,14 +174,21 @@ function ChangePasswordPage()
             <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
                 <View style={styles.innerMain}>
                     <View style={styles.headerView}>
-                        <ProgressBar countOfSteps={3} currentStep={3}/>
+                        {!askCurrent && <ProgressBar countOfSteps={3} currentStep={3}/>}
 
-                        <Text style={styles.stepText}>{translate('auth.forgot_password.change_password.header.step').toUpperCase()}</Text>
+                        {!askCurrent && <Text style={styles.stepText}>{translate('auth.forgot_password.change_password.header.step').toUpperCase()}</Text>}
                         <Text style={styles.titleText}>{translate('auth.forgot_password.change_password.title')}</Text>
                         <Text style={styles.descriptionText}>{translate('auth.forgot_password.change_password.header.description')}</Text>
                     </View>
 
                     <View style={styles.inputView}>
+                        {
+                            askCurrent &&
+                            <PasswordField
+                                label={translate('auth.forgot_password.change_password.current_password')}
+                                value={currentPassword} onChangeText={setCurrentPassword}
+                            />
+                        }
                         <PasswordFields key={passwordKey} setPassword={setPassword} onValidationChange={setIsPasswordValid}/>
                     </View>
 
@@ -179,7 +196,7 @@ function ChangePasswordPage()
                         <Button
                             title={translate('common.continue')}
 
-                            disabled={!isPasswordValid || action.busy}
+                            disabled={!canContinue}
                             onPress={handleContinue}
                         />
 

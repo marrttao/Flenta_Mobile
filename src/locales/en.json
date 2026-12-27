@@ -332,6 +332,7 @@
 			"change_password":
 			{
 				"title": "Create a password",
+				"current_password": "Current password",
 
 				"header":
 				{
@@ -349,7 +350,8 @@
 					"error":
 					{
 						"title": "Failed to change password",
-						"description": "Please try again later."
+						"description": "Please try again later.",
+						"wrong_password": "The current password is incorrect."
 					}
 				}
 			},

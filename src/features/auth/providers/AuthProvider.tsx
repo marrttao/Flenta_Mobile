@@ -35,8 +35,16 @@ function createAuth() {
       },
       registerPending: async (input: RegisterPendingInput) => {
         const version = sessions.beginAuthentication();
-        await sessions.completeAuthentication(await api.registerPending(input), version);
+        const result = await api.registerPending(input);
+        if (result.session) { await sessions.completeAuthentication(result.session, version); }
+        return result;
     },
+    verifyRegistration: async (email: string, code: string) =>
+    {
+        const version = sessions.beginAuthentication();
+        await sessions.completeAuthentication(await api.verifyRegistration(email.trim(), code), version);
+    },
+    resendRegistration: async (email: string) => { await api.resendRegistration(email.trim()); },
 
     sendEmailOtp: async (email: string) => { await api.sendEmailOtp(email.trim(), await startPkce('reset-password')); },
     sendPhoneOtp: async (phone: string) => { await api.sendPhoneOtp(phone.trim()); },
@@ -120,6 +128,8 @@ export function useAuth() {
     login: auth.login,
     register: auth.register,
     registerPending: auth.registerPending,
+    verifyRegistration: auth.verifyRegistration,
+    resendRegistration: auth.resendRegistration,
 
     sendEmailOtp: auth.sendEmailOtp,
     sendPhoneOtp: auth.sendPhoneOtp,

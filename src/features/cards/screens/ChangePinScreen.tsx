@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { AppTheme } from '../../theme/types';
 import { useAction } from '../../../components/ui';
 
@@ -105,13 +105,19 @@ const createStyles = (theme: AppTheme) =>
 
 function ChangePinScreen()
 {
+	const banking = useCard();
+	const { mode } = useLocalSearchParams<{ id?: string; mode?: string }>();
+	return <ChangePinForm key={banking.card?.id ?? 'loading'} banking={banking} mode={mode}/>;
+}
+
+function ChangePinForm({ banking, mode }: { banking: ReturnType<typeof useCard>; mode?: string })
+{
 	const { translate } = useTranslation();
 	const { showToast } = useToast();
-	const { mode } = useLocalSearchParams<{ id?: string; mode?: string }>();
 
 	const styles = useThemedStyles(createStyles);
 
-	const { card, pending, error, api, reload } = useCard();
+	const { card, pending, error, api, reload } = banking;
 	const action = useAction();
 	const { preferences } = usePreferences();
 
@@ -121,6 +127,7 @@ function ChangePinScreen()
 	const [phase, setPhase] = useState<Phase>(isSet ? 'new' : 'current');
 	const [digits, setDigits] = useState('');
 	const [newPin, setNewPin] = useState<string | null>(null);
+	const currentPin = useRef<string | null>(null);
 	const [updated, setUpdated] = useState(false);
 
 	const cardId = card?.id ?? '';
@@ -129,15 +136,15 @@ function ChangePinScreen()
 
 	const press = (value: string) =>
 	{
-		if (digits.length >= 4) { return; }
+		if (action.busy || digits.length >= 4) { return; }
 		setDigits(digits + value);
 	};
 
-	const erase = () => setDigits(digits.slice(0, -1));
+	const erase = () => { if (!action.busy) setDigits(digits.slice(0, -1)); };
 
 	const advance = () =>
 	{
-		if (digits.length !== 4 || !card) { return; }
+		if (action.busy || digits.length !== 4 || !card) { return; }
 
 		if (phase === 'current')
 		{
@@ -150,6 +157,7 @@ function ChangePinScreen()
 					setDigits('');
 					return;
 				}
+				currentPin.current = digits;
 				setDigits('');
 				setPhase('new');
 			});
@@ -181,8 +189,12 @@ function ChangePinScreen()
 			}
 			else
 			{
-				await api.changePin(card.id, digits, digits);
+				if (!currentPin.current) { setDigits(''); setPhase('current'); return; }
+				await api.changePin(card.id, currentPin.current, digits);
 			}
+			currentPin.current = null;
+			setNewPin(null);
+			setDigits('');
 			await reload();
 			setUpdated(true);
 		});
@@ -218,7 +230,7 @@ function ChangePinScreen()
 
 	return (
 		<Screen title={translate('pin.title')}>
-			<Message error={error}/>
+			<Message error={error || action.error}/>
 			{pending && !card && <Loader overlay/>}
 
 			{
@@ -272,7 +284,7 @@ function ChangePinScreen()
 							</View>
 
 							<View style={styles.buttons}>
-								<Button title={translate('pin.continue')} disabled={digits.length !== 4} onPress={advance}/>
+								<Button title={translate('pin.continue')} disabled={action.busy || digits.length !== 4} onPress={advance}/>
 								<Button title={translate('pin.cancel')} secondary onPress={cancel}/>
 							</View>
 						</>

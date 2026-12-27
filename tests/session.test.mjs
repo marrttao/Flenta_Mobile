@@ -377,6 +377,34 @@ test('KYC errors invalidate status; KYC endpoint errors do not recursively inval
   assert.equal(service.getSnapshot().kycEpoch, epoch + 1);
 });
 
+test('late OTP challenges cannot prompt a different signed-in user', async () => {
+  const gate = deferred();
+  const ready = deferred();
+  let confirmations = 0;
+  const { service, login } = fixture({ send: async () => { ready.resolve(); return gate.promise; } });
+  await login();
+  service.setConfirmer(async () => { confirmations++; });
+  const rejected = assert.rejects(service.request('/api/payments'));
+  await ready.promise;
+  await service.logout();
+  await login(session('other', 'user-2'));
+  const error = new ApiError('Confirm', 428, 'otp.required');
+  error.challenge = { id: 'old', demoCode: '123456', expiresAt: '2030-01-01T00:00:00Z', remaining: 3 };
+  gate.reject(error);
+  await rejected;
+  assert.equal(confirmations, 0);
+  assert.equal(service.getSnapshot().user.id, 'user-2');
+});
+
+test('structural API errors with non-string codes retain the original failure', async () => {
+  const failure = { status: 503, code: { invalid: true }, message: 'Provider unavailable' };
+  const { service, login } = fixture({ send: async () => { throw failure; } });
+  await login();
+  const epoch = service.getSnapshot().kycEpoch;
+  await assert.rejects(service.request('/api/accounts'), error => error === failure);
+  assert.equal(service.getSnapshot().kycEpoch, epoch);
+});
+
 test('a 401 with a JSON null body still refreshes the session and retries once', async () => {
   let calls = 0;
   let refreshes = 0;

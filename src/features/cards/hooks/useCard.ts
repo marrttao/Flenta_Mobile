@@ -6,6 +6,7 @@ import { usePreferences } from '../../preferences';
 import { useBanking } from '../../banking/hooks/useBanking';
 
 import { isBlocked, maskedLabel } from '../utils/card';
+import { selectCard } from '../utils/selectCard';
 
 
 
@@ -21,7 +22,7 @@ function useCard()
 
 	const banking = useBanking();
 
-	const card = banking.cards.find((item) => item.id === id) ?? banking.cards[0];
+	const card = selectCard(banking.cards, id);
 	const account = banking.accounts.find((item) => item.id === card?.accountId);
 	const currency = account?.currency ?? '';
 

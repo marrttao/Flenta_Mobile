@@ -239,6 +239,7 @@ export class SessionService {
           ...options,
           token: accessToken,
         }).catch((failure: unknown) => {
+          this.assertVersion(version);
           const challenge = isApiError(failure)
             ? failure.challenge
             : undefined;
@@ -269,7 +270,7 @@ export class SessionService {
         if (
           version === this.version &&
           isApiError(error) &&
-          error.code?.startsWith('kyc.') &&
+          typeof error.code === 'string' && error.code.startsWith('kyc.') &&
           !path.startsWith('/api/kyc')
         ) {
           this.update({

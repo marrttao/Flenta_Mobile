@@ -8,6 +8,8 @@ import { Button, DateField, Screen } from '../../../components/ui';
 
 import { useTranslation } from '../../localization';
 import { useThemedStyles } from '../../theme/hooks/useThemedStyles';
+import { localDate as toIso } from '../../finance/utils/date';
+import { parseLocalDate as fromIso } from '../utils/date';
 
 
 
@@ -38,8 +40,6 @@ const createStyles = (theme: AppTheme) =>
 	}
 );
 
-const toIso = (date: Date) => date.toISOString().slice(0, 10);
-const fromIso = (value?: string) => (value ? new Date(`${value}T00:00:00Z`) : null);
 const today = () => new Date();
 const monthStart = () => { const d = new Date(); d.setDate(1); return d; };
 
